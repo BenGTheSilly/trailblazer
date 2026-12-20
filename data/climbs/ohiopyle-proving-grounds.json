@@ -1,0 +1,63 @@
+{
+  "cragId": "ohiopyle-proving-grounds",
+  "subAreas": [
+    {
+      "name": "Proving Grounds Boulders",
+      "type": "Boulder",
+      "climbs": [
+        {
+          "name": "Vlad",
+          "grade": "V5",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Founding Fathers",
+          "grade": "V6",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Wide Awake Nightmare",
+          "grade": "V10",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Finders Keepers",
+          "grade": "V7",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Astral Travelin'",
+          "grade": "V8",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 39.882,
+        "lng": -79.491
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Proving Grounds Sport Wall",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Proving Grounds Short Sport Lines",
+          "grade": "5.8-5.11d",
+          "discipline": "Sport",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 39.882,
+        "lng": -79.491
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

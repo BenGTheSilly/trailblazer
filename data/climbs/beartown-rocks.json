@@ -1,0 +1,86 @@
+{
+  "cragId": "beartown-rocks",
+  "subAreas": [
+    {
+      "name": "Bridge Area",
+      "type": "Boulder",
+      "climbs": [
+        {
+          "name": "Clap of Thunder",
+          "grade": "V4",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Iron Bridge",
+          "grade": "V5",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 41.3035,
+        "lng": -79.0598
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "The Lookout Boulder",
+      "type": "Boulder",
+      "climbs": [
+        {
+          "name": "Swamptastic",
+          "grade": "V4",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Curse A Real Sword",
+          "grade": "V4",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 41.3035,
+        "lng": -79.0598
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "89 Boulder & New Kids on the Rock",
+      "type": "Boulder",
+      "climbs": [
+        {
+          "name": "89 Boulder Problem",
+          "grade": "V3",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Sidewinder",
+          "grade": "V2",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Turtle with a Top Hat",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Picking Berries",
+          "grade": "V0",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 41.3035,
+        "lng": -79.0598
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

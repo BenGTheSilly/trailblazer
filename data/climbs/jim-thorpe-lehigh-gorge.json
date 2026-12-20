@@ -1,0 +1,124 @@
+{
+  "cragId": "jim-thorpe-lehigh-gorge",
+  "subAreas": [
+    {
+      "name": "Gorgeous Rocks",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "The Bat Cave",
+          "grade": "5.5",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Welcome Crack",
+          "grade": "5.6",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Variety Crack",
+          "grade": "5.6",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Rabid Easter Bunny",
+          "grade": "5.6",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Too Many Tacos, Not Enough Toilet Paper",
+          "grade": "5.7",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Not In Guidebook",
+          "grade": "5.7+",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Mixed Bidness",
+          "grade": "5.8-",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Blap",
+          "grade": "5.9",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Monkey's Fist",
+          "grade": "5.9",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Guano",
+          "grade": "5.9-",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Separate Reality",
+          "grade": "5.10a",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "The Gorgeous Crack",
+          "grade": "5.10a",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "The Gorgeous Arete",
+          "grade": "5.10a",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Guano Flash",
+          "grade": "5.11a",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "The Gorgeous Face",
+          "grade": "5.11a",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Party at Tims",
+          "grade": "5.12",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Painfully Obvious",
+          "grade": "5.12+",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "The Party's Over",
+          "grade": "5.13c",
+          "discipline": "Sport",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.8731,
+        "lng": -75.7364
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

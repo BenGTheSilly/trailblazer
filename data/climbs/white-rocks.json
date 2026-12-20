@@ -1,0 +1,63 @@
+{
+  "cragId": "white-rocks",
+  "subAreas": [
+    {
+      "name": "Main Wall",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Maddie",
+          "grade": "5.5",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Camille",
+          "grade": "5.6",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Sidewinder",
+          "grade": "5.6",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Maddie's Dark Side",
+          "grade": "5.7",
+          "discipline": "Trad",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.129,
+        "lng": -77.0822
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "White Rock Acres Bouldering",
+      "type": "Boulder",
+      "climbs": [
+        {
+          "name": "Main Wall Traverse",
+          "grade": "V0-V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "White Rock to Whiskey Springs Endurance Traverse",
+          "grade": "V0-V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.129,
+        "lng": -77.0822
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

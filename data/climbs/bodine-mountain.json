@@ -1,0 +1,69 @@
+{
+  "cragId": "bodine-mountain",
+  "subAreas": [
+    {
+      "name": "Lower Fern",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "Fern Arete",
+          "grade": "V2",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Stool Sample",
+          "grade": "V6",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Blink Trice",
+          "grade": "V9",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Wolverine",
+          "grade": "V9",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Confessions",
+          "grade": "V12",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 41.465,
+        "lng": -77.015
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Middle Fern & Upper Fern",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "Badger",
+          "grade": "V5",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Starship Enterprise",
+          "grade": "V10/11",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 41.465,
+        "lng": -77.015
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

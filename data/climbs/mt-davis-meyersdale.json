@@ -1,0 +1,28 @@
+{
+  "cragId": "mt-davis-meyersdale",
+  "subAreas": [
+    {
+      "name": "Negro Mountain High Point Outcrops",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "Mt. Davis Summit Boulders",
+          "grade": "V0-V5",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "High Point Trail Sandstone Ledges",
+          "grade": "5.4-5.8",
+          "discipline": "Trad",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 39.7862,
+        "lng": -79.1759
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

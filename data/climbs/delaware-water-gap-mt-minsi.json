@@ -1,0 +1,133 @@
+{
+  "cragId": "delaware-water-gap-mt-minsi",
+  "subAreas": [
+    {
+      "name": "Land of the Giants",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Surprise",
+          "grade": "5.4",
+          "discipline": "Trad",
+          "pitches": 2
+        },
+        {
+          "name": "Crackly Corner",
+          "grade": "5.5",
+          "discipline": "Trad",
+          "pitches": 2
+        },
+        {
+          "name": "Crickety Crack",
+          "grade": "5.5",
+          "discipline": "Trad",
+          "pitches": 2
+        },
+        {
+          "name": "Chieftain",
+          "grade": "5.8",
+          "discipline": "Trad",
+          "pitches": 2
+        },
+        {
+          "name": "Point of No Return",
+          "grade": "5.8+",
+          "discipline": "Trad",
+          "pitches": 2
+        },
+        {
+          "name": "Voyage of the Damned",
+          "grade": "5.11a",
+          "discipline": "Trad",
+          "pitches": 3
+        }
+      ],
+      "coords": {
+        "lat": 40.9592,
+        "lng": -75.13
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "The Practice Face",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Drifting Arrow",
+          "grade": "5.7+",
+          "discipline": "Trad",
+          "pitches": 3
+        },
+        {
+          "name": "High Falls",
+          "grade": "5.8+",
+          "discipline": "Trad",
+          "pitches": 3
+        }
+      ],
+      "coords": {
+        "lat": 40.9592,
+        "lng": -75.13
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "High Wall, Cat Wall & Boca Roca Grande",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Pussytoes",
+          "grade": "5.5",
+          "discipline": "Trad",
+          "pitches": 2
+        },
+        {
+          "name": "Osprey",
+          "grade": "5.7+",
+          "discipline": "Trad",
+          "pitches": 2
+        },
+        {
+          "name": "Boca Roca Grande",
+          "grade": "5.8",
+          "discipline": "Trad",
+          "pitches": 2
+        }
+      ],
+      "coords": {
+        "lat": 40.9592,
+        "lng": -75.13
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Welcome to the Gap",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Hell and Highwater",
+          "grade": "5.5",
+          "discipline": "Trad",
+          "pitches": 3
+        },
+        {
+          "name": "Flying Circus",
+          "grade": "5.8",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Barbarian Ballet",
+          "grade": "5.10a",
+          "discipline": "Trad",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.9592,
+        "lng": -75.13
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "cragId": "seven-tubs-top-ropes",
+  "subAreas": [
+    {
+      "name": "Old Railroad Grade Cliff",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Unnamed Route",
+          "grade": "5.9",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Undercling Haven",
+          "grade": "5.10-",
+          "discipline": "Trad",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 41.2355,
+        "lng": -75.8107
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

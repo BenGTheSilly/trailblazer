@@ -1,0 +1,22 @@
+{
+  "cragId": "baker-rocks-candy-shoppe",
+  "subAreas": [
+    {
+      "name": "The Candy Shoppe Hillside Boulders",
+      "type": "Boulder",
+      "climbs": [
+        {
+          "name": "Baker Rocks Sandstone Problems (Exploratory)",
+          "grade": "V0-V6",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 41.8297,
+        "lng": -79.4502
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

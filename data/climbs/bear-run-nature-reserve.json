@@ -1,0 +1,22 @@
+{
+  "cragId": "bear-run-nature-reserve",
+  "subAreas": [
+    {
+      "name": "Bear Run Backcountry Boulder Gardens",
+      "type": "Boulder",
+      "climbs": [
+        {
+          "name": "Bear Run Sandstone Boulders (Conservation Rules Apply)",
+          "grade": "V0-V5",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 39.9085,
+        "lng": -79.462
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

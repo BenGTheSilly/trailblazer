@@ -1,0 +1,92 @@
+{
+  "cragId": "wissahickon-livezey-rock",
+  "subAreas": [
+    {
+      "name": "Livezey Rock",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Das Fraulein",
+          "grade": "5.4",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Standard",
+          "grade": "5.6",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Wissahickon High (Stevens)",
+          "grade": "5.7",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Directissima",
+          "grade": "5.9",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Great Society",
+          "grade": "5.10b",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Lammy Pi",
+          "grade": "5.10c",
+          "discipline": "Trad",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.0477,
+        "lng": -75.2113
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Lincoln Drive & 100 Steps",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "The Slab",
+          "grade": "V0",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Karmic Retribution",
+          "grade": "V1-V2",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.0477,
+        "lng": -75.2113
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Valley Green",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "Log Lady",
+          "grade": "V1+",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.0477,
+        "lng": -75.2113
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

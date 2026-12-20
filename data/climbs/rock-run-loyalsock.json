@@ -1,0 +1,236 @@
+{
+  "cragId": "rock-run-loyalsock",
+  "subAreas": [
+    {
+      "name": "Main Area",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "Blasted",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "West Nile Virus",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Tortoise Face",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Mosquito's Nest",
+          "grade": "V2",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Chilas Lunge",
+          "grade": "V3",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "The Scoop",
+          "grade": "V3",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Crowbar",
+          "grade": "V4",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Tuxedo",
+          "grade": "V4",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Tortoise Dyno",
+          "grade": "V4",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Mother Earth",
+          "grade": "V4",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "The Wave",
+          "grade": "V4",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Angel Echoes",
+          "grade": "V5",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Unchained",
+          "grade": "V5",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Petting Zoo",
+          "grade": "V5",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Heavy Petting",
+          "grade": "V6",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Human Pony Girl",
+          "grade": "V7",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Balance of Good and Evil",
+          "grade": "V7",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Seasonal Depression",
+          "grade": "V7",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Unicorn Princess",
+          "grade": "V8",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Punks that Purge",
+          "grade": "V8",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Crowbar Extension",
+          "grade": "V8",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 41.48,
+        "lng": -76.96
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Miners Run",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "Land of The Lost",
+          "grade": "V2",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Planet of the Apes",
+          "grade": "V3",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Sleestack",
+          "grade": "V4",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Pylon",
+          "grade": "V4",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Sleestack Extension",
+          "grade": "V7",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Pylon Low",
+          "grade": "V7",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Devil's Grasp",
+          "grade": "V7",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Genie in a Bottle",
+          "grade": "V8",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 41.48,
+        "lng": -76.96
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Doe Run & McIntyre Wild Area",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "Tyson",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Golden",
+          "grade": "V3",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Holyfield",
+          "grade": "V5",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Is It Thug?",
+          "grade": "V6",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 41.48,
+        "lng": -76.96
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

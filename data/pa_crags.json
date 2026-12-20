@@ -1,0 +1,2202 @@
+[
+  {
+    "id": "chickies-rock",
+    "name": "Chickies Rock",
+    "region": "South Central PA",
+    "disciplines": [
+      "Trad",
+      "Bouldering"
+    ],
+    "gradeRange": "5.0 - 5.12a",
+    "rockType": "Chickies Quartzite",
+    "cragCoords": {
+      "lat": 40.0512,
+      "lng": -76.5249
+    },
+    "description": "Towering above the east bank of the Susquehanna River in Lancaster County, Chickies Rock is the largest exposed anticline on the East Coast. It offers classic single- and multi-pitch trad and top-rope lines on hard Cambrian quartzite.",
+    "closestCatholicChurch": {
+      "name": "Holy Trinity Catholic Church",
+      "address": "409 Cherry St, Columbia, PA 17512",
+      "distanceMiles": 2.4,
+      "driveTimeMinutes": 6,
+      "churchCoords": {
+        "lat": 40.0384,
+        "lng": -76.5029
+      },
+      "baselineDirections": "From the church parking lot on Cherry St, head west to PA-441 N (Lancaster Ave / River Rd) and drive north out of Columbia. Turn left onto Furnace Rd to the Chickies Rock County Park trailhead parking, then walk west along the Northwest Lancaster County River Trail to the cliff base."
+    },
+    "routeCount": 53,
+    "routeCountNote": "53 routes & problems",
+    "photos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Chickies_Rock_51ddc90ce4b0f72b447212a9.jpg/1280px-Chickies_Rock_51ddc90ce4b0f72b447212a9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Chickies Rock 51ddc90ce4b0f72b447212a9",
+        "credit": "Wikimedia Commons (Public domain)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chickies_Rock_51ddc90ce4b0f72b447212a9.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Chickies_Rock_cliff.jpg/1280px-Chickies_Rock_cliff.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Chickies Rock cliff",
+        "credit": "Wikimedia Commons (CC BY-SA 3.0)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chickies_Rock_cliff.jpg"
+      }
+    ]
+  },
+  {
+    "id": "safe-harbor",
+    "name": "Safe Harbor",
+    "region": "South Central PA",
+    "disciplines": [
+      "Sport",
+      "Trad"
+    ],
+    "gradeRange": "5.7 - 5.13a",
+    "rockType": "Schist",
+    "cragCoords": {
+      "lat": 39.9484,
+      "lng": -76.4321
+    },
+    "description": "Stretching for miles along the Enola Low Grade Rail Trail beside the Susquehanna River, Safe Harbor is South Central PA's premier sport climbing crag. Over 400 well-bolted routes climb technical, west-facing dark schist walls.",
+    "closestCatholicChurch": {
+      "name": "St. Philip the Apostle Catholic Church",
+      "address": "2111 Millersville Pike, Lancaster, PA 17603",
+      "distanceMiles": 6.2,
+      "driveTimeMinutes": 12,
+      "churchCoords": {
+        "lat": 39.9822,
+        "lng": -76.3529
+      },
+      "baselineDirections": "From the church parking lot, head southwest on Millersville Pike (PA-741) toward Millersville and continue west on Creek Rd / River Rd toward Conestoga. Park at the Safe Harbor North (2527 River Rd) or Middle Enola Low Grade Trail lot and walk or bike south along the rail trail to the walls."
+    },
+    "routeCount": 324,
+    "routeCountNote": "324+ routes",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Safe-Harbour-Dam-powerhouse-close.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "caption": "Safe-Harbour-Dam-powerhouse-close",
+        "credit": "Wikimedia Commons (CC BY-SA 3.0)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Safe-Harbour-Dam-powerhouse-close.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Safe_Harbor_Dam_-_2015.jpg/1280px-Safe_Harbor_Dam_-_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Safe Harbor Dam - 2015",
+        "credit": "Wikimedia Commons (Public domain)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Safe_Harbor_Dam_-_2015.jpg"
+      }
+    ]
+  },
+  {
+    "id": "mount-gretna",
+    "name": "Mount Gretna (Governor Dick Park)",
+    "region": "South Central PA",
+    "disciplines": [
+      "Bouldering"
+    ],
+    "gradeRange": "V0 - V10",
+    "rockType": "Diabase",
+    "cragCoords": {
+      "lat": 40.2476,
+      "lng": -76.4694
+    },
+    "description": "Set inside Clarence Schock Memorial Park at Governor Dick, Mount Gretna is a classic South Central PA diabase bouldering destination. Dense, forested boulder fields offer everything from approachable slabs to steep highballs.",
+    "closestCatholicChurch": {
+      "name": "Sacred Heart of Jesus Catholic Church",
+      "address": "2596 Cornwall Rd, Cornwall, PA 17016",
+      "distanceMiles": 4.1,
+      "driveTimeMinutes": 8,
+      "churchCoords": {
+        "lat": 40.2769,
+        "lng": -76.4124
+      },
+      "baselineDirections": "From the church parking lot, head west on Cornwall Rd toward PA-117 S / Butler Rd and follow signs into Mount Gretna. Turn left onto Pinch Rd to the Governor Dick Environmental Center parking lot (3283 Pinch Rd) and hike the marked park trails into the boulder fields."
+    },
+    "routeCount": 300,
+    "routeCountNote": "300+ problems"
+  },
+  {
+    "id": "governor-stable",
+    "name": "Governor Stable",
+    "region": "South Central PA",
+    "disciplines": [
+      "Bouldering"
+    ],
+    "gradeRange": "V0 - V12",
+    "rockType": "Jurassic Diabase",
+    "cragCoords": {
+      "lat": 40.1319,
+      "lng": -76.6952
+    },
+    "description": "Governor Stable is an acclaimed diabase bouldering area near Bainbridge known for sharp crimps, powerful overhangs, and high-quality rock. It sits on private land managed with SCPC and has strict seasonal closures—always check access rules first.",
+    "closestCatholicChurch": {
+      "name": "St. Peter Catholic Church",
+      "address": "904 Mill Rd, Elizabethtown, PA 17022",
+      "distanceMiles": 5.8,
+      "driveTimeMinutes": 11,
+      "churchCoords": {
+        "lat": 40.1557,
+        "lng": -76.6022
+      },
+      "baselineDirections": "From the church parking lot on Mill Rd, head west toward PA-241 S / PA-743 S and take Bainbridge Rd southwest toward Conoy Township. Follow local SCPC access directions onto Amosite Rd / Turnpike Rd to the designated climber parking area."
+    },
+    "routeCount": 300,
+    "routeCountNote": "300+ problems"
+  },
+  {
+    "id": "pole-steeple",
+    "name": "Pole Steeple",
+    "region": "South Central PA",
+    "disciplines": [
+      "Trad"
+    ],
+    "gradeRange": "5.4 - 5.9",
+    "rockType": "Quartzite",
+    "cragCoords": {
+      "lat": 40.0411,
+      "lng": -77.2664
+    },
+    "description": "Overlooking Laurel Lake in Pine Grove Furnace State Park, Pole Steeple is a scenic light-gray quartzite outcrop. It features a compact collection of beginner-to-moderate traditional and top-rope climbs with sweeping valley views.",
+    "closestCatholicChurch": {
+      "name": "St. Patrick Shrine Catholic Church",
+      "address": "152 E Pomfret St, Carlisle, PA 17013",
+      "distanceMiles": 13.5,
+      "driveTimeMinutes": 21,
+      "churchCoords": {
+        "lat": 40.2001,
+        "lng": -77.1852
+      },
+      "baselineDirections": "From the church lot in downtown Carlisle, head south on PA-34 S (Holly Pike) through Mount Holly Springs, then turn right onto PA-233 S into Pine Grove Furnace State Park. Turn onto Old Railroad Bed Rd near Laurel Lake to the Pole Steeple trailhead and hike 0.75 miles steeply uphill."
+    },
+    "routeCount": 18,
+    "routeCountNote": "~18 routes"
+  },
+  {
+    "id": "white-rocks",
+    "name": "White Rocks (White Rock Acres)",
+    "region": "South Central PA",
+    "disciplines": [
+      "Trad",
+      "Bouldering"
+    ],
+    "gradeRange": "5.3 - 5.10d / V0 - V10",
+    "rockType": "Antietam Quartzite",
+    "cragCoords": {
+      "lat": 40.129,
+      "lng": -77.0822
+    },
+    "description": "Situated along the Appalachian Trail corridor just southwest of Boiling Springs, White Rocks offers 60-foot Antietam quartzite walls. It is a favorite uncrowded spot for introductory trad leads, anchor practice, and top-roping.",
+    "closestCatholicChurch": {
+      "name": "St. Patrick Catholic Church (Marsh Drive)",
+      "address": "85 Marsh Dr, Carlisle, PA 17015",
+      "distanceMiles": 7.8,
+      "driveTimeMinutes": 14,
+      "churchCoords": {
+        "lat": 40.1873,
+        "lng": -77.1642
+      },
+      "baselineDirections": "From the church parking lot on Marsh Dr, head south toward Trindle Rd and take PA-174 E / Petersburg Rd toward Boiling Springs. Turn south onto Kuhn Rd (near Centerville/Boiling Springs) to the White Rocks trailhead pull-off and follow the Appalachian Trail spur up to the ridge."
+    },
+    "routeCount": 8,
+    "routeCountNote": "8 climbs"
+  },
+  {
+    "id": "shaffer-rock",
+    "name": "Shaffer Rock (The Hermitage)",
+    "region": "South Central PA",
+    "disciplines": [
+      "Trad",
+      "Bouldering"
+    ],
+    "gradeRange": "5.3 - 5.11+ / V2 - V7",
+    "rockType": "Weverton Quartzite",
+    "cragCoords": {
+      "lat": 39.8106,
+      "lng": -77.4884
+    },
+    "description": "Tucked into Michaux State Forest along the Appalachian Trail, Shaffer Rock (also called The Hermitage) features shaded, north-facing Weverton quartzite. It offers 50-to-70-foot top-rope and trad lines plus scattered forest boulders.",
+    "closestCatholicChurch": {
+      "name": "St. Andrew the Apostle Catholic Church",
+      "address": "12 N Broad St, Waynesboro, PA 17268",
+      "distanceMiles": 8.5,
+      "driveTimeMinutes": 16,
+      "churchCoords": {
+        "lat": 39.7562,
+        "lng": -77.5795
+      },
+      "baselineDirections": "From the church on Broad St, head east on PA-16 E (E Main St) out of Waynesboro, then turn north onto Old Forge Rd toward Michaux State Forest. Continue onto Swift Run Rd to the Appalachian Trail access near The Hermitage cabin and walk 100 yards to the cliffs."
+    },
+    "routeCount": 56,
+    "routeCountNote": "56 climbs & problems"
+  },
+  {
+    "id": "pond-bank",
+    "name": "Pond Bank (White & Brown Rocks)",
+    "region": "South Central PA",
+    "disciplines": [
+      "Trad",
+      "Sport",
+      "Bouldering"
+    ],
+    "gradeRange": "5.3 - 5.11+ / V2 - V5",
+    "rockType": "Antietam Quartzite",
+    "cragCoords": {
+      "lat": 39.8679,
+      "lng": -77.5239
+    },
+    "routeCount": 74,
+    "routeCountNote": "74 climbs & problems",
+    "description": "Located on the west face of Rocky Mountain in Michaux State Forest, Pond Bank offers single-pitch trad and top-rope climbs up to 125 feet on featured Antietam quartzite. Respect parking rules along White Rock Rd and seasonal vulture closures.",
+    "closestCatholicChurch": {
+      "name": "St. Andrew the Apostle Catholic Church",
+      "address": "12 N Broad St, Waynesboro, PA 17268",
+      "distanceMiles": 9.8,
+      "driveTimeMinutes": 17,
+      "churchCoords": {
+        "lat": 39.7562,
+        "lng": -77.5795
+      },
+      "baselineDirections": "From the church on N Broad St, head north on PA-997 N (Anthony Hwy) through Quincy and Mont Alto toward Pond Bank. Turn right onto White Rock Rd, park carefully off the pavement without blocking driveways, and walk the short flat trail to White and Brown Rocks."
+    }
+  },
+  {
+    "id": "dauphin-narrows",
+    "name": "Dauphin Narrows (Second Mountain)",
+    "region": "South Central PA",
+    "disciplines": [
+      "Trad",
+      "Bouldering"
+    ],
+    "gradeRange": "5.5 - 5.11c",
+    "rockType": "Sandstone & Quartzite",
+    "cragCoords": {
+      "lat": 40.352,
+      "lng": -76.9151
+    },
+    "routeCount": 17,
+    "routeCountNote": "17 routes",
+    "description": "Rising above US-322 and the Susquehanna River just south of Dauphin, Dauphin Narrows features adventurous multi-pitch trad climbing on the North and South (Linoy) Buttresses. Wear a helmet for loose rock and park respectfully away from railroad property.",
+    "closestCatholicChurch": {
+      "name": "St. Matthew the Apostle and Evangelist Catholic Church",
+      "address": "607 Stoney Creek Dr, Dauphin, PA 17018",
+      "distanceMiles": 1.5,
+      "driveTimeMinutes": 4,
+      "churchCoords": {
+        "lat": 40.3582,
+        "lng": -76.9248
+      },
+      "baselineDirections": "From the church on Stoney Creek Dr, head south toward Erie St and merge onto US-322 E / PA-225 S toward Harrisburg. Pull off safely at the designated roadside parking near Second Mountain / Fishing Creek Valley Rd and hike uphill to the buttresses."
+    }
+  },
+  {
+    "id": "susquehanna-riverlands",
+    "name": "Susquehanna Riverlands State Park",
+    "region": "South Central PA",
+    "disciplines": [
+      "Trad"
+    ],
+    "gradeRange": "5.0 - 5.11-",
+    "rockType": "Lower Cambrian Quartzite",
+    "cragCoords": {
+      "lat": 40.0572,
+      "lng": -76.6363
+    },
+    "routeCount": 90,
+    "routeCountNote": "90+ routes",
+    "description": "Overlooking the lower Susquehanna River in York County, Susquehanna Riverlands State Park offers 30-to-110-foot northeast-facing quartzite cliffs with cracks and seams. Fixed hardware is restricted, so bring a full trad rack and removable anchor gear.",
+    "closestCatholicChurch": {
+      "name": "Holy Infant Catholic Church",
+      "address": "535 Conewago Creek Rd, Manchester, PA 17345",
+      "distanceMiles": 10.2,
+      "driveTimeMinutes": 17,
+      "churchCoords": {
+        "lat": 40.1171,
+        "lng": -76.7505
+      },
+      "baselineDirections": "From the church on Conewago Creek Rd, head east toward PA-24 S / Canal Rd and continue southeast toward Mount Wolf and Codorus Creek. Take River Farm Rd / Forge Ln to the Susquehanna Riverlands State Park overlook parking lot and hike north along the cliff trail."
+    }
+  },
+  {
+    "id": "rimrock-overlook-anf",
+    "name": "Rimrock Overlook & Boulders (ANF)",
+    "region": "Northwest PA",
+    "disciplines": [
+      "Bouldering",
+      "Trad"
+    ],
+    "routeCount": 220,
+    "routeCountNote": "~220 problems (32 on MP)",
+    "gradeRange": "V0 - V10 / 5.5 - 5.10",
+    "rockType": "Pottsville Sandstone & Conglomerate",
+    "cragCoords": {
+      "lat": 41.8447,
+      "lng": -78.946
+    },
+    "description": "Located in the Allegheny National Forest overlooking the Kinzua Reservoir, Rimrock is Northwest PA's premier sandstone bouldering destination. Over 200 documented problems and short roped lines wind beneath the forest canopy.",
+    "closestCatholicChurch": {
+      "name": "Holy Redeemer Roman Catholic Church",
+      "address": "11 Russell St, Warren, PA 16365",
+      "distanceMiles": 13.8,
+      "driveTimeMinutes": 22,
+      "churchCoords": {
+        "lat": 41.8396,
+        "lng": -79.1321
+      },
+      "baselineDirections": "From the church parking lot, head south on Russell St to Pennsylvania Ave E (US-6 Bus) and merge onto PA-59 E toward Kinzua Dam. Cross the reservoir bridge, turn right onto Rimrock Rd (FR 454), and follow it 2.5 miles to the Rimrock Overlook parking lot."
+    }
+  },
+  {
+    "id": "jakes-rocks",
+    "name": "Jakes Rocks (Allegheny National Forest)",
+    "region": "Northwest PA",
+    "disciplines": [
+      "Trad",
+      "Bouldering"
+    ],
+    "routeCount": 12,
+    "routeCountNote": "~12 routes & boulder lines",
+    "gradeRange": "5.4 - 5.10 / V0 - V5",
+    "rockType": "Quartz-Pebble Conglomerate & Sandstone",
+    "cragCoords": {
+      "lat": 41.8509,
+      "lng": -78.9823
+    },
+    "description": "Perched above the Allegheny Reservoir near Warren, Jakes Rocks features massive house-sized sandstone and conglomerate blocks. While best known for its mountain bike trails, it hosts documented trad lines and extensive exploratory bouldering.",
+    "closestCatholicChurch": {
+      "name": "Holy Redeemer Roman Catholic Church",
+      "address": "11 Russell St, Warren, PA 16365",
+      "distanceMiles": 11.2,
+      "driveTimeMinutes": 18,
+      "churchCoords": {
+        "lat": 41.8396,
+        "lng": -79.1321
+      },
+      "baselineDirections": "From the church on Russell St, head south to PA-59 E toward Kinzua Dam. Just before crossing the Allegheny River bridge, turn right onto Longhouse National Scenic Byway (FR 262) and follow signs to the Jakes Rocks Overlook parking area."
+    }
+  },
+  {
+    "id": "minister-creek",
+    "name": "Minister Creek (Allegheny National Forest)",
+    "region": "Northwest PA",
+    "disciplines": [
+      "Bouldering",
+      "Trad"
+    ],
+    "routeCount": 10,
+    "routeCountNote": "~10 exploratory lines & problems",
+    "gradeRange": "V1 - V7 / 5.7 - 5.12+",
+    "rockType": "Allegheny Sandstone",
+    "cragCoords": {
+      "lat": 41.6209,
+      "lng": -79.1534
+    },
+    "description": "Tucked deep in the Allegheny National Forest off PA-666, Minister Creek offers backcountry sandstone boulder fields, steep overhangs, and historic offwidth cracks. Expect quiet forest approaches and minimal fixed hardware.",
+    "closestCatholicChurch": {
+      "name": "St. Ann Roman Catholic Church",
+      "address": "101 Hemlock St, Marienville, PA 16239",
+      "distanceMiles": 15.4,
+      "driveTimeMinutes": 24,
+      "churchCoords": {
+        "lat": 41.4682,
+        "lng": -79.1021
+      },
+      "baselineDirections": "From the church on Hemlock St, head north on N Forest St / Marienville Rd toward PA-66 N. Continue north to PA-666 W at Porkey and follow Minister Creek Rd to the Minister Creek Campground and trailhead parking."
+    }
+  },
+  {
+    "id": "beartown-rocks",
+    "name": "Beartown Rocks (Clear Creek State Forest)",
+    "region": "Northwest PA",
+    "disciplines": [
+      "Bouldering"
+    ],
+    "routeCount": 28,
+    "routeCountNote": "28 problems",
+    "gradeRange": "V0 - V8",
+    "rockType": "PA Gritstone (Sandstone)",
+    "cragCoords": {
+      "lat": 41.3035,
+      "lng": -79.0598
+    },
+    "description": "Set atop a ridge in Clear Creek State Forest, Beartown Rocks is a dramatic rock city of house-sized glacial gritstone monoliths. Its 28 documented problems offer high-friction crimps, slopers, and scenic mountaintop views.",
+    "closestCatholicChurch": {
+      "name": "Immaculate Conception Roman Catholic Church",
+      "address": "129 Graham Ave, Brookville, PA 15825",
+      "distanceMiles": 11.5,
+      "driveTimeMinutes": 19,
+      "churchCoords": {
+        "lat": 41.177,
+        "lng": -79.0438
+      },
+      "baselineDirections": "From the church on Graham Ave, head north on PA-36 N toward Sigel. Turn right onto PA-949 N, then turn right onto Corbett Rd (Clear Creek State Forest) and follow signs to the Beartown Rocks parking lot."
+    }
+  },
+  {
+    "id": "clear-creek-state-park",
+    "name": "Clear Creek State Park",
+    "region": "Northwest PA",
+    "disciplines": [
+      "Bouldering",
+      "Trad"
+    ],
+    "routeCount": 10,
+    "routeCountNote": "~10 exploratory problems & outcrops",
+    "gradeRange": "V0 - V5 / 5.4 - 5.9",
+    "rockType": "Pottsville Sandstone",
+    "cragCoords": {
+      "lat": 41.3264,
+      "lng": -79.1056
+    },
+    "description": "Bordering the Clarion River in Jefferson County, Clear Creek State Park features scattered sandstone outcrops and hillside boulders along its valley trails. Verify DCNR park guidelines before brushing or placing pads.",
+    "closestCatholicChurch": {
+      "name": "Immaculate Conception Roman Catholic Church",
+      "address": "129 Graham Ave, Brookville, PA 15825",
+      "distanceMiles": 14.2,
+      "driveTimeMinutes": 22,
+      "churchCoords": {
+        "lat": 41.177,
+        "lng": -79.0438
+      },
+      "baselineDirections": "From the church on Graham Ave, take PA-36 N north through Sigel and turn right onto PA-949 N into Clear Creek State Park. Park near the park office or river day-use lots to access valley outcrops."
+    }
+  },
+  {
+    "id": "cook-forest-seneca-point",
+    "name": "Cook Forest State Park (Seneca Point)",
+    "region": "Northwest PA",
+    "disciplines": [
+      "Bouldering"
+    ],
+    "routeCount": 8,
+    "routeCountNote": "~8 documented outcrops (check DCNR rules)",
+    "gradeRange": "V0 - V4",
+    "rockType": "Sandstone & Conglomerate",
+    "cragCoords": {
+      "lat": 41.3332,
+      "lng": -79.209
+    },
+    "description": "Near Seneca Point and the historic Fire Tower in Cook Forest State Park, massive mossy sandstone blocks sit amid old-growth hemlock forest. Many formations are look-only to protect fragile root systems, so verify DCNR rules before climbing.",
+    "closestCatholicChurch": {
+      "name": "Immaculate Conception Catholic Church",
+      "address": "715 Main St, Clarion, PA 16214",
+      "distanceMiles": 15.8,
+      "driveTimeMinutes": 24,
+      "churchCoords": {
+        "lat": 41.2127,
+        "lng": -79.3838
+      },
+      "baselineDirections": "From the church on Main St, head east on US-322 E and turn left onto PA-36 N toward Cooksburg. Cross the Clarion River into Cook Forest State Park and follow River Rd / Fire Tower Rd to the Seneca Point parking area."
+    }
+  },
+  {
+    "id": "panther-caves",
+    "name": "Panther Caves (Allegheny River)",
+    "region": "Northwest PA",
+    "disciplines": [
+      "Bouldering",
+      "Trad"
+    ],
+    "routeCount": 12,
+    "routeCountNote": "12 routes & problems",
+    "gradeRange": "V0 - V5+ / 5.4 - 5.6",
+    "rockType": "Allegheny Sandstone",
+    "cragCoords": {
+      "lat": 41.443,
+      "lng": -79.6329
+    },
+    "description": "A secluded sandstone cliff and boulder band along the Allegheny River upriver from Oil City toward Henrys Bend. Features 10 documented boulder problems up to V5+ and two top-rope lines on cliffs up to 75 feet tall.",
+    "closestCatholicChurch": {
+      "name": "St. Stephen Roman Catholic Church",
+      "address": "21 State St, Oil City, PA 16301",
+      "distanceMiles": 6.8,
+      "driveTimeMinutes": 13,
+      "churchCoords": {
+        "lat": 41.4345,
+        "lng": -79.7121
+      },
+      "baselineDirections": "From the church on State St, cross the Allegheny River and head east on US-62 N / River Rd toward President and Henrys Bend. Park at the pull-off near the river trail and hike along the bank to the sandstone bluffs."
+    }
+  },
+  {
+    "id": "eagle-rock-ridge-oil-creek",
+    "name": "Eagle Rock Ridge (Oil Creek / President)",
+    "region": "Northwest PA",
+    "disciplines": [
+      "Bouldering"
+    ],
+    "routeCount": 10,
+    "routeCountNote": "~10 exploratory problems",
+    "gradeRange": "V0 - V6",
+    "rockType": "Sandstone",
+    "cragCoords": {
+      "lat": 41.5154,
+      "lng": -79.681
+    },
+    "description": "Scattered along the wooded ridges between Oil Creek State Park and President, PA, Eagle Rock Ridge offers quiet, exploratory sandstone bouldering. Bring a wire brush for moss and expect backcountry approaches.",
+    "closestCatholicChurch": {
+      "name": "St. Stephen Roman Catholic Church",
+      "address": "21 State St, Oil City, PA 16301",
+      "distanceMiles": 7.5,
+      "driveTimeMinutes": 14,
+      "churchCoords": {
+        "lat": 41.4345,
+        "lng": -79.7121
+      },
+      "baselineDirections": "From the church on State St, head north on PA-8 N through Rouseville toward Oil Creek State Park. Follow park roads to the Petroleum Centre or ridge trailhead pull-offs."
+    }
+  },
+  {
+    "id": "deer-rock-clarion",
+    "name": "Deer Rock (Clarion)",
+    "region": "Northwest PA",
+    "disciplines": [
+      "Bouldering",
+      "Trad"
+    ],
+    "routeCount": 11,
+    "routeCountNote": "~11 problems & top-ropes",
+    "gradeRange": "V0 - V6 / 5.5 - 5.9",
+    "rockType": "Sandstone",
+    "cragCoords": {
+      "lat": 41.298,
+      "lng": -79.485
+    },
+    "description": "A secluded riverside bouldering area near Clarion and YMCA Camp Coffman featuring sandstone blocks up to 40 feet tall and a 30-foot top-rope ledge. Approached via a 1-mile sandy river path marked with orange triangles.",
+    "closestCatholicChurch": {
+      "name": "Immaculate Conception Catholic Church",
+      "address": "715 Main St, Clarion, PA 16214",
+      "distanceMiles": 9.8,
+      "driveTimeMinutes": 17,
+      "churchCoords": {
+        "lat": 41.2127,
+        "lng": -79.3838
+      },
+      "baselineDirections": "From the church on Main St, head north on PA-66 N / PA-208 W toward Shippenville and Fryburg, then follow local roads to the YMCA Camp Coffman entrance pull-off and hike 1 mile upstream."
+    }
+  },
+  {
+    "id": "baker-rocks-candy-shoppe",
+    "name": "Baker Rocks (The Candy Shoppe)",
+    "region": "Northwest PA",
+    "disciplines": [
+      "Bouldering"
+    ],
+    "routeCount": 15,
+    "routeCountNote": "~15 exploratory problems",
+    "gradeRange": "V0 - V6",
+    "rockType": "Sandstone",
+    "cragCoords": {
+      "lat": 41.8297,
+      "lng": -79.4502
+    },
+    "description": "Located on State Game Lands near PA-426 in Warren County, Baker Rocks is a wooded hillside littered with sizable sandstone boulders. Offers great development potential and minimal access restrictions outside hunting seasons.",
+    "closestCatholicChurch": {
+      "name": "St. Thomas the Apostle Parish",
+      "address": "203 W Washington St, Corry, PA 16407",
+      "distanceMiles": 14.5,
+      "driveTimeMinutes": 22,
+      "churchCoords": {
+        "lat": 41.9228,
+        "lng": -79.6414
+      },
+      "baselineDirections": "From the church on W Washington St, head east on US-6 E through Columbus and turn south onto PA-426 S toward Spring Creek. Park at the State Game Lands pull-off near 41.8315, -79.4624 and hike east into the boulders."
+    }
+  },
+  {
+    "id": "wintergreen-gorge-erie",
+    "name": "Wintergreen Gorge (Erie)",
+    "region": "Northwest PA",
+    "disciplines": [
+      "Bouldering",
+      "Trad"
+    ],
+    "routeCount": 6,
+    "routeCountNote": "~6 scrambling & shale/sandstone lines",
+    "gradeRange": "V0 - V3 / 5.3 - 5.7",
+    "rockType": "Erie Shale & Sandstone",
+    "cragCoords": {
+      "lat": 42.1099,
+      "lng": -79.9946
+    },
+    "description": "A 250-foot-deep gorge carved by Fourmile Creek adjacent to Penn State Behrend in Erie County. Known for rugged scrambling along Devils Backbone; technical climbing is limited by soft, erodible shale and conservation rules.",
+    "closestCatholicChurch": {
+      "name": "Our Lady of Mercy Parish",
+      "address": "837 Bartlett Rd, Harborcreek, PA 16421",
+      "distanceMiles": 6.4,
+      "driveTimeMinutes": 12,
+      "churchCoords": {
+        "lat": 42.1786,
+        "lng": -79.9537
+      },
+      "baselineDirections": "From the church on Bartlett Rd, head south on Station Rd (PA-430 W) toward Penn State Behrend. Turn right onto Cooper Rd and park at the Wintergreen Gorge trailhead lot."
+    }
+  },
+  {
+    "id": "mcconnells-mill-rim-road",
+    "name": "McConnells Mill — Rim Road",
+    "region": "Western PA",
+    "disciplines": [
+      "Trad",
+      "Sport",
+      "Bouldering"
+    ],
+    "routeCount": 120,
+    "routeCountNote": "~120 routes & problems",
+    "gradeRange": "5.4 - 5.13b / V0 - V11",
+    "rockType": "Pottsville Sandstone",
+    "cragCoords": {
+      "lat": 40.953,
+      "lng": -80.1725
+    },
+    "description": "The primary and most concentrated climbing sector in McConnells Mill State Park, featuring Island Block, Five Finger Block, Ross Boulder, and The Projects. Offers classic Western PA sandstone top-ropes, trad, sport, and highball boulders.",
+    "closestCatholicChurch": {
+      "name": "St. Christopher at the Lake Church",
+      "address": "229 N Franklin St, Prospect, PA 16052",
+      "distanceMiles": 9.8,
+      "driveTimeMinutes": 16,
+      "churchCoords": {
+        "lat": 40.8925,
+        "lng": -80.0305
+      },
+      "baselineDirections": "From the church on N Franklin St, head west on US-422 W past Moraine State Park toward Portersville. Turn right onto US-19 N, then left onto McConnells Mill Rd and follow Rim Rd to the designated climbing parking areas."
+    },
+    "photos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/McConnells_Mill_State_Park_Bridge.jpg/1280px-McConnells_Mill_State_Park_Bridge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "McConnells Mill State Park Bridge",
+        "credit": "Wikimedia Commons (CC BY 4.0)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:McConnells_Mill_State_Park_Bridge.jpg"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/McConnells_Mill_State_Park_Fishing.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "caption": "McConnells Mill State Park Fishing",
+        "credit": "Wikimedia Commons (CC BY-SA 3.0)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:McConnells_Mill_State_Park_Fishing.jpg"
+      }
+    ]
+  },
+  {
+    "id": "mcconnells-mill-breakneck-bridge",
+    "name": "McConnells Mill — Breakneck Bridge",
+    "region": "Western PA",
+    "disciplines": [
+      "Trad",
+      "Bouldering"
+    ],
+    "routeCount": 18,
+    "routeCountNote": "~18 routes & problems",
+    "gradeRange": "5.6 - 5.11a / V0 - V7",
+    "rockType": "Pottsville Sandstone",
+    "cragCoords": {
+      "lat": 40.9415,
+      "lng": -80.1765
+    },
+    "description": "A quieter, shaded gorge sector south of the covered bridge near Breakneck Falls. Known for creekside sandstone boulders like The Vibrating Rabbit (V5) and adventurous trad and top-rope lines like The Soggy Noggin (5.11a).",
+    "closestCatholicChurch": {
+      "name": "Holy Redeemer Church (Divine Grace Parish)",
+      "address": "415 Fourth St, Ellwood City, PA 16117",
+      "distanceMiles": 9.6,
+      "driveTimeMinutes": 17,
+      "churchCoords": {
+        "lat": 40.8524,
+        "lng": -80.2901
+      },
+      "baselineDirections": "From the church on Fourth St, head east on PA-288 E and turn left onto PA-65 N toward Portersville. Turn right onto Cheeseman Rd / Breakneck Bridge Rd to reach the Breakneck Bridge parking pull-off."
+    }
+  },
+  {
+    "id": "mcconnells-mill-alpha-pass",
+    "name": "McConnells Mill — Alpha Pass",
+    "region": "Western PA",
+    "disciplines": [
+      "Trad",
+      "Bouldering"
+    ],
+    "routeCount": 12,
+    "routeCountNote": "~12 exploratory routes & blocks",
+    "gradeRange": "5.5 - 5.10 / V0 - V4",
+    "rockType": "Pottsville Sandstone",
+    "cragCoords": {
+      "lat": 40.9612,
+      "lng": -80.171
+    },
+    "description": "Located at the northern end of McConnells Mill State Park along the Slippery Rock Creek gorge and North Country Trail. Features steep, forested sandstone cliff bands with exploratory trad and top-rope lines.",
+    "closestCatholicChurch": {
+      "name": "St. Peter Church (St. Faustina Parish)",
+      "address": "670 S Main St, Slippery Rock, PA 16057",
+      "distanceMiles": 10.5,
+      "driveTimeMinutes": 17,
+      "churchCoords": {
+        "lat": 41.0543,
+        "lng": -80.0531
+      },
+      "baselineDirections": "From the church on S Main St, head south on PA-173 S / Kiester Rd toward US-19 S. Continue south on US-19 S, turn right onto McConnells Mill Rd, and park at the Alpha Pass trailhead lot."
+    }
+  },
+  {
+    "id": "mcconnells-mill-hells-hollow",
+    "name": "McConnells Mill — Hells Hollow Gorge",
+    "region": "Western PA",
+    "disciplines": [
+      "Bouldering",
+      "Trad"
+    ],
+    "routeCount": 8,
+    "routeCountNote": "~8 creekside boulders & outcrops",
+    "gradeRange": "V0 - V4 / 5.4 - 5.8",
+    "rockType": "Pottsville Sandstone",
+    "cragCoords": {
+      "lat": 40.9285,
+      "lng": -80.1975
+    },
+    "description": "Situated at the southern end of McConnells Mill along Hells Run, this scenic gorge features scattered sandstone boulders and outcrops. Respect heavy hiker traffic and avoid historic lime kiln structures.",
+    "closestCatholicChurch": {
+      "name": "Holy Redeemer Church (Divine Grace Parish)",
+      "address": "415 Fourth St, Ellwood City, PA 16117",
+      "distanceMiles": 8.2,
+      "driveTimeMinutes": 15,
+      "churchCoords": {
+        "lat": 40.8524,
+        "lng": -80.2901
+      },
+      "baselineDirections": "From the church on Fourth St, head north on Fifth St / Fountain Ave to PA-488 E / Portersville Rd. Turn left onto Shaffer Rd and follow signs to the Hells Hollow parking lot."
+    }
+  },
+  {
+    "id": "ohiopyle-meadow-run",
+    "name": "Ohiopyle — Meadow Run & Lower Meadow Run",
+    "region": "Western PA",
+    "disciplines": [
+      "Trad",
+      "Sport",
+      "Bouldering"
+    ],
+    "routeCount": 15,
+    "routeCountNote": "~15 routes & ice/mixed lines",
+    "gradeRange": "5.6 - 5.11c / V1 - V7",
+    "rockType": "Homewood Sandstone",
+    "cragCoords": {
+      "lat": 39.8588,
+      "lng": -79.4961
+    },
+    "description": "Set along scenic Meadow Run in Ohiopyle State Park, this classic Laurel Highlands zone offers bolted sport anchors, trad cracks, and stream-side boulders, plus winter mixed/ice lines at Lower Meadow Run.",
+    "closestCatholicChurch": {
+      "name": "St. Joan of Arc Roman Catholic Church",
+      "address": "3523 National Pike, Farmington, PA 15437",
+      "distanceMiles": 11.4,
+      "driveTimeMinutes": 18,
+      "churchCoords": {
+        "lat": 39.816,
+        "lng": -79.664
+      },
+      "baselineDirections": "From the church on US-40 (National Pike), head east toward Farmington and turn left onto PA-381 N toward Ohiopyle. Turn left onto Meadow Run Rd and park at the Natural Waterslides / Meadow Run climbing lot."
+    },
+    "photos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Meadow_Run_waterslide.jpg/1280px-Meadow_Run_waterslide.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Meadow Run waterslide",
+        "credit": "Wikimedia Commons (Public domain)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Meadow_Run_waterslide.jpg"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/79/Natural_Waterslide%2C_Ohiopyle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "caption": "Natural Waterslide, Ohiopyle",
+        "credit": "Wikimedia Commons (CC BY 2.0)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Natural_Waterslide,_Ohiopyle.jpg"
+      }
+    ]
+  },
+  {
+    "id": "ohiopyle-falls-city-boulders",
+    "name": "Ohiopyle — Falls City Boulders (The Pyle)",
+    "region": "Western PA",
+    "disciplines": [
+      "Bouldering"
+    ],
+    "routeCount": 76,
+    "routeCountNote": "76 problems",
+    "gradeRange": "V0 - V10",
+    "rockType": "Homewood Sandstone",
+    "cragCoords": {
+      "lat": 39.8665,
+      "lng": -79.4995
+    },
+    "description": "Ohiopyle's premier bouldering field, located right along the Laurel Highlands Hiking Trail near mile marker 1. Home to 76 documented problems on gritty Homewood sandstone blocks ranging from steep roofs to technical faces.",
+    "closestCatholicChurch": {
+      "name": "St. Joan of Arc Roman Catholic Church",
+      "address": "3523 National Pike, Farmington, PA 15437",
+      "distanceMiles": 11.8,
+      "driveTimeMinutes": 19,
+      "churchCoords": {
+        "lat": 39.816,
+        "lng": -79.664
+      },
+      "baselineDirections": "From the church on US-40, head east to PA-381 N and drive north into Ohiopyle. Park at the Laurel Highlands Hiking Trailhead lot near the Youghiogheny River bridge and hike uphill past mile marker 1."
+    }
+  },
+  {
+    "id": "ohiopyle-school-house-maple-wall",
+    "name": "Ohiopyle — School House Crag & Maple Wall",
+    "region": "Western PA",
+    "disciplines": [
+      "Sport",
+      "Trad"
+    ],
+    "routeCount": 24,
+    "routeCountNote": "~24 routes",
+    "gradeRange": "5.5 - 5.12a",
+    "rockType": "Homewood Sandstone",
+    "cragCoords": {
+      "lat": 39.914,
+      "lng": -79.4782
+    },
+    "description": "Steep, overhanging Homewood sandstone cliffs rising up to 90 feet along the Great Allegheny Passage (GAP) trail north of Ohiopyle. Features well-bolted sport classics like Soul Rebel (5.12a) and Flying Dutchman (5.5).",
+    "closestCatholicChurch": {
+      "name": "St. Joan of Arc Roman Catholic Church",
+      "address": "3523 National Pike, Farmington, PA 15437",
+      "distanceMiles": 14.5,
+      "driveTimeMinutes": 23,
+      "churchCoords": {
+        "lat": 39.816,
+        "lng": -79.664
+      },
+      "baselineDirections": "From the church on US-40, head east to PA-381 N through Ohiopyle and continue north to the Bruner Run / Ramcat GAP trailhead parking. Hike or bike along the GAP trail to the cliff walls."
+    }
+  },
+  {
+    "id": "ohiopyle-proving-grounds",
+    "name": "Ohiopyle — Proving Grounds",
+    "region": "Western PA",
+    "disciplines": [
+      "Bouldering",
+      "Sport"
+    ],
+    "routeCount": 33,
+    "routeCountNote": "~33 problems & sport routes",
+    "gradeRange": "V1 - V9 / 5.8 - 5.11d",
+    "rockType": "Homewood Sandstone",
+    "cragCoords": {
+      "lat": 39.882,
+      "lng": -79.491
+    },
+    "description": "A more remote Ohiopyle sector featuring a cluster of short sport routes alongside a high-quality sandstone bouldering zone with tall highball problems.",
+    "closestCatholicChurch": {
+      "name": "St. Joan of Arc Roman Catholic Church",
+      "address": "3523 National Pike, Farmington, PA 15437",
+      "distanceMiles": 12.9,
+      "driveTimeMinutes": 21,
+      "churchCoords": {
+        "lat": 39.816,
+        "lng": -79.664
+      },
+      "baselineDirections": "From the church on US-40, head east to PA-381 N through Ohiopyle toward Bruner Run. Follow the riverside access trail north from the park parking areas into the Proving Grounds."
+    }
+  },
+  {
+    "id": "beam-rocks",
+    "name": "Beam Rocks (Forbes State Forest)",
+    "region": "Western PA",
+    "disciplines": [
+      "Sport",
+      "Trad",
+      "Bouldering"
+    ],
+    "routeCount": 26,
+    "routeCountNote": "~26 routes & problems",
+    "gradeRange": "5.7 - 5.11c / V0 - V6",
+    "rockType": "Pottsville Sandstone & Gritstone",
+    "cragCoords": {
+      "lat": 40.1331,
+      "lng": -79.1639
+    },
+    "description": "Sitting at nearly 2,600 feet in Forbes State Forest, Beam Rocks features 25-to-70-foot sandstone cliffs equipped by SWPACC with bolted sport anchors alongside trad lines and base bouldering along the Laurel Highlands Hiking Trail.",
+    "closestCatholicChurch": {
+      "name": "Holy Trinity Parish",
+      "address": "342 W Main St, Ligonier, PA 15658",
+      "distanceMiles": 10.2,
+      "driveTimeMinutes": 17,
+      "churchCoords": {
+        "lat": 40.2415,
+        "lng": -79.2458
+      },
+      "baselineDirections": "From the church on W Main St, head east on US-30 E past Laughlintown and turn right onto Laurel Summit Rd near the Laurel Mountain summit. Drive 4 miles south to the Beam Rocks gravel parking lot and hike 0.5 miles to the cliff."
+    }
+  },
+  {
+    "id": "breakneck-rocks-connellsville",
+    "name": "Breakneck Rocks (Connellsville)",
+    "region": "Western PA",
+    "disciplines": [
+      "Sport",
+      "Trad",
+      "Bouldering"
+    ],
+    "routeCount": 32,
+    "routeCountNote": "~32 routes & problems",
+    "gradeRange": "5.5 - 5.12b / V0 - V5",
+    "rockType": "Sandstone",
+    "cragCoords": {
+      "lat": 40.0347,
+      "lng": -79.5431
+    },
+    "description": "A compact, northeast-facing sandstone cliff near Connellsville maintained through a SWPACC partnership. Offers over two dozen technical face-climbing sport routes from Eclipse (5.6) to Diesel (5.12b).",
+    "closestCatholicChurch": {
+      "name": "Immaculate Conception Parish",
+      "address": "148 E Crawford Ave, Connellsville, PA 15425",
+      "distanceMiles": 3.8,
+      "driveTimeMinutes": 8,
+      "churchCoords": {
+        "lat": 40.0161,
+        "lng": -79.59
+      },
+      "baselineDirections": "From the church on E Crawford Ave, head northeast on Breakneck Rd / Bullskin St toward the community of Breakneck. Park only in the designated SWPACC climber lot and follow the short trail to the wall."
+    }
+  },
+  {
+    "id": "laurelville-retreat-center",
+    "name": "Laurelville Retreat Center (Mt. Pleasant)",
+    "region": "Western PA",
+    "disciplines": [
+      "Sport",
+      "Bouldering"
+    ],
+    "routeCount": 45,
+    "routeCountNote": "~45 routes & problems",
+    "gradeRange": "5.6 - 5.11d / V0 - V8",
+    "rockType": "Sandstone",
+    "cragCoords": {
+      "lat": 40.1525,
+      "lng": -79.4754
+    },
+    "description": "A 600-acre retreat property in the Laurel Highlands partnering with SWPACC to welcome climbers. Features established bouldering at the Red Trail and Hemlocks areas plus newly bolted sport routes on Split Rock Wall and Big Red.",
+    "closestCatholicChurch": {
+      "name": "Visitation of the Blessed Virgin Mary Parish",
+      "address": "740 Walnut St, Mount Pleasant, PA 15666",
+      "distanceMiles": 5.6,
+      "driveTimeMinutes": 10,
+      "churchCoords": {
+        "lat": 40.1507,
+        "lng": -79.5574
+      },
+      "baselineDirections": "From the church on Walnut St, head east on PA-31 E toward Donegal. Turn right onto PA-982 S and follow signs onto Laurelville Ln to the climber check-in and parking area."
+    }
+  },
+  {
+    "id": "wolf-rocks-linn-run",
+    "name": "Wolf Rocks (Linn Run / Forbes State Forest)",
+    "region": "Western PA",
+    "disciplines": [
+      "Bouldering",
+      "Trad"
+    ],
+    "routeCount": 12,
+    "routeCountNote": "~12 sandstone outcrops & problems",
+    "gradeRange": "V0 - V5 / 5.4 - 5.8",
+    "rockType": "Pottsville Sandstone",
+    "cragCoords": {
+      "lat": 40.1183,
+      "lng": -79.1762
+    },
+    "description": "Massive jumbled sandstone outcroppings and boulder fields perched 700 feet above the Linn Run Valley near Laurel Summit State Park. Approached via a rocky 2-mile trail past Spruce Flats Bog.",
+    "closestCatholicChurch": {
+      "name": "Holy Trinity Parish",
+      "address": "342 W Main St, Ligonier, PA 15658",
+      "distanceMiles": 11.4,
+      "driveTimeMinutes": 19,
+      "churchCoords": {
+        "lat": 40.2415,
+        "lng": -79.2458
+      },
+      "baselineDirections": "From the church on W Main St, head east on US-30 E and turn right onto Linn Run Rd through Rector and Linn Run State Park. Continue uphill to Laurel Summit State Park and hike the Wolf Rocks Trail."
+    }
+  },
+  {
+    "id": "laurel-hill-state-park",
+    "name": "Laurel Hill State Park",
+    "region": "Western PA",
+    "disciplines": [
+      "Bouldering",
+      "Trad"
+    ],
+    "routeCount": 10,
+    "routeCountNote": "~10 backcountry boulders & outcrops",
+    "gradeRange": "V0 - V5 / 5.4 - 5.8",
+    "rockType": "Sandstone",
+    "cragCoords": {
+      "lat": 40.0133,
+      "lng": -79.2592
+    },
+    "description": "Set in Somerset County's Laurel Highlands, Laurel Hill State Park contains forested sandstone ledges and creekside boulders along Jones Mill Run and the Tram Road trails. Verify DCNR park rules before bouldering.",
+    "closestCatholicChurch": {
+      "name": "St. Peter Parish",
+      "address": "433 W Church St, Somerset, PA 15501",
+      "distanceMiles": 11.2,
+      "driveTimeMinutes": 18,
+      "churchCoords": {
+        "lat": 40.0064,
+        "lng": -79.0873
+      },
+      "baselineDirections": "From the church on W Church St, head west on PA-31 W toward Bakersville. Turn left onto Laurel Hill Park Rd and follow signs into Laurel Hill State Park."
+    }
+  },
+  {
+    "id": "bear-run-nature-reserve",
+    "name": "Bear Run Nature Reserve",
+    "region": "Western PA",
+    "disciplines": [
+      "Bouldering"
+    ],
+    "routeCount": 10,
+    "routeCountNote": "~10 backcountry boulders (conservation rules apply)",
+    "gradeRange": "V0 - V5",
+    "rockType": "Homewood Sandstone",
+    "cragCoords": {
+      "lat": 39.9085,
+      "lng": -79.462
+    },
+    "description": "Adjacent to Fallingwater on the western flank of Laurel Hill, this 5,000-acre Western Pennsylvania Conservancy reserve features rugged boulder gardens along its backcountry loops. Strictly follow WPC conservation guidelines.",
+    "closestCatholicChurch": {
+      "name": "St. Joan of Arc Roman Catholic Church",
+      "address": "3523 National Pike, Farmington, PA 15437",
+      "distanceMiles": 14.0,
+      "driveTimeMinutes": 22,
+      "churchCoords": {
+        "lat": 39.816,
+        "lng": -79.664
+      },
+      "baselineDirections": "From the church on US-40, head east to PA-381 N through Ohiopyle and continue past Fallingwater to the Bear Run Nature Reserve trailhead parking lot."
+    }
+  },
+  {
+    "id": "quebec-run-wild-area",
+    "name": "Quebec Run Wild Area (PA-WV Border)",
+    "region": "Western PA",
+    "disciplines": [
+      "Trad",
+      "Bouldering"
+    ],
+    "routeCount": 15,
+    "routeCountNote": "~15 exploratory cliff lines & boulders",
+    "gradeRange": "5.5 - 5.10 / V0 - V6",
+    "rockType": "Pottsville Sandstone",
+    "cragCoords": {
+      "lat": 39.7583,
+      "lng": -79.6831
+    },
+    "description": "Just north of Coopers Rock (WV) on the Pennsylvania side of Chestnut Ridge, Quebec Run Wild Area in Forbes State Forest hides 8-to-50-foot sandstone cliff bands and boulders amidst dense rhododendron thickets.",
+    "closestCatholicChurch": {
+      "name": "St. Joan of Arc Roman Catholic Church",
+      "address": "3523 National Pike, Farmington, PA 15437",
+      "distanceMiles": 5.8,
+      "driveTimeMinutes": 11,
+      "churchCoords": {
+        "lat": 39.816,
+        "lng": -79.664
+      },
+      "baselineDirections": "From the church on US-40, head west toward Chalk Hill and turn left onto Elliotsville Rd, then right onto Quebec Rd into Forbes State Forest to the Quebec Run Wild Area parking lot."
+    }
+  },
+  {
+    "id": "casparis-dunbar-knobs",
+    "name": "Casparis & The Knobs (Dunbar)",
+    "region": "Western PA",
+    "disciplines": [
+      "Bouldering"
+    ],
+    "routeCount": 80,
+    "routeCountNote": "~80 documented problems (check access/closures)",
+    "gradeRange": "V1 - V14",
+    "rockType": "Pottsville Sandstone",
+    "cragCoords": {
+      "lat": 39.963,
+      "lng": -79.585
+    },
+    "description": "Historic Fayette County bouldering ridges south of Connellsville featuring steep sandstone roofs and hard testpieces like La Lumiere (V14). Portions of Casparis and The Knobs have faced access closures—verify current SWPACC status before visiting.",
+    "closestCatholicChurch": {
+      "name": "Immaculate Conception Parish",
+      "address": "148 E Crawford Ave, Connellsville, PA 15425",
+      "distanceMiles": 4.8,
+      "driveTimeMinutes": 10,
+      "churchCoords": {
+        "lat": 40.0161,
+        "lng": -79.59
+      },
+      "baselineDirections": "From the church on E Crawford Ave, head south on S Pittsburgh St / PA-201 toward Dunbar, then follow local ridge roads toward State Game Lands 51 and Casparis Rd (respecting posted access signs)."
+    }
+  },
+  {
+    "id": "raccoon-creek-state-park",
+    "name": "Raccoon Creek State Park",
+    "region": "Western PA",
+    "disciplines": [
+      "Bouldering"
+    ],
+    "routeCount": 8,
+    "routeCountNote": "~8 exploratory sandstone blocks",
+    "gradeRange": "V0 - V4",
+    "rockType": "Sandstone",
+    "cragCoords": {
+      "lat": 40.5035,
+      "lng": -80.4247
+    },
+    "description": "One of Pennsylvania's largest state parks in Beaver County, Raccoon Creek features scattered sandstone outcrops and creekside boulders along its 19.5-mile Raccoon Loop and valley trails.",
+    "closestCatholicChurch": {
+      "name": "Our Lady of Fatima Church (Mary, Queen of Saints Parish)",
+      "address": "2270 Brodhead Rd, Aliquippa, PA 15001",
+      "distanceMiles": 12.6,
+      "driveTimeMinutes": 20,
+      "churchCoords": {
+        "lat": 40.5878,
+        "lng": -80.2554
+      },
+      "baselineDirections": "From the church on Brodhead Rd, head south on PA-151 W / Gringo Rd and turn left onto PA-18 S toward Frankfort Springs. Follow PA-18 S directly into Raccoon Creek State Park."
+    }
+  },
+  {
+    "id": "quemahoning-somerset",
+    "name": "Quemahoning / Somerset Highlands",
+    "region": "Western PA",
+    "disciplines": [
+      "Bouldering"
+    ],
+    "routeCount": 10,
+    "routeCountNote": "~10 exploratory sandstone boulders",
+    "gradeRange": "V0 - V5",
+    "rockType": "Sandstone",
+    "cragCoords": {
+      "lat": 40.174,
+      "lng": -78.992
+    },
+    "description": "Surrounding the Quemahoning Reservoir and nearby Somerset/Johnstown ridges, this Laurel Highlands zone holds scattered pockets of gritty Western PA sandstone boulders alongside miles of trail.",
+    "closestCatholicChurch": {
+      "name": "All Saints Parish",
+      "address": "325 Quemahoning St, Boswell, PA 15531",
+      "distanceMiles": 3.4,
+      "driveTimeMinutes": 7,
+      "churchCoords": {
+        "lat": 40.1544,
+        "lng": -79.0279
+      },
+      "baselineDirections": "From the church on Quemahoning St, head east on PA-601 N / Quemahoning Dam Rd toward Hollsopple and follow signs to the Quemahoning Reservoir recreation area and ridge trails."
+    }
+  },
+  {
+    "id": "mt-davis-meyersdale",
+    "name": "Mt. Davis / Meyersdale (Forbes State Forest)",
+    "region": "Western PA",
+    "disciplines": [
+      "Bouldering",
+      "Trad"
+    ],
+    "routeCount": 14,
+    "routeCountNote": "~14 ridge outcrops & problems",
+    "gradeRange": "V0 - V5 / 5.4 - 5.8",
+    "rockType": "Pottsville Sandstone",
+    "cragCoords": {
+      "lat": 39.7862,
+      "lng": -79.1759
+    },
+    "description": "At 3,213 feet, Pennsylvania's highest peak on Negro Mountain in Forbes State Forest features weathered Pottsville sandstone outcrops and ridge-top boulders near the observation tower and High Point Trail.",
+    "closestCatholicChurch": {
+      "name": "Saints Philip and James Parish",
+      "address": "247 High St, Meyersdale, PA 15552",
+      "distanceMiles": 10.4,
+      "driveTimeMinutes": 18,
+      "churchCoords": {
+        "lat": 39.8146,
+        "lng": -79.0232
+      },
+      "baselineDirections": "From the church on High St, head south on PA-219 Bus / Main St and turn right onto Mt Davis Rd / South Wolf Rock Rd. Follow forest signs uphill to the Mt. Davis observation tower parking area."
+    }
+  },
+  {
+    "id": "ralph-stover-high-rocks",
+    "name": "Ralph Stover State Park (High Rocks)",
+    "region": "Eastern PA",
+    "disciplines": [
+      "Trad",
+      "Sport",
+      "Bouldering"
+    ],
+    "gradeRange": "5.3 - 5.12a / V0 - V6",
+    "rockType": "Argillite & Shale",
+    "cragCoords": {
+      "lat": 40.4409,
+      "lng": -75.101
+    },
+    "description": "High Rocks is Bucks County's classic cliff band overlooking Tohickon Creek, offering vertical to slightly overhanging Lockatong argillite routes. It is a longtime staple for Philadelphia-area trad, top-rope, and select bolted face climbs.",
+    "closestCatholicChurch": {
+      "name": "St. John the Baptist Catholic Church",
+      "address": "4050 Durham Rd, Ottsville, PA 18942",
+      "distanceMiles": 6.4,
+      "driveTimeMinutes": 12,
+      "churchCoords": {
+        "lat": 40.4925,
+        "lng": -75.1759
+      },
+      "baselineDirections": "From the church parking lot, turn left onto PA-412 S (Durham Rd) and merge onto PA-611 S toward Pipersville. Turn left onto Stump Rd, continue onto Tory Rd and State Park Rd to the High Rocks parking lot, then walk 5 minutes to the cliff overlook and descent trails."
+    },
+    "routeCount": 133,
+    "routeCountNote": "~133 routes & problems",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/HighRocksVista.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "caption": "HighRocksVista",
+        "credit": "Wikimedia Commons (Public domain)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:HighRocksVista.JPG"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/RalphStover.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "caption": "RalphStover",
+        "credit": "Wikimedia Commons (CC BY 2.5)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:RalphStover.jpg"
+      }
+    ]
+  },
+  {
+    "id": "haycock-mountain",
+    "name": "Haycock Mountain",
+    "region": "Eastern PA",
+    "disciplines": [
+      "Bouldering"
+    ],
+    "gradeRange": "V0 - V11",
+    "rockType": "Diabase",
+    "cragCoords": {
+      "lat": 40.4886,
+      "lng": -75.2192
+    },
+    "description": "Located in State Game Lands 157 adjacent to Nockamixon State Park, Haycock Mountain is one of Pennsylvania's premier bouldering destinations. Its dense Triassic diabase boulder fields feature steep roofs, sharp crimps, and technical mantles.",
+    "closestCatholicChurch": {
+      "name": "Old St. John the Baptist Catholic Church",
+      "address": "453 Haycock Run Rd, Kintnersville, PA 18930",
+      "distanceMiles": 1.6,
+      "driveTimeMinutes": 4,
+      "churchCoords": {
+        "lat": 40.4997,
+        "lng": -75.2056
+      },
+      "baselineDirections": "From the historic church lot on Haycock Run Rd, head southwest toward Mountain View Dr and turn onto Top Rock Trail / Park Rd toward the State Game Lands 157 parking pull-offs near the base of Haycock Mountain. Follow the main approach trails uphill into the diabase boulder fields."
+    },
+    "routeCount": 300,
+    "routeCountNote": "300+ problems (1,000+ in guidebooks)"
+  },
+  {
+    "id": "birdsboro-quarry",
+    "name": "Birdsboro Quarry",
+    "region": "Eastern PA",
+    "disciplines": [
+      "Sport"
+    ],
+    "gradeRange": "5.2 - 5.14a",
+    "rockType": "Diabase (Trap Rock)",
+    "cragCoords": {
+      "lat": 40.2505,
+      "lng": -75.8229
+    },
+    "description": "Birdsboro Quarry is Eastern Pennsylvania's largest sport climbing hub, boasting over 150 bolted routes on machine-cut diabase walls in Berks County. Climbs range from beginner slabs to steep, technical faces; helmets are strongly recommended.",
+    "closestCatholicChurch": {
+      "name": "Immaculate Conception B.V.M. Catholic Church",
+      "address": "905 Chestnut St, Douglassville, PA 19518",
+      "distanceMiles": 4.5,
+      "driveTimeMinutes": 9,
+      "churchCoords": {
+        "lat": 40.2476,
+        "lng": -75.7601
+      },
+      "baselineDirections": "From the church lot, head west on Chestnut St toward US-422 W/PA-724 W and follow PA-724 W into Birdsboro. Turn left onto PA-345 S (Chestnut St / Haycreek Rd), then follow Signs/access road toward the Birdsboro Municipal Authority parking area and hike 15 minutes along the quarry road to the walls."
+    },
+    "routeCount": 178,
+    "routeCountNote": "178 routes"
+  },
+  {
+    "id": "delaware-water-gap-mt-minsi",
+    "name": "Delaware Water Gap (Mt. Minsi)",
+    "region": "Eastern PA",
+    "disciplines": [
+      "Trad"
+    ],
+    "gradeRange": "5.0 - 5.12+",
+    "rockType": "Metaquartzite & Conglomerate",
+    "cragCoords": {
+      "lat": 40.9592,
+      "lng": -75.13
+    },
+    "description": "Rising above the Delaware River on the Pennsylvania side of the Water Gap, Mt. Minsi offers rugged multi-pitch traditional climbing on Shawangunk-formation metaquartzite. Seasonal peregrine falcon closures apply in spring and early summer.",
+    "closestCatholicChurch": {
+      "name": "St. Matthew's Catholic Church",
+      "address": "78 Ridgeway St, East Stroudsburg, PA 18301",
+      "distanceMiles": 4.8,
+      "driveTimeMinutes": 9,
+      "churchCoords": {
+        "lat": 41.0068,
+        "lng": -75.1843
+      },
+      "baselineDirections": "From the church parking lot, head south on Ridgeway St toward Prospect St and merge onto I-80 E toward Delaware Water Gap. Take Exit 310 for PA-611 S, continue south past the Point of Gap Overlook to the second gravel pullout on the right near Cold Air Cave, and follow the steep climber's trail up to the cliff base."
+    },
+    "routeCount": 70,
+    "routeCountNote": "70 routes"
+  },
+  {
+    "id": "jim-thorpe-lehigh-gorge",
+    "name": "Jim Thorpe (Lehigh Gorge)",
+    "region": "Eastern PA",
+    "disciplines": [
+      "Trad",
+      "Bouldering"
+    ],
+    "gradeRange": "5.4 - 5.11c / V0 - V7",
+    "rockType": "Pottsville Conglomerate",
+    "cragCoords": {
+      "lat": 40.8731,
+      "lng": -75.7364
+    },
+    "description": "Surrounding the historic town of Jim Thorpe in Lehigh Gorge State Park, crags like Eagle Cliff and gorge-side boulders feature quartz-pebble Pottsville conglomerate. Always verify current DCNR and EPAC access guidelines before climbing in the gorge.",
+    "closestCatholicChurch": {
+      "name": "Immaculate Conception Catholic Church",
+      "address": "180 W Broadway, Jim Thorpe, PA 18229",
+      "distanceMiles": 1.8,
+      "driveTimeMinutes": 5,
+      "churchCoords": {
+        "lat": 40.8735,
+        "lng": -75.736
+      },
+      "baselineDirections": "From the church on West Broadway, head east down Broadway toward Race St and turn north onto PA-209 N / Coalport Rd toward the Lehigh Gorge State Park trailhead parking near Glen Onoko. Follow the D&L Trail north along the Lehigh River to reach the gorge crags and boulder fields."
+    },
+    "routeCount": 35,
+    "routeCountNote": "~35 routes & problems",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/33/LGSP_Rockport_access.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "caption": "LGSP Rockport access",
+        "credit": "Wikimedia Commons (CC BY 2.0)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:LGSP_Rockport_access.jpg"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Lehigh_Gorge_State_Park.PNG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "caption": "Lehigh Gorge State Park",
+        "credit": "Wikimedia Commons (CC BY-SA 3.0)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lehigh_Gorge_State_Park.PNG"
+      }
+    ]
+  },
+  {
+    "id": "mocanaqua",
+    "name": "Mocanaqua (Shickshinny)",
+    "region": "Eastern PA",
+    "disciplines": [
+      "Sport",
+      "Trad",
+      "Bouldering"
+    ],
+    "gradeRange": "5.5 - 5.14a / V0 - V11",
+    "rockType": "Quartzite",
+    "cragCoords": {
+      "lat": 41.1482,
+      "lng": -76.1447
+    },
+    "description": "Set on the forested ridge above Mocanaqua and Shickshinny in Luzerne County, this area offers steep quartzite bouldering and technical roped sectors. Check Eastern Pennsylvania Alliance of Climbers (EPAC) updates for current landowner access status.",
+    "closestCatholicChurch": {
+      "name": "St. Mary, Our Lady of Perpetual Help Catholic Church",
+      "address": "130 Rectory Rd, Mocanaqua, PA 18655",
+      "distanceMiles": 3.1,
+      "driveTimeMinutes": 7,
+      "churchCoords": {
+        "lat": 41.1118,
+        "lng": -76.1385
+      },
+      "baselineDirections": "From the church parking lot on Rectory Rd, head north toward Main St in Mocanaqua and continue toward the Susquehanna River bridge / Pond Hill Rd approach. Park at the designated public pull-offs and follow the ridge trail uphill to the quartzite cliffs and boulders."
+    },
+    "routeCount": 45,
+    "routeCountNote": "~45 routes & problems"
+  },
+  {
+    "id": "south-mountain-bauer-rock",
+    "name": "South Mountain (Bauer Rock)",
+    "region": "Lehigh Valley",
+    "disciplines": [
+      "Bouldering"
+    ],
+    "gradeRange": "V0 - V7",
+    "rockType": "Hornblende Gneiss",
+    "cragCoords": {
+      "lat": 40.5684,
+      "lng": -75.4355
+    },
+    "description": "Located in Big Rock Park on the Allentown-Emmaus border, Bauer Rock is the Lehigh Valley's signature local bouldering spot. Its ancient Reading Prong hornblende gneiss features slabs, cracks, and steep satellite blocks.",
+    "closestCatholicChurch": {
+      "name": "St. Ann Roman Catholic Church",
+      "address": "415 S 6th St, Emmaus, PA 18049",
+      "distanceMiles": 4.4,
+      "driveTimeMinutes": 10,
+      "churchCoords": {
+        "lat": 40.5287,
+        "lng": -75.4942
+      },
+      "baselineDirections": "From the church parking lot, head northeast on S 6th St toward Chestnut St, then take PA-29 N / Emmaus Ave east toward Salisbury Township. Turn right onto E Rock Rd and park at the Big Rock Park pull-off near 560 E Rock Rd, then hike uphill along the fence line to the main pinnacle."
+    },
+    "routeCount": 60,
+    "routeCountNote": "60 problems & routes"
+  },
+  {
+    "id": "boxcar-rocks",
+    "name": "Boxcar Rocks",
+    "region": "Central PA",
+    "disciplines": [
+      "Trad",
+      "Sport",
+      "Bouldering"
+    ],
+    "gradeRange": "5.4 - 5.10c / V0 - V5",
+    "rockType": "Pottsville Conglomerate",
+    "cragCoords": {
+      "lat": 40.5446,
+      "lng": -76.53
+    },
+    "description": "Located in State Game Lands 211 along Sharp Mountain, Boxcar Rocks is a quarter-mile-long corridor of massive, stacked Pottsville conglomerate blocks. Wear blaze orange during PA hunting seasons when approaching the crag.",
+    "closestCatholicChurch": {
+      "name": "Ss. Peter & Paul Chapel (Most Blessed Trinity)",
+      "address": "840 E Grand Ave, Tower City, PA 17980",
+      "distanceMiles": 5.6,
+      "driveTimeMinutes": 11,
+      "churchCoords": {
+        "lat": 40.592,
+        "lng": -76.47
+      },
+      "baselineDirections": "From the chapel on Grand Ave, head west on US-209 S toward Williamstown and turn south onto Gold Mine Rd (PA-4013) into State Game Lands 211. Park at the small gravel pull-off along Gold Mine Rd and hike 10 minutes north to the Main Wall."
+    },
+    "routeCount": 33,
+    "routeCountNote": "33 routes & problems"
+  },
+  {
+    "id": "hunters-rocks",
+    "name": "Hunters Rocks",
+    "region": "Central PA",
+    "disciplines": [
+      "Bouldering"
+    ],
+    "gradeRange": "V0 - V12+",
+    "rockType": "Sandstone & Quartzite",
+    "cragCoords": {
+      "lat": 40.5503,
+      "lng": -77.8587
+    },
+    "description": "Set in Rothrock State Forest's Rocky Ridge Natural Area, Hunters Rocks is Central Pennsylvania's premier backcountry bouldering field. Its pocketed, high-friction sandstone blocks are frequently compared to English gritstone.",
+    "closestCatholicChurch": {
+      "name": "Most Holy Trinity Catholic Church",
+      "address": "524 Mifflin St, Huntingdon, PA 16652",
+      "distanceMiles": 12.2,
+      "driveTimeMinutes": 20,
+      "churchCoords": {
+        "lat": 40.4861,
+        "lng": -78.0131
+      },
+      "baselineDirections": "From the church in Huntingdon, head east on US-22 E toward Mill Creek and turn north onto PA-655 N / Airydale Rd into Big Valley. Turn left onto Frew Rd / Martin Gap Rd toward the State Forest boundary, park at the designated sustainable lot, and follow the marked climber trail to the ridge."
+    },
+    "routeCount": 100,
+    "routeCountNote": "~100 problems"
+  },
+  {
+    "id": "bilgers-rocks",
+    "name": "Bilger's Rocks",
+    "region": "Central PA",
+    "disciplines": [
+      "Bouldering",
+      "Trad"
+    ],
+    "gradeRange": "V0 - V6 / 5.5 - 5.9",
+    "rockType": "Homewood Sandstone",
+    "cragCoords": {
+      "lat": 40.9937,
+      "lng": -78.5931
+    },
+    "description": "Bilger's Rocks is a 300-million-year-old Homewood sandstone rock city near Grampian featuring narrow alleys, chambers, and 20-to-35-foot walls. Low-impact ethics apply—use minimal chalk and no fixed hardware.",
+    "closestCatholicChurch": {
+      "name": "St. Bonaventure Catholic Church",
+      "address": "461 Main St, Grampian, PA 16838",
+      "distanceMiles": 1.8,
+      "driveTimeMinutes": 4,
+      "churchCoords": {
+        "lat": 40.9782,
+        "lng": -78.5831
+      },
+      "baselineDirections": "From the church on Main St (US-219), head north out of Grampian and turn left onto Bilger's Rocks Rd. Follow the road directly to the Bilger's Rocks Association parking lot (1921 Bilger's Rocks Rd) and walk a few minutes into the sandstone labyrinth."
+    },
+    "routeCount": 47,
+    "routeCountNote": "47 routes & problems",
+    "photos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Bilger%27s_Rocks_1.JPG/1280px-Bilger%27s_Rocks_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Bilger's Rocks 1",
+        "credit": "Wikimedia Commons (Public domain)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bilger%27s_Rocks_1.JPG"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Bilger%27s_Rocks_2.JPG/1280px-Bilger%27s_Rocks_2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Bilger's Rocks 2",
+        "credit": "Wikimedia Commons (Public domain)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bilger%27s_Rocks_2.JPG"
+      }
+    ]
+  },
+  {
+    "id": "dry-run",
+    "name": "Dry Run",
+    "region": "Central PA",
+    "disciplines": [
+      "Bouldering"
+    ],
+    "gradeRange": "V0 - V12",
+    "rockType": "Quartz Sandstone",
+    "cragCoords": {
+      "lat": 41.428,
+      "lng": -76.6927
+    },
+    "description": "Tucked into Loyalsock State Forest near Hillsgrove in Sullivan County, Dry Run is a remote Endless Mountains bouldering gem. Its glaciated quartz sandstone blocks feature water-sculpted runnels, buckets, and steep faces.",
+    "closestCatholicChurch": {
+      "name": "St. Basil the Great Catholic Church",
+      "address": "101 Churchill St, Dushore, PA 18614",
+      "distanceMiles": 21.5,
+      "driveTimeMinutes": 30,
+      "churchCoords": {
+        "lat": 41.5098,
+        "lng": -76.3857
+      },
+      "baselineDirections": "From the church in Dushore, take PA-87 S through Forksville toward Hillsgrove in Loyalsock State Forest. Park near the High Knob / Dry Run access along Dry Run Rd and hike roughly 25 minutes uphill via the High Knob Trail and old logging road to the boulder fields."
+    },
+    "routeCount": 38,
+    "routeCountNote": "38 problems"
+  },
+  {
+    "id": "donation-rocks",
+    "name": "Donation Rocks",
+    "region": "Central PA",
+    "disciplines": [
+      "Trad",
+      "Sport"
+    ],
+    "gradeRange": "5.4 - 5.10d",
+    "rockType": "Sandstone & Quartzite",
+    "routeCount": 41,
+    "routeCountNote": "41 routes",
+    "cragCoords": {
+      "lat": 40.5737,
+      "lng": -77.9461
+    },
+    "description": "Located near the village of Donation in Huntingdon County, Donation Rocks is a roadside Central PA cliff line up to 55 feet tall featuring trad, top-rope, and select bolted sport routes across Main Wall and Damnation Wall. Visitors must sign and carry the SCPC online waiver.",
+    "closestCatholicChurch": {
+      "name": "Most Holy Trinity Catholic Church",
+      "address": "524 Mifflin St, Huntingdon, PA 16652",
+      "distanceMiles": 9.2,
+      "driveTimeMinutes": 15,
+      "churchCoords": {
+        "lat": 40.4861,
+        "lng": -78.0131
+      },
+      "baselineDirections": "From the church in Huntingdon, head north on US-22 W toward PA-26 N (Standing Stone Ave) and turn right onto PA-26 N toward McAlevys Fort. Turn left onto Donation Rd toward the village of Donation and park at the designated SCPC pull-offs near the crag."
+    }
+  },
+  {
+    "id": "little-scandinavia",
+    "name": "Little Scandinavia (Spring Creek)",
+    "region": "Central PA",
+    "disciplines": [
+      "Trad",
+      "Bouldering"
+    ],
+    "gradeRange": "5.6 - 5.10 / V0 - V3",
+    "rockType": "Limestone & Dolomite",
+    "routeCount": 4,
+    "routeCountNote": "4 routes",
+    "cragCoords": {
+      "lat": 40.8508,
+      "lng": -77.8224
+    },
+    "description": "A quiet local cliff band running parallel to Spring Creek off Rock Road near University Park Airport and State College. Offers 50-foot top-rope and trad lines plus low-key creekside bouldering; wading across shallow Spring Creek is required for access.",
+    "closestCatholicChurch": {
+      "name": "Our Lady of Victory Catholic Church",
+      "address": "820 Westerly Pkwy, State College, PA 16801",
+      "distanceMiles": 6.8,
+      "driveTimeMinutes": 13,
+      "churchCoords": {
+        "lat": 40.7813,
+        "lng": -77.858
+      },
+      "baselineDirections": "From the church on Westerly Pkwy, head east toward S Atherton St and take US-322 E / I-99 N toward Fox Hollow Rd. Turn onto Fox Hollow Rd past University Park Airport, then follow Rock Rd down to the Spring Creek pull-off and wade across to the cliffs."
+    }
+  },
+  {
+    "id": "shingletown-gap",
+    "name": "Shingletown Gap",
+    "region": "Central PA",
+    "disciplines": [
+      "Bouldering"
+    ],
+    "gradeRange": "V0 - V5",
+    "rockType": "Tuscarora Quartzite",
+    "routeCount": 7,
+    "routeCountNote": "7 problems",
+    "cragCoords": {
+      "lat": 40.7513,
+      "lng": -77.773
+    },
+    "description": "Situated in Rothrock State Forest just south of State College and Boalsburg, Shingletown Gap hosts scattered Tuscarora quartzite boulders along Roaring Run. Best paired with hiking or trail running on the rocky gap trails.",
+    "closestCatholicChurch": {
+      "name": "Our Lady of Victory Catholic Church",
+      "address": "820 Westerly Pkwy, State College, PA 16801",
+      "distanceMiles": 6.2,
+      "driveTimeMinutes": 12,
+      "churchCoords": {
+        "lat": 40.7813,
+        "lng": -77.858
+      },
+      "baselineDirections": "From the church on Westerly Pkwy, head east to S Atherton St (US-322 Bus E) and drive south through Boalsburg. Turn right onto PA-45 W and left onto Mountain Rd to the Shingletown Gap State Forest parking lot, then hike up the Roaring Run trail."
+    }
+  },
+  {
+    "id": "rock-run-loyalsock",
+    "name": "Rock Run (Loyalsock State Forest)",
+    "region": "Central PA",
+    "disciplines": [
+      "Bouldering"
+    ],
+    "gradeRange": "V0 - V11",
+    "rockType": "Quartz Sandstone & Conglomerate",
+    "routeCount": 67,
+    "routeCountNote": "67 problems (Main & Miners Run)",
+    "cragCoords": {
+      "lat": 41.48,
+      "lng": -76.96
+    },
+    "description": "Tucked into Loyalsock State Forest near Ralston in Lycoming County, Rock Run is one of North-Central PA's premier backcountry bouldering areas. High-friction quartz sandstone and conglomerate blocks line scenic mountain streams across the Main Area and Miners Run.",
+    "closestCatholicChurch": {
+      "name": "St. Aloysius Catholic Church (St. Michael Parish)",
+      "address": "10969 PA-14, Ralston, PA 17763",
+      "distanceMiles": 5.5,
+      "driveTimeMinutes": 11,
+      "churchCoords": {
+        "lat": 41.53,
+        "lng": -76.9
+      },
+      "baselineDirections": "From St. Aloysius in Ralston, head south on PA-14 S and turn left onto Rock Run Rd (State Forest Rd) into Loyalsock State Forest. Follow Rock Run Rd uphill past the cascade pull-offs to the Main Area and Miners Run trailhead parking."
+    }
+  },
+  {
+    "id": "worlds-end-rock-garden",
+    "name": "Worlds End State Park (Rock Garden)",
+    "region": "Central PA",
+    "disciplines": [
+      "Bouldering"
+    ],
+    "gradeRange": "V0 - V6",
+    "rockType": "Sandstone & Quartzite",
+    "routeCount": 12,
+    "routeCountNote": "~12 documented problems",
+    "cragCoords": {
+      "lat": 41.4661,
+      "lng": -76.5651
+    },
+    "description": "Located across from the Loyalsock Canyon Vista in Worlds End State Park near Forksville, the Rock Garden is a labyrinth of mossy, glaciated sandstone corridors and highball faces. Ideal for exploratory moderate bouldering in Sullivan County.",
+    "closestCatholicChurch": {
+      "name": "St. Basil the Great Catholic Church",
+      "address": "101 Churchill St, Dushore, PA 18614",
+      "distanceMiles": 13.8,
+      "driveTimeMinutes": 21,
+      "churchCoords": {
+        "lat": 41.5264,
+        "lng": -76.4028
+      },
+      "baselineDirections": "From the church in Dushore, take PA-87 S through Forksville into Worlds End State Park, then turn onto Mineral Spring Rd / Shanersburg Rd up to the Loyalsock Canyon Vista parking lot. Walk across the road into the marked Rock Garden trail."
+    }
+  },
+  {
+    "id": "sunfish-pond",
+    "name": "Sunfish Pond (Barclay Mountain)",
+    "region": "Central PA",
+    "disciplines": [
+      "Bouldering"
+    ],
+    "gradeRange": "V0 - V11",
+    "rockType": "Pottsville Conglomerate & Sandstone",
+    "routeCount": 141,
+    "routeCountNote": "141 problems (Main, Annex, Southside, Tower)",
+    "cragCoords": {
+      "lat": 41.63,
+      "lng": -76.71
+    },
+    "description": "Atop Barclay Mountain in Bradford County, Sunfish Pond is the largest documented bouldering concentration in the Northern Tier. Over 140 problems span the Main Area, Annex, Tower Area, and Southside on crisp, featured sandstone.",
+    "closestCatholicChurch": {
+      "name": "St. Michael Catholic Church",
+      "address": "106 N Washington St, Canton, PA 17724",
+      "distanceMiles": 9.4,
+      "driveTimeMinutes": 16,
+      "churchCoords": {
+        "lat": 41.6558,
+        "lng": -76.8484
+      },
+      "baselineDirections": "From the church on N Washington St in Canton, head east on PA-414 E toward LeRoy and turn right onto Southside Rd / Sunfish Pond Rd climbing onto Barclay Mountain. Park at the Sunfish Pond County Park lot and follow trails to the Main and Annex sectors."
+    }
+  },
+  {
+    "id": "long-valley-boulders",
+    "name": "Long Valley",
+    "region": "Central PA",
+    "disciplines": [
+      "Bouldering"
+    ],
+    "gradeRange": "V0 - V12",
+    "rockType": "Sandstone & Conglomerate",
+    "routeCount": 72,
+    "routeCountNote": "~72 problems",
+    "cragCoords": {
+      "lat": 41.6603,
+      "lng": -76.5825
+    },
+    "description": "Set in State Game Lands 12 on Barclay Mountain in Bradford County, Long Valley is a flagship Northern Tier bouldering area known for steep roofs, crisp edges, and classic testpieces up to V12. Wear blaze orange during hunting seasons.",
+    "closestCatholicChurch": {
+      "name": "Ss. Peter & Paul Catholic Church",
+      "address": "106 3rd St, Towanda, PA 18848",
+      "distanceMiles": 12.6,
+      "driveTimeMinutes": 20,
+      "churchCoords": {
+        "lat": 41.7706,
+        "lng": -76.4456
+      },
+      "baselineDirections": "From the church in Towanda, head south on US-220 S toward Monroeton and turn right onto Barclay Rd / Long Valley Rd into State Game Lands 12. Follow the gravel forest road to the Long Valley parking pull-off and hike into the boulder field."
+    }
+  },
+  {
+    "id": "bodine-mountain",
+    "name": "Bodine Mountain",
+    "region": "Central PA",
+    "disciplines": [
+      "Bouldering"
+    ],
+    "gradeRange": "V1 - V12",
+    "rockType": "Quartz Sandstone",
+    "routeCount": 35,
+    "routeCountNote": "~35 problems (Lower, Middle & Upper Fern)",
+    "cragCoords": {
+      "lat": 41.465,
+      "lng": -77.015
+    },
+    "description": "Located near Trout Run in Lycoming County, Bodine Mountain features fern-carpeted hillside boulder sectors (Lower, Middle, and Upper Fern plus The Spur) with overhanging sandstone roofs and hard problems like Confessions (V12).",
+    "closestCatholicChurch": {
+      "name": "St. Aloysius Catholic Church (St. Michael Parish)",
+      "address": "10969 PA-14, Ralston, PA 17763",
+      "distanceMiles": 9.8,
+      "driveTimeMinutes": 17,
+      "churchCoords": {
+        "lat": 41.53,
+        "lng": -76.9
+      },
+      "baselineDirections": "From St. Aloysius in Ralston, head south on PA-14 S through Bodines toward Trout Run, then turn onto Bodine Mountain Rd / Pleasant Stream Rd. Park at the State Forest pull-offs and hike uphill through the fern-covered hillside to the boulders."
+    }
+  },
+  {
+    "id": "coal-run-bradford",
+    "name": "Coal Run (Barclay Mountain)",
+    "region": "Central PA",
+    "disciplines": [
+      "Bouldering"
+    ],
+    "gradeRange": "V0 - V8",
+    "rockType": "Sandstone & Conglomerate",
+    "routeCount": 34,
+    "routeCountNote": "34 problems",
+    "cragCoords": {
+      "lat": 41.6309,
+      "lng": -76.643
+    },
+    "description": "A concentrated Northern Tier bouldering area on Barclay Mountain near LeRoy in Bradford County. Features accessible sandstone blocks like First Boulder, Fire Boulder, and Biggie along a 20-minute approach.",
+    "closestCatholicChurch": {
+      "name": "St. Michael Catholic Church",
+      "address": "106 N Washington St, Canton, PA 17724",
+      "distanceMiles": 12.8,
+      "driveTimeMinutes": 21,
+      "churchCoords": {
+        "lat": 41.6558,
+        "lng": -76.8484
+      },
+      "baselineDirections": "From the church in Canton, head east on PA-414 E past LeRoy and turn onto Carbon Run / Coal Run access roads on Barclay Mountain. Park at the State Game Lands pull-off and follow the 20-minute approach trail to the main boulders."
+    }
+  },
+  {
+    "id": "mccraney-run",
+    "name": "McCraney Run",
+    "region": "Central PA",
+    "disciplines": [
+      "Bouldering"
+    ],
+    "gradeRange": "V0 - V6",
+    "rockType": "Sandstone & Conglomerate",
+    "routeCount": 21,
+    "routeCountNote": "21 problems",
+    "cragCoords": {
+      "lat": 41.64,
+      "lng": -76.61
+    },
+    "description": "Situated near Barclay and LeRoy in Bradford County, McCraney Run offers technical vertical sandstone faces and moderate warmups including Helen of Troy (V2) and Odysseus (V6) in a quiet woodland setting.",
+    "closestCatholicChurch": {
+      "name": "Ss. Peter & Paul Catholic Church",
+      "address": "106 3rd St, Towanda, PA 18848",
+      "distanceMiles": 14.5,
+      "driveTimeMinutes": 23,
+      "churchCoords": {
+        "lat": 41.7706,
+        "lng": -76.4456
+      },
+      "baselineDirections": "From the church in Towanda, take US-220 S to Monroeton and head west on Schrader Creek Rd / Barclay Mountain Rd toward State Game Lands 12. Park near the McCraney Run drainage pull-off and hike into the hillside blocks."
+    }
+  },
+  {
+    "id": "wissahickon-livezey-rock",
+    "name": "Wissahickon Valley Park (Livezey Rock)",
+    "region": "Eastern PA",
+    "disciplines": [
+      "Trad",
+      "Bouldering"
+    ],
+    "gradeRange": "5.4 - 5.12 / V0 - V11",
+    "rockType": "Wissahickon Schist",
+    "routeCount": 222,
+    "routeCountNote": "~222 routes & problems (14 at Livezey)",
+    "cragCoords": {
+      "lat": 40.0477,
+      "lng": -75.2113
+    },
+    "description": "Philadelphia's historic urban climbing hub along Wissahickon Creek. Livezey Rock offers classic top-rope and short trad lines since the 1950s, while surrounding park sectors near Lincoln Drive and Valley Green host over 200 schist boulder problems.",
+    "closestCatholicChurch": {
+      "name": "Our Mother of Consolation Catholic Church",
+      "address": "9 E Chestnut Hill Ave, Philadelphia, PA 19118",
+      "distanceMiles": 2.4,
+      "driveTimeMinutes": 7,
+      "churchCoords": {
+        "lat": 40.0762,
+        "lng": -75.2078
+      },
+      "baselineDirections": "From the church on E Chestnut Hill Ave, head southwest on Germantown Ave, turn right onto W Mt Airy Ave / Cresheim Valley Dr, and turn left onto Livezey Ln to the Wissahickon parking pull-off near Livezey House. Walk down to Forbidden Dr and the Livezey Rock cliff."
+    }
+  },
+  {
+    "id": "pennypack-park",
+    "name": "Pennypack Park",
+    "region": "Eastern PA",
+    "disciplines": [
+      "Bouldering"
+    ],
+    "gradeRange": "VB - V4",
+    "rockType": "Wissahickon Schist & Gneiss",
+    "routeCount": 26,
+    "routeCountNote": "26 problems",
+    "cragCoords": {
+      "lat": 40.064,
+      "lng": -75.034
+    },
+    "description": "An urban bouldering venue in Northeast Philadelphia's Pennypack Park featuring creekside schist blocks, low roofs, and traverses along the paved multi-use trail.",
+    "closestCatholicChurch": {
+      "name": "St. Jerome Catholic Church",
+      "address": "8100 Colfax St, Philadelphia, PA 19136",
+      "distanceMiles": 1.6,
+      "driveTimeMinutes": 5,
+      "churchCoords": {
+        "lat": 40.0469,
+        "lng": -75.0294
+      },
+      "baselineDirections": "From the church on Colfax St, head north on Welsh Rd or Holme Ave toward Frankford Ave and turn left onto Winchester Ave / Rhawn St to the Pennypack Park trailhead parking. Follow the creekside trail to the schist boulders."
+    }
+  },
+  {
+    "id": "st-peters-village",
+    "name": "Saint Peter's Village",
+    "region": "Eastern PA",
+    "disciplines": [
+      "Bouldering"
+    ],
+    "gradeRange": "V0 - V5",
+    "rockType": "Diabase & Granite",
+    "routeCount": 8,
+    "routeCountNote": "~8 documented problems",
+    "cragCoords": {
+      "lat": 40.1775,
+      "lng": -75.7354
+    },
+    "description": "Located along French Creek and adjacent State Game Lands 43 in northern Chester County, Saint Peter's Village offers creekside diabase boulder-hopping and small roof problems at Mushroom Rock and The Bunker.",
+    "closestCatholicChurch": {
+      "name": "St. Thomas More Catholic Church",
+      "address": "2101 Pottstown Pike, Pottstown, PA 19465",
+      "distanceMiles": 3.5,
+      "driveTimeMinutes": 7,
+      "churchCoords": {
+        "lat": 40.187,
+        "lng": -75.783
+      },
+      "baselineDirections": "From the church on PA-100 (Pottstown Pike), head south toward PA-23 W (Ridge Rd) and turn left onto St. Peters Rd into Saint Peter's Village. Park at the public village lot and walk upstream along French Creek."
+    }
+  },
+  {
+    "id": "archbald-pothole",
+    "name": "Archbald Pothole State Park",
+    "region": "Eastern PA",
+    "disciplines": [
+      "Bouldering"
+    ],
+    "gradeRange": "VB - V7+",
+    "rockType": "Pottsville Sandstone & Conglomerate",
+    "routeCount": 21,
+    "routeCountNote": "21 problems",
+    "cragCoords": {
+      "lat": 41.5131,
+      "lng": -75.5757
+    },
+    "description": "Famous for its 38-foot glacial pothole, Archbald Pothole State Park also hosts 21 documented sandstone and conglomerate boulder problems just minutes from the US-6 Business parking lot in Lackawanna County.",
+    "closestCatholicChurch": {
+      "name": "Queen of Angels Parish (St. Michael Church)",
+      "address": "605 Church St, Jessup, PA 18434",
+      "distanceMiles": 1.8,
+      "driveTimeMinutes": 5,
+      "churchCoords": {
+        "lat": 41.5269,
+        "lng": -75.5606
+      },
+      "baselineDirections": "From the church on Church St in Jessup, head southwest toward US-6 Bus W (Scranton-Carbondale Hwy) and follow US-6 Bus north/west directly to the Archbald Pothole State Park entrance on the right."
+    },
+    "photos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Archbald_Pothole_State_Park_-_Pennsylvania1.jpg/1280px-Archbald_Pothole_State_Park_-_Pennsylvania1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Archbald Pothole State Park - Pennsylvania1",
+        "credit": "Wikimedia Commons (CC BY-SA 2.0)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Archbald_Pothole_State_Park_-_Pennsylvania1.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Archbald_Pothole_State_Park_2.jpg/1280px-Archbald_Pothole_State_Park_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Archbald Pothole State Park 2",
+        "credit": "Wikimedia Commons (CC BY-SA 2.0)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Archbald_Pothole_State_Park_2.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nay-aug-park",
+    "name": "Nay Aug Park",
+    "region": "Eastern PA",
+    "disciplines": [
+      "Bouldering",
+      "Trad"
+    ],
+    "gradeRange": "VB - V5 / 5.5 - 5.9",
+    "rockType": "Sandstone & Conglomerate",
+    "routeCount": 21,
+    "routeCountNote": "21 problems & short routes",
+    "cragCoords": {
+      "lat": 41.4023,
+      "lng": -75.6394
+    },
+    "description": "Scranton's scenic gorge park features urban sandstone bouldering, small cave roofs, and short top-rope walls tucked near Nay Aug Gorge and the old zoo trails.",
+    "closestCatholicChurch": {
+      "name": "St. Paul Catholic Church",
+      "address": "1510 Penn Ave, Scranton, PA 18509",
+      "distanceMiles": 2.4,
+      "driveTimeMinutes": 7,
+      "churchCoords": {
+        "lat": 41.3744,
+        "lng": -75.6542
+      },
+      "baselineDirections": "From the church on Penn Ave in Scranton, head south on Penn Ave toward Mulberry St, turn left onto Mulberry St (PA-307), and follow Arthur Ave into Nay Aug Park. Park near the Davis Trail / Gorge overlook."
+    }
+  },
+  {
+    "id": "bruce-lake-bouldering",
+    "name": "Bruce Lake (Promised Land State Park)",
+    "region": "Eastern PA",
+    "disciplines": [
+      "Bouldering"
+    ],
+    "gradeRange": "VB - V7+",
+    "rockType": "Sandstone & Glacial Erratics",
+    "routeCount": 18,
+    "routeCountNote": "18 problems",
+    "cragCoords": {
+      "lat": 41.3284,
+      "lng": -75.1743
+    },
+    "description": "Set in the Bruce Lake Natural Area of Delaware State Forest adjacent to Promised Land State Park in Pike County, this backcountry zone features 18 documented problems on glaciated Pocono sandstone blocks along the eastern shore.",
+    "closestCatholicChurch": {
+      "name": "St. Veronica Catholic Church",
+      "address": "133 Shiny Mountain Rd, Greentown, PA 18426",
+      "distanceMiles": 8.6,
+      "driveTimeMinutes": 15,
+      "churchCoords": {
+        "lat": 41.3218,
+        "lng": -75.3055
+      },
+      "baselineDirections": "From the church on Shiny Mountain Rd in Greentown, head east on PA-390 N toward PA-507 N, then take PA-390 S / Egypt Rd toward Promised Land State Park and the Bruce Lake trailhead parking off PA-390. Hike 2 miles north on the Bruce Lake Trail."
+    }
+  },
+  {
+    "id": "reservoir-boulders-jessup",
+    "name": "Reservoir Boulders (Jessup)",
+    "region": "Eastern PA",
+    "disciplines": [
+      "Bouldering"
+    ],
+    "gradeRange": "VB - V7",
+    "rockType": "Pottsville Conglomerate",
+    "routeCount": 9,
+    "routeCountNote": "9 problems",
+    "cragCoords": {
+      "lat": 41.505,
+      "lng": -75.565
+    },
+    "description": "A compact cluster of 10-foot pebbly conglomerate blocks near Jessup in Lackawanna County offering punchy pocketed faces and sharp edges.",
+    "closestCatholicChurch": {
+      "name": "Queen of Angels Parish (St. Michael Church)",
+      "address": "605 Church St, Jessup, PA 18434",
+      "distanceMiles": 2.1,
+      "driveTimeMinutes": 6,
+      "churchCoords": {
+        "lat": 41.5269,
+        "lng": -75.5606
+      },
+      "baselineDirections": "From the church on Church St in Jessup, head southeast on Constitution Ave / Hill St toward the Jessup Reservoir trailhead parking and hike up the wooded path to the conglomerate blocks."
+    }
+  },
+  {
+    "id": "seven-tubs-top-ropes",
+    "name": "Seven Tubs Recreation Area",
+    "region": "Eastern PA",
+    "disciplines": [
+      "Trad"
+    ],
+    "gradeRange": "5.6 - 5.9",
+    "rockType": "Sandstone & Conglomerate",
+    "routeCount": 2,
+    "routeCountNote": "2 top-rope routes",
+    "cragCoords": {
+      "lat": 41.2355,
+      "lng": -75.8107
+    },
+    "description": "Located in Pinchot State Forest near Wilkes-Barre, Seven Tubs is renowned for its glacial potholes and cascades, with a couple of short bolted top-rope anchors along the old railroad grade.",
+    "closestCatholicChurch": {
+      "name": "St. Elizabeth of Hungary Catholic Church",
+      "address": "5700 Bear Creek Blvd, Bear Creek, PA 18602",
+      "distanceMiles": 5.4,
+      "driveTimeMinutes": 9,
+      "churchCoords": {
+        "lat": 41.1817,
+        "lng": -75.7531
+      },
+      "baselineDirections": "From the church on Bear Creek Blvd (PA-115 N), head northwest toward Wilkes-Barre and turn left onto Bear Creek Blvd / Seven Tubs Rd to the Pinchot State Forest Seven Tubs parking lot."
+    }
+  },
+  {
+    "id": "nockamixon-the-narrows",
+    "name": "Nockamixon Cliffs (The Narrows)",
+    "region": "Eastern PA",
+    "disciplines": [
+      "Trad"
+    ],
+    "gradeRange": "WI3 - WI5+ / M4 - M6",
+    "rockType": "Brunswick Shale",
+    "routeCount": 18,
+    "routeCountNote": "18 ice & mixed routes (incl. Indian Wall)",
+    "cragCoords": {
+      "lat": 40.5635,
+      "lng": -75.1593
+    },
+    "description": "Towering 300-foot Brunswick shale cliffs above the Delaware Canal near Kintnersville, The Narrows is Eastern PA's premier winter ice and mixed climbing venue. Strictly closed February 1 through July 31 for peregrine falcon nesting.",
+    "closestCatholicChurch": {
+      "name": "St. Lawrence Catholic Church",
+      "address": "345 Elmwood Ln, Riegelsville, PA 18077",
+      "distanceMiles": 2.9,
+      "driveTimeMinutes": 6,
+      "churchCoords": {
+        "lat": 40.5907,
+        "lng": -75.1915
+      },
+      "baselineDirections": "From the church on Elmwood Ln in Riegelsville, head south on PA-611 S along the Delaware River toward Kintnersville. Park at the Delaware Canal State Park pull-off opposite the massive shale cliffs."
+    }
+  },
+  {
+    "id": "sgl-57-bowman-creek",
+    "name": "State Game Lands 57 (Bowman Creek)",
+    "region": "Eastern PA",
+    "disciplines": [
+      "Bouldering"
+    ],
+    "gradeRange": "V0 - V9",
+    "rockType": "Sandstone & Conglomerate",
+    "routeCount": 25,
+    "routeCountNote": "~25 documented problems",
+    "cragCoords": {
+      "lat": 41.3529,
+      "lng": -76.1945
+    },
+    "description": "Spanning Wyoming and Luzerne counties on the Endless Mountains plateau, SGL 57 hosts remote alpine-style sandstone boulder fields along Bowman Creek, Wolf Run, and Bellas Brook. Long approaches and blaze orange ethics during hunting season apply.",
+    "closestCatholicChurch": {
+      "name": "Our Lady of Victory Catholic Church",
+      "address": "16 Second St, Harveys Lake, PA 18618",
+      "distanceMiles": 12.8,
+      "driveTimeMinutes": 21,
+      "churchCoords": {
+        "lat": 41.3562,
+        "lng": -75.9818
+      },
+      "baselineDirections": "From the church at Harveys Lake, head west on PA-415 N and PA-29 N through Noxen toward Forkston, then turn onto Mountain Rd / Wolf Run access into State Game Lands 57."
+    }
+  },
+  {
+    "id": "emmaus-boulders",
+    "name": "Emmaus Boulders (South Mountain Preserve)",
+    "region": "Lehigh Valley",
+    "disciplines": [
+      "Bouldering"
+    ],
+    "gradeRange": "V0 - V10",
+    "rockType": "Quartz Monzonite & Gneiss",
+    "routeCount": 38,
+    "routeCountNote": "38 problems",
+    "cragCoords": {
+      "lat": 40.5477,
+      "lng": -75.478
+    },
+    "description": "Nestled in the Robert Rodale Reserve / South Mountain Preserve near Emmaus, these coarse-grained quartz monzonite boulders offer 38 documented problems from V0 warmups to steep V8-V10 testpieces.",
+    "closestCatholicChurch": {
+      "name": "St. Ann Roman Catholic Church",
+      "address": "415 S 6th St, Emmaus, PA 18049",
+      "distanceMiles": 2.1,
+      "driveTimeMinutes": 6,
+      "churchCoords": {
+        "lat": 40.5287,
+        "lng": -75.4942
+      },
+      "baselineDirections": "From the church on S 6th St in Emmaus, head north to Chestnut St and turn right onto PA-29 N / Harrison St toward South Mountain. Park at the Wildlands Conservancy / Robert Rodale Reserve trailhead and hike up to the boulder field."
+    }
+  },
+  {
+    "id": "patriot-boulders",
+    "name": "Patriot Boulders",
+    "region": "Lehigh Valley",
+    "disciplines": [
+      "Bouldering"
+    ],
+    "gradeRange": "V0 - V4",
+    "rockType": "Granite & Gneiss",
+    "routeCount": 3,
+    "routeCountNote": "3 problems",
+    "cragCoords": {
+      "lat": 40.5994,
+      "lng": -75.4391
+    },
+    "description": "A small, convenient local cluster of granite boulders off Constitution Drive in Allentown, offering quick after-work problems including Blast Hole (V0) and Dang Gunkie (V4).",
+    "closestCatholicChurch": {
+      "name": "St. Francis of Assisi Catholic Church",
+      "address": "1046 W Cedar St, Allentown, PA 18102",
+      "distanceMiles": 3.4,
+      "driveTimeMinutes": 9,
+      "churchCoords": {
+        "lat": 40.6035,
+        "lng": -75.4852
+      },
+      "baselineDirections": "From the church on W Cedar St in Allentown, head east on Tilghman St or Hamilton St across the Lehigh River toward E Hamilton St and Constitution Dr. Park near the riverfront pull-off by the granite outcrops."
+    }
+  }
+]

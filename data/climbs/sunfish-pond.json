@@ -1,0 +1,63 @@
+{
+  "cragId": "sunfish-pond",
+  "subAreas": [
+    {
+      "name": "Main Area",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "Libations",
+          "grade": "V7",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Chinese Water Torture",
+          "grade": "V8",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "LeRoy (The King)",
+          "grade": "V8",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Tailspin",
+          "grade": "V9",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 41.63,
+        "lng": -76.71
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Annex & Tower Area",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "Fully Torqued",
+          "grade": "V3",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Soul Child",
+          "grade": "V10",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 41.63,
+        "lng": -76.71
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "cragId": "beam-rocks",
+  "subAreas": [
+    {
+      "name": "Beam Rocks Main Wall",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Sport Route #6",
+          "grade": "5.8",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Sport Route #1",
+          "grade": "5.10b",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Sport Route #3",
+          "grade": "5.11a",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Sport Route #2",
+          "grade": "5.11b",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Beam Rocks Trad & Top-Rope Lines",
+          "grade": "5.7-5.10",
+          "discipline": "Trad",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.1331,
+        "lng": -79.1639
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Beam Rocks Base Boulders",
+      "type": "Boulder",
+      "climbs": [
+        {
+          "name": "LHHT Base Bouldering Circuit",
+          "grade": "V0-V6",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.1331,
+        "lng": -79.1639
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

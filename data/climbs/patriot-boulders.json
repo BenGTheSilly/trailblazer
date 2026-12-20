@@ -1,0 +1,34 @@
+{
+  "cragId": "patriot-boulders",
+  "subAreas": [
+    {
+      "name": "Patriot Boulders",
+      "type": "Boulder",
+      "climbs": [
+        {
+          "name": "Blast Hole",
+          "grade": "V0",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Training Station",
+          "grade": "V0",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Dang Gunkie",
+          "grade": "V4",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.5994,
+        "lng": -75.4391
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

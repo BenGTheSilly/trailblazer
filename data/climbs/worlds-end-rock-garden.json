@@ -1,0 +1,34 @@
+{
+  "cragId": "worlds-end-rock-garden",
+  "subAreas": [
+    {
+      "name": "Boulder Garden / Canyon Vista",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "Cracked Slab",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Right Face",
+          "grade": "V2",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Panic Cord",
+          "grade": "V7",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 41.4661,
+        "lng": -76.5651
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

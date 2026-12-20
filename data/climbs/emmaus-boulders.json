@@ -1,0 +1,58 @@
+{
+  "cragId": "emmaus-boulders",
+  "subAreas": [
+    {
+      "name": "South Mountain Preserve",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "The Headstone",
+          "grade": "V0-V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Grunt Dihedral",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Twitch Variation",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Yodelay",
+          "grade": "V2",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Urinal Escape Hatch",
+          "grade": "V4-V5",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Bar Hopping",
+          "grade": "V6",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Leafy Sit",
+          "grade": "V7",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.5477,
+        "lng": -75.478
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

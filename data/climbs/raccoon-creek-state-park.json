@@ -1,0 +1,22 @@
+{
+  "cragId": "raccoon-creek-state-park",
+  "subAreas": [
+    {
+      "name": "Raccoon Loop Sandstone Outcrops",
+      "type": "Boulder",
+      "climbs": [
+        {
+          "name": "Raccoon Creek Valley Boulders (Exploratory)",
+          "grade": "V0-V4",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.5035,
+        "lng": -80.4247
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

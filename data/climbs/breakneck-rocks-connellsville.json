@@ -1,0 +1,112 @@
+{
+  "cragId": "breakneck-rocks-connellsville",
+  "subAreas": [
+    {
+      "name": "Main Wall",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Eclipse",
+          "grade": "5.6",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Cannabis",
+          "grade": "5.6",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Touch of Green",
+          "grade": "5.7",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Mosquito Variation",
+          "grade": "5.8",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Nemosis",
+          "grade": "5.8",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Bio-fear",
+          "grade": "5.8",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Old School",
+          "grade": "5.9",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Grab Your Balls",
+          "grade": "5.9",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Mosquito",
+          "grade": "5.10b",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "New School",
+          "grade": "5.10+",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Bowling Ball",
+          "grade": "5.11a",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Transfusion",
+          "grade": "5.11b",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Burning Balls",
+          "grade": "5.11b",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Crimpfest",
+          "grade": "5.11c",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Do You Like Apples",
+          "grade": "5.12a",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Diesel",
+          "grade": "5.12b",
+          "discipline": "Sport",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.0347,
+        "lng": -79.5431
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

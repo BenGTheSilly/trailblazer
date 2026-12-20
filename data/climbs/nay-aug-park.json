@@ -1,0 +1,100 @@
+{
+  "cragId": "nay-aug-park",
+  "subAreas": [
+    {
+      "name": "Main Wall & Davis Trail Boulders",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "Hope",
+          "grade": "VB",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Hard Very Scranton",
+          "grade": "VB",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Punctured Beauty",
+          "grade": "V0",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Leaving Buenos Aires",
+          "grade": "V0",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Mini-prow",
+          "grade": "V0+",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Tree House Traverse",
+          "grade": "V0+",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Face the Golem",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Bibarel",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "To Have and Two Hold",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Corrupted Brow",
+          "grade": "V1+",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Blue Velvet America",
+          "grade": "V2",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Try Not",
+          "grade": "V2",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Please the Golem",
+          "grade": "V3-V4",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Regidrago",
+          "grade": "V3-V4",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 41.4023,
+        "lng": -75.6394
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

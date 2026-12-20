@@ -1,0 +1,28 @@
+{
+  "cragId": "clear-creek-state-park",
+  "subAreas": [
+    {
+      "name": "Clarion River Valley Outcrops",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "Clear Creek Valley Sandstone Boulders (Exploratory)",
+          "grade": "V0-V5",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Clear Creek Ridge Ledges (Exploratory)",
+          "grade": "5.4-5.9",
+          "discipline": "Trad",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 41.3264,
+        "lng": -79.1056
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

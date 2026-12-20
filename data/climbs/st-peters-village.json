@@ -1,0 +1,22 @@
+{
+  "cragId": "st-peters-village",
+  "subAreas": [
+    {
+      "name": "Mushroom Rock & French Creek",
+      "type": "Boulder",
+      "climbs": [
+        {
+          "name": "Squidward",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.1775,
+        "lng": -75.7354
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

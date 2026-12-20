@@ -1,0 +1,175 @@
+{
+  "cragId": "susquehanna-riverlands",
+  "subAreas": [
+    {
+      "name": "Castellan Sector",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "Welcome to Castellan",
+          "grade": "5.7",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Big Mama's Eviction",
+          "grade": "5.8 PG13",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Big Baby",
+          "grade": "5.8",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Vertical Vineyard",
+          "grade": "5.8",
+          "discipline": "Trad",
+          "pitches": 2
+        }
+      ],
+      "coords": {
+        "lat": 40.0572,
+        "lng": -76.6363
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Battlements Sector",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "Battlements",
+          "grade": "5.5",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Ultra Squeaky Teak",
+          "grade": "5.5",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Stemwinder",
+          "grade": "5.6",
+          "discipline": "Trad",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.0572,
+        "lng": -76.6363
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Spire and Facade Sector",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "Scaffolding Skittering",
+          "grade": "5.2",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Night Stalkers",
+          "grade": "5.3",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Slip n' Slide",
+          "grade": "5.5",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Flatiron",
+          "grade": "5.6",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Six-Bob-a-Day in Gallipoli",
+          "grade": "5.6",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Teetering at the Edge",
+          "grade": "5.6",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Floor is Lava",
+          "grade": "5.7 PG13",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "The Trusty Vassal Betwixt",
+          "grade": "5.7",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Indecisive Leans",
+          "grade": "5.8",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Threshing Line",
+          "grade": "5.9",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "The Way Cain Did Abel",
+          "grade": "5.10a",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Kind of the Downclimb",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Alleged Aretes",
+          "grade": "V2+",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.0572,
+        "lng": -76.6363
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Gibraltar (Main Overlook)",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Hanging Gardens of Babylon",
+          "grade": "5.8",
+          "discipline": "Trad",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.0572,
+        "lng": -76.6363
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "cragId": "cook-forest-seneca-point",
+  "subAreas": [
+    {
+      "name": "Seneca Point & Fire Tower Outcrops",
+      "type": "Boulder",
+      "climbs": [
+        {
+          "name": "Seneca Point Sandstone Blocks (Check DCNR Rules)",
+          "grade": "V0-V4",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 41.3332,
+        "lng": -79.209
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

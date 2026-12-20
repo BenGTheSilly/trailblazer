@@ -1,0 +1,70 @@
+{
+  "cragId": "bruce-lake-bouldering",
+  "subAreas": [
+    {
+      "name": "Bruce Lake East Shore",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Staircase",
+          "grade": "VB",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Ravioli Ravioli",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Shadow People",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Goldmember",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Goldenface",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "2 Flights",
+          "grade": "V3",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Winding Staircase",
+          "grade": "V3",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Der Riese",
+          "grade": "V4",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Sunshine Daydream",
+          "grade": "V4+",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 41.3284,
+        "lng": -75.1743
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

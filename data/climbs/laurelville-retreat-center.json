@@ -1,0 +1,157 @@
+{
+  "cragId": "laurelville-retreat-center",
+  "subAreas": [
+    {
+      "name": "Split Rock Wall",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Adventure Route",
+          "grade": "5.3",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Bunny Hop",
+          "grade": "5.3",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Jamie's Crack",
+          "grade": "5.3",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Balance Crack",
+          "grade": "5.5",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Greenhorn",
+          "grade": "5.5",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "As Tall as I'll Ever Be",
+          "grade": "5.6",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Welcome to LRC",
+          "grade": "5.7",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "I'm Lichen it",
+          "grade": "5.7",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Tenderfoot",
+          "grade": "5.7",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Leap of Faith",
+          "grade": "5.10",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Group Effort",
+          "grade": "5.10+",
+          "discipline": "Sport",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.1525,
+        "lng": -79.4754
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "AARP Wall",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Senior Moment",
+          "grade": "5.5",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Grumpy Old Man",
+          "grade": "5.6",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Model T",
+          "grade": "5.9",
+          "discipline": "Sport",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.1525,
+        "lng": -79.4754
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Big Red",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Original Route",
+          "grade": "5.5",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Flip Flop",
+          "grade": "5.6",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Mighty Moss",
+          "grade": "5.7",
+          "discipline": "Sport",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.1525,
+        "lng": -79.4754
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Red Trail & Hemlocks Bouldering",
+      "type": "Boulder",
+      "climbs": [
+        {
+          "name": "Hemlocks & Red Trail Boulder Problems",
+          "grade": "V0-V8",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.1525,
+        "lng": -79.4754
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "cragId": "haycock-mountain",
+  "subAreas": [
+    {
+      "name": "Hangar 18",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "Bubblegum Face",
+          "grade": "V0+",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Little Roof",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Duck Dive",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Noodled",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Bubblegum",
+          "grade": "V3",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.4886,
+        "lng": -75.2192
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Teddy Bear Area",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "Air",
+          "grade": "V0",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Tit Toss",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.4886,
+        "lng": -75.2192
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Top Rock Area",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "Pyramid Crack",
+          "grade": "V0+",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.4886,
+        "lng": -75.2192
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Caves Trail / The Caves",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "Left Side Crack",
+          "grade": "V0",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "High Jinx",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Pele",
+          "grade": "V8",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Yosemite Crack",
+          "grade": "V10",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.4886,
+        "lng": -75.2192
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Area 51 & North Mountain",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "The Plug",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "The Eye",
+          "grade": "V4+",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.4886,
+        "lng": -75.2192
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

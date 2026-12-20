@@ -1,0 +1,122 @@
+{
+  "cragId": "governor-stable",
+  "subAreas": [
+    {
+      "name": "Pyramid Area",
+      "type": "Boulder",
+      "climbs": [
+        {
+          "name": "The Pyramid",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "C's Problem",
+          "grade": "V4",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Buck Dance",
+          "grade": "V4",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Tomb Traverse",
+          "grade": "V4+",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "King Tut",
+          "grade": "V6",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Casavanova",
+          "grade": "V6",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.12818,
+        "lng": -76.69891
+      },
+      "coordsPrecision": "wall"
+    },
+    {
+      "name": "Herr Brothers & Moby's Area",
+      "type": "Boulder",
+      "climbs": [
+        {
+          "name": "Nestling",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Juggernaut",
+          "grade": "V5",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Cobra",
+          "grade": "V5",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Herr Left",
+          "grade": "V5",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Cave Wave",
+          "grade": "V6",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Herr Right",
+          "grade": "V7-V8",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.13189,
+        "lng": -76.69519
+      },
+      "coordsPrecision": "wall"
+    },
+    {
+      "name": "Breadloaf & Pedal Boulders",
+      "type": "Boulder",
+      "climbs": [
+        {
+          "name": "No Bedlam",
+          "grade": "V9-",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Soul Face",
+          "grade": "V9",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.12987,
+        "lng": -76.6964
+      },
+      "coordsPrecision": "wall"
+    }
+  ]
+}

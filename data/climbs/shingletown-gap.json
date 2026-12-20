@@ -1,0 +1,58 @@
+{
+  "cragId": "shingletown-gap",
+  "subAreas": [
+    {
+      "name": "Roaring Run Boulders",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "Stinkus Pinkus",
+          "grade": "V0-",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Barely Bouldering",
+          "grade": "V0-",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Hackey Sack Direct",
+          "grade": "V0",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Mechanical Bull",
+          "grade": "V0",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Hackey Sack Crack",
+          "grade": "V2",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Front Facing Camera",
+          "grade": "V2",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Glovers",
+          "grade": "V2",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.7513,
+        "lng": -77.773
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

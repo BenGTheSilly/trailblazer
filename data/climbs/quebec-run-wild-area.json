@@ -1,0 +1,28 @@
+{
+  "cragId": "quebec-run-wild-area",
+  "subAreas": [
+    {
+      "name": "Chestnut Ridge Cliff Lines & Boulders",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "Quebec Run Exploratory Trad Lines",
+          "grade": "5.5-5.10",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Quebec Run Forest Boulders",
+          "grade": "V0-V6",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 39.7583,
+        "lng": -79.6831
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

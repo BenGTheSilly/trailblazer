@@ -1,0 +1,75 @@
+{
+  "cragId": "boxcar-rocks",
+  "subAreas": [
+    {
+      "name": "Chinese Wall & Main Corridor",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Welcome to Boxcar",
+          "grade": "5.4",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Green Streaks",
+          "grade": "5.4",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Arete Eliminate",
+          "grade": "5.4",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Stuck in the Corner",
+          "grade": "5.4",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Lil Roof",
+          "grade": "5.5",
+          "discipline": "Sport",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.5446,
+        "lng": -76.53
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "The Fang & Corridor Boulders",
+      "type": "Boulder",
+      "climbs": [
+        {
+          "name": "White Fang",
+          "grade": "V0",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Fang Traverse",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Spade",
+          "grade": "V2",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.5446,
+        "lng": -76.53
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

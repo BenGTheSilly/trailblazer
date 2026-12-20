@@ -1,0 +1,40 @@
+{
+  "cragId": "long-valley-boulders",
+  "subAreas": [
+    {
+      "name": "Long Valley Hillside",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "Enchanted Stand",
+          "grade": "V4",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Enchanted",
+          "grade": "V5",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Path of Most Resistance",
+          "grade": "V5",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Sleeping With Ghosts",
+          "grade": "V9",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 41.6603,
+        "lng": -76.5825
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

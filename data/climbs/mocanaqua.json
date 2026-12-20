@@ -1,0 +1,171 @@
+{
+  "cragId": "mocanaqua",
+  "subAreas": [
+    {
+      "name": "Main Wall",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Beginners Top-Rope Face",
+          "grade": "5.4",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Pizza Crack",
+          "grade": "5.6",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "White Water",
+          "grade": "5.7",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Black Beard",
+          "grade": "5.8",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Beginner's Slab",
+          "grade": "5.8",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Side Pockets",
+          "grade": "5.10a",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Easy Dreaming",
+          "grade": "5.10a",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Meatball",
+          "grade": "5.10a",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Stardust",
+          "grade": "5.10b",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Direct Drive",
+          "grade": "5.10d",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Blue Comet",
+          "grade": "5.10d",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Mercury",
+          "grade": "5.11d",
+          "discipline": "Sport",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 41.1482,
+        "lng": -76.1447
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Squirrel Rock",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "Hawaii Five-O",
+          "grade": "V0",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Iron Mask",
+          "grade": "V0",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Merry",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Samwise",
+          "grade": "V1+",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Frodo",
+          "grade": "V2",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Buddha Wintergreen",
+          "grade": "V3",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Gladiator",
+          "grade": "V4",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Supernatural",
+          "grade": "V5",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Exhaustion Roof",
+          "grade": "V6",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Wasted",
+          "grade": "V7",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Coal Cracker",
+          "grade": "V8",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Rebel (Sit)",
+          "grade": "V11",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 41.1482,
+        "lng": -76.1447
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

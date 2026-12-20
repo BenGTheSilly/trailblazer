@@ -1,0 +1,172 @@
+{
+  "cragId": "ralph-stover-high-rocks",
+  "subAreas": [
+    {
+      "name": "The Descent Trail Area",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Orvie (Orvie Direct)",
+          "grade": "5.8+",
+          "discipline": "Trad",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.4409,
+        "lng": -75.101
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "The Practice Face",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Practice Climb",
+          "grade": "5.3",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Ivy Leaf",
+          "grade": "5.4",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Practice Chimney",
+          "grade": "5.5",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Finger in the Dike",
+          "grade": "5.6",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Triple Overhang",
+          "grade": "5.8",
+          "discipline": "Trad",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.4409,
+        "lng": -75.101
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Tango Wall",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Tango",
+          "grade": "5.8",
+          "discipline": "Trad",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.4409,
+        "lng": -75.101
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "The Great Buttress & Open Face",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Three Buttresses",
+          "grade": "5.4",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Open Face Slab",
+          "grade": "5.7",
+          "discipline": "Trad",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.4409,
+        "lng": -75.101
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Hawk's Nest & Noncensus Area",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Oh Promise Me",
+          "grade": "5.4",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Hawk's Nest",
+          "grade": "5.6",
+          "discipline": "Trad",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.4409,
+        "lng": -75.101
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Joshua Wall & Obnoxious Partner Area",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Deaf and Dumb",
+          "grade": "5.4",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "No Self Control",
+          "grade": "5.6",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Obnoxious Partner",
+          "grade": "5.8+",
+          "discipline": "Trad",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.4409,
+        "lng": -75.101
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Phone Booth Area",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Phone Booth",
+          "grade": "5.10a",
+          "discipline": "Trad",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.4409,
+        "lng": -75.101
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

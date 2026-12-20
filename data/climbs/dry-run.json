@@ -1,0 +1,145 @@
+{
+  "cragId": "dry-run",
+  "subAreas": [
+    {
+      "name": "Trailside Boulder",
+      "type": "Boulder",
+      "climbs": [
+        {
+          "name": "Welcome to Dry Run",
+          "grade": "V0",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Bumpy Ride",
+          "grade": "V3",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Spice",
+          "grade": "V6",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Air Chomp",
+          "grade": "V6",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Tower of Babel",
+          "grade": "V8",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 41.428,
+        "lng": -76.6927
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Watchtower & Big Boulder",
+      "type": "Boulder",
+      "climbs": [
+        {
+          "name": "Watchtower",
+          "grade": "V3",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Blockus",
+          "grade": "V4",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 41.428,
+        "lng": -76.6927
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Obed Boulder",
+      "type": "Boulder",
+      "climbs": [
+        {
+          "name": "Lily",
+          "grade": "V3",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Small Wings",
+          "grade": "V8",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Clipped Wings",
+          "grade": "V9",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Long Flight",
+          "grade": "V9",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 41.428,
+        "lng": -76.6927
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Tickle Boulder & Kissed By Wolves",
+      "type": "Boulder",
+      "climbs": [
+        {
+          "name": "LARP",
+          "grade": "V5",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "LARP Extension",
+          "grade": "V6",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Ripoff",
+          "grade": "V6",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Mirth Maker",
+          "grade": "V8",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Tickling The Ivories",
+          "grade": "V10",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 41.428,
+        "lng": -76.6927
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

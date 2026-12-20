@@ -1,0 +1,51 @@
+{
+  "cragId": "jakes-rocks",
+  "subAreas": [
+    {
+      "name": "Jakes Rocks Cliff & Indian Caves Area",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Law of Relativity",
+          "grade": "5.7",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Pueblo Spirit",
+          "grade": "5.8",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Unknown Corner",
+          "grade": "5.9+",
+          "discipline": "Trad",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 41.8509,
+        "lng": -78.9823
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Jakes Rocks Conglomerate Boulders",
+      "type": "Boulder",
+      "climbs": [
+        {
+          "name": "Exploratory Conglomerate Problems (Unindexed)",
+          "grade": "V0-V5",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 41.8509,
+        "lng": -78.9823
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

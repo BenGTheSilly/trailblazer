@@ -1,0 +1,100 @@
+{
+  "cragId": "nockamixon-the-narrows",
+  "subAreas": [
+    {
+      "name": "Main Narrows Cliffs (Winter Ice / Mixed)",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Left Corner",
+          "grade": "WI3",
+          "discipline": "Trad",
+          "pitches": 2
+        },
+        {
+          "name": "Main Gully",
+          "grade": "WI3-",
+          "discipline": "Trad",
+          "pitches": 2
+        },
+        {
+          "name": "Dead Deer Gully",
+          "grade": "WI3",
+          "discipline": "Trad",
+          "pitches": 2
+        },
+        {
+          "name": "Lock 20 South",
+          "grade": "WI3",
+          "discipline": "Trad",
+          "pitches": 2
+        },
+        {
+          "name": "Cigar",
+          "grade": "WI3 M4",
+          "discipline": "Trad",
+          "pitches": 2
+        },
+        {
+          "name": "Center Pillar",
+          "grade": "WI4-",
+          "discipline": "Trad",
+          "pitches": 2
+        },
+        {
+          "name": "45 MPH",
+          "grade": "WI4",
+          "discipline": "Trad",
+          "pitches": 2
+        },
+        {
+          "name": "Main Flow",
+          "grade": "WI4",
+          "discipline": "Trad",
+          "pitches": 3
+        },
+        {
+          "name": "Homeland Insecurity",
+          "grade": "WI4",
+          "discipline": "Trad",
+          "pitches": 2
+        },
+        {
+          "name": "Locktenders",
+          "grade": "WI4",
+          "discipline": "Trad",
+          "pitches": 2
+        },
+        {
+          "name": "Mixed Emotions",
+          "grade": "WI4",
+          "discipline": "Trad",
+          "pitches": 2
+        },
+        {
+          "name": "Banana",
+          "grade": "WI4 M5-6",
+          "discipline": "Trad",
+          "pitches": 2
+        },
+        {
+          "name": "Pencil",
+          "grade": "WI5",
+          "discipline": "Trad",
+          "pitches": 2
+        },
+        {
+          "name": "Evil Twin",
+          "grade": "WI5+",
+          "discipline": "Trad",
+          "pitches": 2
+        }
+      ],
+      "coords": {
+        "lat": 40.5635,
+        "lng": -75.1593
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

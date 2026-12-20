@@ -1,0 +1,64 @@
+{
+  "cragId": "dauphin-narrows",
+  "subAreas": [
+    {
+      "name": "South Buttress (Linoy Buttress)",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "And Now For Everything Completely Different",
+          "grade": "5.6 R",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Sean's Route",
+          "grade": "5.7 R",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "The Point",
+          "grade": "5.7",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Raven",
+          "grade": "5.8 PG13",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Metamorphosis",
+          "grade": "5.8",
+          "discipline": "Trad",
+          "pitches": 2
+        },
+        {
+          "name": "Warrior's Way",
+          "grade": "5.9 PG13",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Heel-a-Peel",
+          "grade": "5.10a PG13",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "The Gun",
+          "grade": "5.10a PG13",
+          "discipline": "Trad",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.352,
+        "lng": -76.9151
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

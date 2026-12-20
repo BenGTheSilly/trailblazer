@@ -1,0 +1,22 @@
+{
+  "cragId": "sgl-57-bowman-creek",
+  "subAreas": [
+    {
+      "name": "Bowman Creek & Bellas Brook",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "Bellas Brook Roof Project",
+          "grade": "V13",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 41.3529,
+        "lng": -76.1945
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

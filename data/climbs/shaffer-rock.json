@@ -1,0 +1,87 @@
+{
+  "cragId": "shaffer-rock",
+  "subAreas": [
+    {
+      "name": "Main Wall",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Hipster",
+          "grade": "5.5",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Blazing Saddles",
+          "grade": "5.6",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "RC Direct",
+          "grade": "5.8",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "The Bitch",
+          "grade": "5.8",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Yellow Pages",
+          "grade": "5.8",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Ten Pins",
+          "grade": "5.8",
+          "discipline": "Trad",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 39.8106,
+        "lng": -77.4884
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Cheese Grater & NES Boulders",
+      "type": "Boulder",
+      "climbs": [
+        {
+          "name": "Birthday Traverse",
+          "grade": "V2",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Contra",
+          "grade": "V3-V4",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "The Cheese Grater",
+          "grade": "V4",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Mantling 101",
+          "grade": "V4",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 39.8106,
+        "lng": -77.4884
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

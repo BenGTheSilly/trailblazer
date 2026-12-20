@@ -1,0 +1,144 @@
+{
+  "cragId": "safe-harbor",
+  "subAreas": [
+    {
+      "name": "Super Slab Sector (South)",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "Sonic the Ledgehog",
+          "grade": "5.6",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Pro Bono",
+          "grade": "5.7",
+          "discipline": "Sport",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 39.91599,
+        "lng": -76.37581
+      },
+      "coordsPrecision": "wall"
+    },
+    {
+      "name": "Numero Uno & Autumn Arch Sectors (South)",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "Ellie's Belly",
+          "grade": "5.6",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Autumn Arch",
+          "grade": "5.10b",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Blood, Sugar, Magic",
+          "grade": "5.11d",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Wonderama",
+          "grade": "5.12a",
+          "discipline": "Sport",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 39.91599,
+        "lng": -76.37581
+      },
+      "coordsPrecision": "wall"
+    },
+    {
+      "name": "Hydroman Sector (South)",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "Hydroman",
+          "grade": "5.11a",
+          "discipline": "Sport",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 39.91599,
+        "lng": -76.37581
+      },
+      "coordsPrecision": "wall"
+    },
+    {
+      "name": "Balcony Rock & Chimney of Horror (North)",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Entrance Route",
+          "grade": "5.4",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Pinch the Pebble",
+          "grade": "5.6",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Crown Jewel of Safe Harbor Climbing",
+          "grade": "5.11b",
+          "discipline": "Sport",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 39.96743,
+        "lng": -76.45455
+      },
+      "coordsPrecision": "wall"
+    },
+    {
+      "name": "Dam Wall, International & Gold Line Corners (North)",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "(Es) un yame",
+          "grade": "5.6",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Dam the Torpedoes",
+          "grade": "5.7",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Thing 1",
+          "grade": "5.7",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Thing 2",
+          "grade": "5.8",
+          "discipline": "Sport",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 39.93188,
+        "lng": -76.40096
+      },
+      "coordsPrecision": "wall"
+    }
+  ]
+}

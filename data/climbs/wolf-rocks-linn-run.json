@@ -1,0 +1,28 @@
+{
+  "cragId": "wolf-rocks-linn-run",
+  "subAreas": [
+    {
+      "name": "Wolf Rocks Overlook & Ridge Boulders",
+      "type": "Boulder",
+      "climbs": [
+        {
+          "name": "Wolf Rocks Sandstone Outcrops (Exploratory)",
+          "grade": "V0-V5",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Wolf Rocks Ridge Crack Lines",
+          "grade": "5.4-5.8",
+          "discipline": "Trad",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.1183,
+        "lng": -79.1762
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

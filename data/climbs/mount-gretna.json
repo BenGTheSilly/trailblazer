@@ -1,0 +1,104 @@
+{
+  "cragId": "mount-gretna",
+  "subAreas": [
+    {
+      "name": "Colflesh, Breakfast & Elephant Boulders",
+      "type": "Boulder",
+      "climbs": [
+        {
+          "name": "Path Less Traveled",
+          "grade": "V0-",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Elephant Walk",
+          "grade": "V0",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Pancakes",
+          "grade": "V0",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Homefries",
+          "grade": "V0",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Scrapple",
+          "grade": "V0",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.2476,
+        "lng": -76.4694
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Prow, Pulley & Mojo Areas",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "Tackle Box",
+          "grade": "V0",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Bow Hunter",
+          "grade": "V0",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Modest Man",
+          "grade": "V0",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.2476,
+        "lng": -76.4694
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Shamu, Beautiful Day & Highball Boulders",
+      "type": "Boulder",
+      "climbs": [
+        {
+          "name": "Finger Fun",
+          "grade": "V0",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Overlord",
+          "grade": "V1-V2",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "HighBall Crack",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.2476,
+        "lng": -76.4694
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

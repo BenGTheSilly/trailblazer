@@ -1,0 +1,104 @@
+{
+  "cragId": "donation-rocks",
+  "subAreas": [
+    {
+      "name": "Main Wall (Africa & Jam Crack Walls)",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Thin",
+          "grade": "5.7",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Coastline",
+          "grade": "5.7",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Jam Crack Overhang",
+          "grade": "5.8",
+          "discipline": "Trad",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.5737,
+        "lng": -77.9461
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Damnation Wall",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Camel Head",
+          "grade": "5.6",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "The Shield",
+          "grade": "5.8",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Salvation",
+          "grade": "5.8",
+          "discipline": "Trad",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.5737,
+        "lng": -77.9461
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Lower Walls & Upper Wall",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "10 Yard Dash",
+          "grade": "5.5",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Triceps",
+          "grade": "5.5",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Pinnacle Point",
+          "grade": "5.5",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Aurora",
+          "grade": "5.6",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Inside Corner",
+          "grade": "5.7",
+          "discipline": "Trad",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.5737,
+        "lng": -77.9461
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "cragId": "panther-caves",
+  "subAreas": [
+    {
+      "name": "Panther Caves Main Cliff",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Beginner Climb",
+          "grade": "5.4",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Sun Rock",
+          "grade": "5.6",
+          "discipline": "Trad",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 41.443,
+        "lng": -79.6329
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Panther Caves Boulders",
+      "type": "Boulder",
+      "climbs": [
+        {
+          "name": "Post and Lintel",
+          "grade": "V0",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Butter & Jam",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "3 Pointer",
+          "grade": "V2",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Hammock",
+          "grade": "V2",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Log Slide",
+          "grade": "V2",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Rusty Elbow",
+          "grade": "V2",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Slippery Slab",
+          "grade": "V2",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Lush Lieback",
+          "grade": "V3",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Panthers Pounce",
+          "grade": "V3",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Pumpkin Cannon",
+          "grade": "V5+",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 41.443,
+        "lng": -79.6329
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

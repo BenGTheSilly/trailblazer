@@ -1,0 +1,81 @@
+{
+  "cragId": "pond-bank",
+  "subAreas": [
+    {
+      "name": "Jim's Wall (White Rocks)",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Classic Corner",
+          "grade": "5.3",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "The Great Chimney",
+          "grade": "5.3",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Jim's Throne",
+          "grade": "5.4",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Sign of Zorro",
+          "grade": "5.5",
+          "discipline": "Trad",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 39.8679,
+        "lng": -77.5239
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Arete Wall, Pillars & Calvin's Slabs",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "The Saddle (Fists And Fingers)",
+          "grade": "5.3",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Crack-R-Jack",
+          "grade": "5.4",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Well Groomed When Pruned",
+          "grade": "5.4",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Patriot Act",
+          "grade": "5.5",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "MeatHead",
+          "grade": "5.5",
+          "discipline": "Trad",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 39.8679,
+        "lng": -77.5239
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "cragId": "pennypack-park",
+  "subAreas": [
+    {
+      "name": "Insectarium Boulder",
+      "type": "Boulder",
+      "climbs": [
+        {
+          "name": "Caterpillar",
+          "grade": "V0",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Chrysalis",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "The Conch",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Angus Scrimm",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Monarch",
+          "grade": "V3",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Dirty Dishes",
+          "grade": "V4-",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.064,
+        "lng": -75.034
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Geocache Boulder",
+      "type": "Boulder",
+      "climbs": [
+        {
+          "name": "Nano Standstart",
+          "grade": "VB",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "First To Find",
+          "grade": "V0",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Neocacher",
+          "grade": "V0+",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Pocket Query",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Muggle Toes",
+          "grade": "V2+",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.064,
+        "lng": -75.034
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

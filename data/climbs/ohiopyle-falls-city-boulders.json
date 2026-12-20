@@ -1,0 +1,76 @@
+{
+  "cragId": "ohiopyle-falls-city-boulders",
+  "subAreas": [
+    {
+      "name": "The Pyle (Laurel Highlands Hiking Trail)",
+      "type": "Boulder",
+      "climbs": [
+        {
+          "name": "Ze Warmup",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Oil Baron",
+          "grade": "V1+",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Trailside Arete",
+          "grade": "V3",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Photosynthesize",
+          "grade": "V3",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Invisible Furies",
+          "grade": "V4+",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Grog Blossom",
+          "grade": "V5",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Cave Dwellers",
+          "grade": "V5",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Coming Out",
+          "grade": "V5",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Chinny Chin Chin",
+          "grade": "V7",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "I'm So Fancy",
+          "grade": "V9",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 39.8665,
+        "lng": -79.4995
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

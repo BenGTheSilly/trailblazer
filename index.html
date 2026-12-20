@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#B83A24">
+  <meta name="description" content="TrailBlazer — Pennsylvania rock climbing crags with closest Catholic Church baseline navigation and offline PWA support.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="TrailBlazer">
+  <title>TrailBlazer — PA Climbing &amp; Church Baseline</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=5">
+  <link rel="icon" type="image/png" href="./assets/shark-face-boulder.png?v=5">
+  <link rel="stylesheet" href="./assets/leaflet/leaflet.css?v=6">
+  <link rel="stylesheet" href="./styles.css?v=6">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-icon">
+          <img src="./assets/shark-face-boulder.png?v=5" alt="TrailBlazer Shark Face boulder logo" class="brand-logo" width="44" height="44">
+        </span>
+        <div>
+          <h1 class="brand-title">TrailBlazer</h1>
+          <p class="brand-subtitle">PA Crags &amp; Catholic Church Baseline</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span id="offline-badge" class="offline-badge" hidden aria-live="polite">Offline</span>
+        <button type="button" id="install-help-btn" class="header-btn" aria-haspopup="dialog" aria-controls="install-modal">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12"/>
+            <path d="m7 10 5 5 5-5"/>
+            <path d="M5 20h14"/>
+          </svg>
+          <span>Install</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="controls-panel" aria-label="Search and filter crags">
+      <div class="search-row">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Search crag, rock type, church, or town..."
+            aria-label="Search crags by name, rock type, or Catholic church"
+            autocomplete="off"
+          >
+          <button type="button" id="clear-search-btn" class="clear-search-btn" aria-label="Clear search" hidden>&times;</button>
+        </div>
+
+        <div class="filter-selects">
+          <select id="region-select" class="region-select" aria-label="Filter by Pennsylvania region">
+            <option value="all">All Regions</option>
+          </select>
+
+          <button type="button" id="favorites-filter-btn" class="favorites-toggle-btn" aria-pressed="false">
+            <svg class="star-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+            <span>Saved (<span id="favorites-count">0</span>)</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="discipline-tabs" role="tablist" aria-label="Climbing discipline">
+        <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-discipline="All">
+          All <span class="tab-count" id="count-all">0</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-discipline="Trad">
+          Trad <span class="tab-count" id="count-trad">0</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-discipline="Sport">
+          Sport <span class="tab-count" id="count-sport">0</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-discipline="Bouldering">
+          Bouldering <span class="tab-count" id="count-bouldering">0</span>
+        </button>
+      </div>
+
+      <div id="region-tabs" class="region-tabs" role="tablist" aria-label="Pennsylvania region subsections"></div>
+    </section>
+
+    <div class="results-bar">
+      <p id="results-summary" class="results-summary" aria-live="polite">Loading Pennsylvania crags...</p>
+      <button type="button" id="reset-filters-btn" class="reset-link" hidden>Reset filters</button>
+    </div>
+
+    <section id="status-state" class="status-state" aria-live="polite" hidden></section>
+    <section id="crag-grid" class="crag-grid" aria-label="Pennsylvania climbing crags"></section>
+  </main>
+
+  <!-- Crag Detail Modal / Drawer -->
+  <div id="crag-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-crag-name" hidden>
+    <div class="modal-sheet modal-sheet--detail">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span id="modal-region" class="region-pill"></span>
+          <h2 id="modal-crag-name" class="modal-title"></h2>
+        </div>
+        <div class="modal-header-actions">
+          <button type="button" id="modal-fav-btn" class="fav-btn fav-btn--modal" aria-label="Toggle favorite">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+          </button>
+          <button type="button" id="close-crag-modal" class="close-btn" aria-label="Close crag details">&times;</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div id="modal-disciplines" class="badge-row"></div>
+
+        <div class="crag-specs">
+          <div class="spec-item">
+            <span class="spec-label">Grade Range</span>
+            <span id="modal-grades" class="spec-value"></span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Routes / Problems</span>
+            <span id="modal-routes" class="spec-value"></span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Rock Type</span>
+            <span id="modal-rock" class="spec-value"></span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Crag GPS</span>
+            <span id="modal-coords" class="spec-value"></span>
+          </div>
+        </div>
+
+        <p id="modal-description" class="modal-description"></p>
+
+        <section class="church-card" aria-labelledby="church-card-heading">
+          <div class="church-card-header">
+            <span class="church-pin" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v20"/>
+                <path d="M7 7h10"/>
+              </svg>
+            </span>
+            <div>
+              <p class="church-kicker">Catholic Church Baseline Navigation</p>
+              <h3 id="church-card-heading" class="church-name"></h3>
+            </div>
+          </div>
+
+          <p id="modal-church-address" class="church-address"></p>
+
+          <div class="church-metrics">
+            <span id="modal-church-distance" class="metric-pill"></span>
+            <span id="modal-church-time" class="metric-pill"></span>
+          </div>
+
+          <div class="directions-block">
+            <h4 class="directions-heading">Baseline Directions (Church &rarr; Crag)</h4>
+            <p id="modal-church-directions" class="directions-text"></p>
+          </div>
+
+          <div class="maps-actions">
+            <a id="open-church-maps" class="btn btn-secondary" href="#" target="_blank" rel="noopener noreferrer">
+              Open Church in Maps
+            </a>
+            <a id="open-crag-maps" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">
+              Open Crag in Maps
+            </a>
+          </div>
+        </section>
+
+        <section class="climbs-section" aria-labelledby="climbs-section-heading">
+          <div class="climbs-section-header">
+            <h3 id="climbs-section-heading" class="climbs-section-title">Walls, Cliffs &amp; Boulders</h3>
+            <span id="climbs-summary-pill" class="climbs-summary-pill" hidden></span>
+          </div>
+
+          <div class="climbs-controls">
+            <input
+              type="search"
+              id="climb-search-input"
+              class="climb-search-input"
+              placeholder="Search walls, boulders, routes, or grades..."
+              aria-label="Search walls, boulders, routes, or grades"
+              autocomplete="off"
+            >
+            <div id="climb-discipline-tabs" class="climb-discipline-tabs" role="tablist" aria-label="Filter climbs by discipline">
+              <button type="button" class="mini-tab-btn is-active" role="tab" aria-selected="true" data-climb-discipline="All">All</button>
+              <button type="button" class="mini-tab-btn" role="tab" aria-selected="false" data-climb-discipline="Trad">Trad</button>
+              <button type="button" class="mini-tab-btn" role="tab" aria-selected="false" data-climb-discipline="Sport">Sport</button>
+              <button type="button" class="mini-tab-btn" role="tab" aria-selected="false" data-climb-discipline="Bouldering">Bouldering</button>
+            </div>
+          </div>
+
+          <div id="climbs-container" class="climbs-container"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Route Detail & Topo Map Modal (stacked above #crag-modal) -->
+  <div id="route-modal" class="modal-backdrop modal-backdrop--route" role="dialog" aria-modal="true" aria-labelledby="route-modal-name" hidden>
+    <div class="modal-sheet modal-sheet--route">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <button type="button" id="route-back-btn" class="back-btn">&larr; Back to Crag</button>
+          <p id="route-subarea-label" class="route-subarea-label"></p>
+          <h2 id="route-modal-name" class="modal-title"></h2>
+        </div>
+        <div class="modal-header-actions">
+          <label class="route-tick-pill">
+            <input type="checkbox" id="route-modal-tick" class="climb-tick-checkbox">
+            <span>Ticked</span>
+          </label>
+          <button type="button" id="close-route-modal" class="close-btn" aria-label="Close route details">&times;</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div id="route-modal-badges" class="badge-row"></div>
+
+        <!-- Coordinates Bar -->
+        <section class="coords-bar" aria-label="Route coordinates and navigation">
+          <div class="coords-info">
+            <span id="route-precision-badge" class="precision-badge">Crag GPS</span>
+            <code id="route-coords-text" class="coords-text"></code>
+          </div>
+          <div class="coords-actions">
+            <button type="button" id="copy-gps-btn" class="btn btn-secondary btn-sm">Copy GPS</button>
+            <a id="route-open-maps" class="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener noreferrer">Open in Maps</a>
+            <a id="route-open-caltopo" class="btn btn-secondary btn-sm" href="#" target="_blank" rel="noopener noreferrer">Open in CalTopo</a>
+          </div>
+        </section>
+
+        <!-- Where It Is & Approach Summary -->
+        <section id="route-where-box" class="where-box" aria-labelledby="where-heading">
+          <h3 id="where-heading" class="section-subtitle">Where It Is &amp; Approach</h3>
+          <div class="where-grid">
+            <div><span class="where-label">Crag</span><span id="where-crag" class="where-val"></span></div>
+            <div><span class="where-label">Region</span><span id="where-region" class="where-val"></span></div>
+            <div><span class="where-label">Wall / Boulder</span><span id="where-wall" class="where-val"></span></div>
+            <div><span class="where-label">GPS</span><span id="where-gps" class="where-val"></span></div>
+          </div>
+          <p id="where-church-summary" class="where-church-summary"></p>
+          <p id="where-directions" class="where-directions"></p>
+        </section>
+
+        <!-- Interactive Topo Map -->
+        <section class="topo-section" aria-labelledby="topo-heading">
+          <div class="topo-header">
+            <h3 id="topo-heading" class="section-subtitle">Interactive Topo Map</h3>
+            <div class="topo-layers" role="group" aria-label="Topo map layer">
+              <button type="button" class="mini-tab-btn is-active" data-topo-layer="opentopo">OpenTopoMap</button>
+              <button type="button" class="mini-tab-btn" data-topo-layer="usgs">USGS Topo</button>
+              <button type="button" class="mini-tab-btn" data-topo-layer="osm">OpenStreetMap</button>
+            </div>
+          </div>
+          <div class="topo-map-wrap">
+            <div id="route-topo-map" class="route-topo-map"></div>
+            <p id="topo-offline-notice" class="topo-offline-notice" hidden>
+              Topo map tiles require an internet connection. Saved GPS coordinates and offline church directions remain available above.
+            </p>
+          </div>
+          <div class="topo-legend">
+            <span class="legend-item"><span class="legend-dot legend-dot--crag"></span> Route / Crag</span>
+            <span class="legend-item"><span class="legend-dot legend-dot--church"></span> Closest Catholic Church Baseline</span>
+          </div>
+        </section>
+
+        <!-- Photos of the Rock -->
+        <section class="photos-section" aria-labelledby="photos-heading">
+          <div class="photos-header">
+            <h3 id="photos-heading" class="section-subtitle">Photos of the Rock</h3>
+            <label class="btn btn-primary btn-sm upload-photo-btn">
+              <input type="file" id="field-photo-input" accept="image/*" capture="environment" hidden>
+              <span>+ Add Field Photo</span>
+            </label>
+          </div>
+
+          <div id="crag-photos-wrap" class="photo-subsection" hidden>
+            <h4 class="photo-subhead">Verified Crag Photos</h4>
+            <div id="crag-photos-grid" class="photos-grid"></div>
+          </div>
+
+          <div class="photo-subsection">
+            <h4 class="photo-subhead">My Field Photos (Saved Offline)</h4>
+            <div id="field-photos-grid" class="photos-grid"></div>
+            <p id="field-photos-empty" class="photos-empty">No field photos yet. Snap or attach a photo to save it offline on this device.</p>
+          </div>
+
+          <div class="find-photos-bar">
+            <span class="find-photos-label">Find More Photos:</span>
+            <a id="find-photos-google" class="btn btn-secondary btn-sm" href="#" target="_blank" rel="noopener noreferrer">Google Images</a>
+            <a id="find-photos-mp" class="btn btn-secondary btn-sm" href="#" target="_blank" rel="noopener noreferrer">Mountain Project</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photo Lightbox -->
+  <div id="photo-lightbox" class="modal-backdrop modal-backdrop--lightbox" role="dialog" aria-modal="true" aria-label="Enlarged rock photo" hidden>
+    <div class="lightbox-content">
+      <button type="button" id="close-lightbox" class="close-btn lightbox-close" aria-label="Close photo">&times;</button>
+      <img id="lightbox-img" class="lightbox-img" src="" alt="">
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- Install Help Modal -->
+  <div id="install-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="install-modal-title" hidden>
+    <div class="modal-sheet modal-sheet--install">
+      <div class="modal-header">
+        <h2 id="install-modal-title" class="modal-title">Install TrailBlazer</h2>
+        <button type="button" id="close-install-modal" class="close-btn" aria-label="Close install instructions">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="install-intro">
+          Add TrailBlazer to your home screen for full-screen offline crag &amp; Catholic Church baseline access at the cliff.
+        </p>
+
+        <div id="native-install-wrap" class="native-install-wrap" hidden>
+          <button type="button" id="native-install-btn" class="btn btn-primary btn-full">
+            Install TrailBlazer App
+          </button>
+        </div>
+
+        <section class="qr-card" aria-label="Scan QR code on iPhone or Android">
+          <div class="qr-toggle" role="tablist" aria-label="QR code URL">
+            <button type="button" class="mini-tab-btn is-active" role="tab" aria-selected="true" data-qr-mode="https">iPhone Offline HTTPS</button>
+            <button type="button" class="mini-tab-btn" role="tab" aria-selected="false" data-qr-mode="wifi">Home Wi-Fi</button>
+          </div>
+          <div id="qr-svg-wrap" class="qr-svg-wrap" aria-label="Scannable QR Code"></div>
+          <code id="qr-url-text" class="qr-url-text">https://bengthesilly.github.io/trailblazer/</code>
+        </section>
+
+        <div class="install-platform">
+          <h3>iPhone &amp; iPad (Safari)</h3>
+          <ol>
+            <li>Open TrailBlazer in <strong>Safari</strong>.</li>
+            <li>Tap the <strong>Share</strong> icon (square with an upward arrow) in the toolbar.</li>
+            <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+            <li>Tap <strong>Add</strong> in the top-right corner.</li>
+          </ol>
+        </div>
+
+        <div class="install-platform">
+          <h3>Android (Chrome)</h3>
+          <ol>
+            <li>Open TrailBlazer in <strong>Chrome</strong>.</li>
+            <li>Tap the <strong>&#8942;</strong> menu button in the top-right corner.</li>
+            <li>Tap <strong>Install app</strong> (or <strong>Add to Home screen</strong>).</li>
+            <li>Confirm by tapping <strong>Install</strong>.</li>
+          </ol>
+        </div>
+
+        <div class="install-platform">
+          <h3>Windows Desktop (Edge / Chrome)</h3>
+          <ol>
+            <li>Click the <strong>Install</strong> icon in the right side of the address bar, or open the browser menu and select <strong>Install TrailBlazer</strong>.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./assets/leaflet/leaflet.js?v=6" defer></script>
+  <script src="./app.js?v=6" defer></script>
+</body>
+</html>

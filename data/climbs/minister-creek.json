@@ -1,0 +1,28 @@
+{
+  "cragId": "minister-creek",
+  "subAreas": [
+    {
+      "name": "Minister Creek Main Valley & Overhangs",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "Jonah (Historic Offwidth Crack)",
+          "grade": "5.12+",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Minister Creek Backcountry Boulders (Exploratory)",
+          "grade": "V1-V7",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 41.6209,
+        "lng": -79.1534
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

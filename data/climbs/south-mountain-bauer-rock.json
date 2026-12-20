@@ -1,0 +1,253 @@
+{
+  "cragId": "south-mountain-bauer-rock",
+  "subAreas": [
+    {
+      "name": "Painted Rocks",
+      "type": "Boulder",
+      "climbs": [
+        {
+          "name": "Monkey Business",
+          "grade": "V0",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Cave Climb",
+          "grade": "V0",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Paintastrophe",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Hidden Escape",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Jam Crack",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Two-Dollar Tour",
+          "grade": "V3",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Dish Face",
+          "grade": "V3+",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Graffiti Artist",
+          "grade": "V5",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.5684,
+        "lng": -75.4355
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Best Boulder",
+      "type": "Boulder",
+      "climbs": [
+        {
+          "name": "Uhl's Notch",
+          "grade": "V0",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "The Dance",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Horizontal Thing",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Diner Coffee",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Wonderama",
+          "grade": "V2",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Roof Roof",
+          "grade": "V2",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Uhl's Roof",
+          "grade": "V3",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Naughty by Nature",
+          "grade": "V3",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Imidazole",
+          "grade": "V3",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "10 Minute Abs",
+          "grade": "V7",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.5684,
+        "lng": -75.4355
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Paleface Boulder",
+      "type": "Boulder",
+      "climbs": [
+        {
+          "name": "Daryl's Crack",
+          "grade": "V0-",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Zigzag Crack",
+          "grade": "V0",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Zig",
+          "grade": "V0",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Fried Skate",
+          "grade": "V0",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "50 MHz",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Sting Ray Petting Zoo",
+          "grade": "V2",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Whitey",
+          "grade": "V3",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.5684,
+        "lng": -75.4355
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Hidden Wonder, Left & White Trash Rocks",
+      "type": "Boulder",
+      "climbs": [
+        {
+          "name": "Radio Days",
+          "grade": "V0-",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Radio Jams",
+          "grade": "V0",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Radio Waves",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Black Dress",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "The Wrath of Roth",
+          "grade": "V4",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Acid Drop",
+          "grade": "V7",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Hanger Sit",
+          "grade": "V7+",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Bumpy",
+          "grade": "V7",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "White Trash Renaissance",
+          "grade": "V8",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.5684,
+        "lng": -75.4355
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

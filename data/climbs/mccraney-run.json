@@ -1,0 +1,52 @@
+{
+  "cragId": "mccraney-run",
+  "subAreas": [
+    {
+      "name": "McCraney Run Boulders",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "Pink Robot",
+          "grade": "V0",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Heathcliff",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Interference Pattern",
+          "grade": "V2",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Helen of Troy",
+          "grade": "V2",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Athenian Bride",
+          "grade": "V2",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Odysseus",
+          "grade": "V6",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 41.64,
+        "lng": -76.61
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

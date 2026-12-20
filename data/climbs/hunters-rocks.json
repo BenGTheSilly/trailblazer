@@ -1,0 +1,134 @@
+{
+  "cragId": "hunters-rocks",
+  "subAreas": [
+    {
+      "name": "The Main Area",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "Saddle Burr",
+          "grade": "V1+",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Welcome to Hunters",
+          "grade": "V2",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Mushroom Mantle",
+          "grade": "V2",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Sweet Arete",
+          "grade": "V3",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Wonderbread",
+          "grade": "V4+",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Mushroom Tattoo",
+          "grade": "V6",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.55015,
+        "lng": -77.85866
+      },
+      "coordsPrecision": "wall"
+    },
+    {
+      "name": "The Powercut",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "Contempt",
+          "grade": "V0",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Seaweed",
+          "grade": "V0+",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Streussel",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Lowering the Bar",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Beer Milkshake",
+          "grade": "V3",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "CQ Left",
+          "grade": "V4",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Looks Like a Turtle",
+          "grade": "V5",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "You Into This",
+          "grade": "V7",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Curse A Real Sword",
+          "grade": "V7+",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.55909,
+        "lng": -77.85237
+      },
+      "coordsPrecision": "wall"
+    },
+    {
+      "name": "The Garden",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "Opposition",
+          "grade": "V0-V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.5646,
+        "lng": -77.85441
+      },
+      "coordsPrecision": "wall"
+    }
+  ]
+}

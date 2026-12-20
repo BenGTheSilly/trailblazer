@@ -1,0 +1,57 @@
+{
+  "cragId": "rimrock-overlook-anf",
+  "subAreas": [
+    {
+      "name": "Anvil Boulder & Main Rimrock Boulders",
+      "type": "Boulder",
+      "climbs": [
+        {
+          "name": "Left Side Story",
+          "grade": "V3",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Toe to Toe",
+          "grade": "V6",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Rimrock Classic Warmups (Guidebook Sector)",
+          "grade": "V0-V2",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Rimrock Intermediate & Highball Lines (Guidebook Sector)",
+          "grade": "V4-V10",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 41.8447,
+        "lng": -78.946
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Overlook Cliff Band (Below Observation Deck)",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Rimrock Overlook Trad & Top-Rope Lines",
+          "grade": "5.5-5.10",
+          "discipline": "Trad",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 41.8447,
+        "lng": -78.946
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

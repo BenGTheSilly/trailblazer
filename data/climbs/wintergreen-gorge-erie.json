@@ -1,0 +1,28 @@
+{
+  "cragId": "wintergreen-gorge-erie",
+  "subAreas": [
+    {
+      "name": "Fourmile Creek & Devils Backbone",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "Devils Backbone Scramble Lines",
+          "grade": "V0-V3",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Gorge Shale & Sandstone Outcrops",
+          "grade": "5.3-5.7",
+          "discipline": "Trad",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 42.1099,
+        "lng": -79.9946
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

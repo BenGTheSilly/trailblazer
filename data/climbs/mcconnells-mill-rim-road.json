@@ -1,0 +1,163 @@
+{
+  "cragId": "mcconnells-mill-rim-road",
+  "subAreas": [
+    {
+      "name": "Ross Boulder",
+      "type": "Boulder",
+      "climbs": [
+        {
+          "name": "Center Route",
+          "grade": "V0-",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Ross Arete",
+          "grade": "V0",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Ross' Boulder",
+          "grade": "V0+",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Ross Left",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Sit Start",
+          "grade": "V2",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.953,
+        "lng": -80.1725
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Island Block",
+      "type": "Boulder",
+      "climbs": [
+        {
+          "name": "Prenuptial Taste Test",
+          "grade": "V0",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Doc Says You're Gonna Die (Chin And Bear It)",
+          "grade": "V0",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Spurtin' Outcomes",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Snake Bit",
+          "grade": "V2",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Smell The Glove",
+          "grade": "V3",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "S.T.A.N.C (Mr. Smoothie)",
+          "grade": "V4",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Wonder World",
+          "grade": "V4",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "American Spurtsman",
+          "grade": "V5",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "She Got the Bosch, I Got Drilled",
+          "grade": "5.12a",
+          "discipline": "Sport",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.953,
+        "lng": -80.1725
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Five Finger Block & Rim Road Walls",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Five Finger Arete",
+          "grade": "5.8",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Trigger Finger",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Five Finger Traverse",
+          "grade": "V3",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Peter Pan",
+          "grade": "5.11d",
+          "discipline": "Trad",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.953,
+        "lng": -80.1725
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "The Projects",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Dew Point",
+          "grade": "5.11b/c",
+          "discipline": "Sport",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.953,
+        "lng": -80.1725
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

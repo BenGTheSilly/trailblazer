@@ -1,0 +1,28 @@
+{
+  "cragId": "casparis-dunbar-knobs",
+  "subAreas": [
+    {
+      "name": "Casparis Ridge & The Knobs (Check Access)",
+      "type": "Boulder",
+      "climbs": [
+        {
+          "name": "La Lumiere",
+          "grade": "V14",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Casparis Sandstone Problems (Access Restricted)",
+          "grade": "V1-V12",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 39.963,
+        "lng": -79.585
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

@@ -1,0 +1,318 @@
+{
+  "cragId": "birdsboro-quarry",
+  "subAreas": [
+    {
+      "name": "Main Wall",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Itching to Climb",
+          "grade": "5.8",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Shark Bait",
+          "grade": "5.8",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Rain Check",
+          "grade": "5.8",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Puss in Boots",
+          "grade": "5.9",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Two Bolts - No Balls",
+          "grade": "5.9",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Jingle Bells",
+          "grade": "5.9+",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Balls Deep",
+          "grade": "5.10a",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Tap Dance",
+          "grade": "5.10b",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Hog Nose",
+          "grade": "5.10c",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Slab Dance",
+          "grade": "5.10",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Fracture",
+          "grade": "5.11a",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Angry White Men",
+          "grade": "5.11b",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Don't Screw with My Disco",
+          "grade": "5.11c",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Faint",
+          "grade": "5.11d",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Monkey Boy",
+          "grade": "5.12b",
+          "discipline": "Sport",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.2505,
+        "lng": -75.8229
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Orange Sunshine Wall",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Orange Sunshine",
+          "grade": "5.8",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Jay's Route",
+          "grade": "5.10c",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Gym Dandy",
+          "grade": "5.11a",
+          "discipline": "Sport",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.2505,
+        "lng": -75.8229
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "The Big Wall",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Opposing Gravity",
+          "grade": "5.10a",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Hinterland (1st Pitch)",
+          "grade": "5.10c",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Batman Returns",
+          "grade": "5.11a",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "The Space Between",
+          "grade": "5.11-",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Laid Back and Well Hung",
+          "grade": "5.11c",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Groovin'",
+          "grade": "5.11d",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Two Screws",
+          "grade": "5.12a",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Welcome to the Bird",
+          "grade": "5.12c",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Welcomeland",
+          "grade": "5.12d",
+          "discipline": "Sport",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.2505,
+        "lng": -75.8229
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Zorro Wall & Beer Wall",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Zorro's Cousin",
+          "grade": "5.8",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Sunless in Seattle",
+          "grade": "5.9",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Vienna Lager",
+          "grade": "5.9",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Evil Twin",
+          "grade": "5.10",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Blind Faith",
+          "grade": "5.11a",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Geronimo",
+          "grade": "5.11-",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Zorro",
+          "grade": "5.11c/d",
+          "discipline": "Sport",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.2505,
+        "lng": -75.8229
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "The Wall of Immortals",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Eight.Nine.Ten.",
+          "grade": "5.8",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Totally Unacceptable",
+          "grade": "5.8",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Afternoon Delight",
+          "grade": "5.10a/b",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Uncharted Direct Feed",
+          "grade": "5.10b",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Chief Crazy Bird",
+          "grade": "5.11b/c",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Poised for Peril",
+          "grade": "5.12a",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Panty Cannon",
+          "grade": "5.12a",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Early Bird Special",
+          "grade": "5.12c",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "No Chance Of Escape!",
+          "grade": "5.12d",
+          "discipline": "Sport",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.2505,
+        "lng": -75.8229
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "cragId": "bilgers-rocks",
+  "subAreas": [
+    {
+      "name": "The Devil's Kitchen (The Duke)",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "Arleerette TR",
+          "grade": "V2",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Aresurrete",
+          "grade": "V3",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Shot In the Back",
+          "grade": "V4",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Round Up TR",
+          "grade": "5.9",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Coroner's Corner TR",
+          "grade": "5.10a",
+          "discipline": "Trad",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.9937,
+        "lng": -78.5931
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Point Place & The Ditch",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "Squint",
+          "grade": "V0",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Soda Pop",
+          "grade": "V0",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.9937,
+        "lng": -78.5931
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Breakneck Overhang",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Blue Walter TR",
+          "grade": "5.7",
+          "discipline": "Trad",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.9937,
+        "lng": -78.5931
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

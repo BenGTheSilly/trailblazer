@@ -1,0 +1,28 @@
+{
+  "cragId": "mcconnells-mill-hells-hollow",
+  "subAreas": [
+    {
+      "name": "Hells Run Creekside Boulders",
+      "type": "Boulder",
+      "climbs": [
+        {
+          "name": "Hells Hollow Sandstone Blocks (Exploratory)",
+          "grade": "V0-V4",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Hells Hollow Gorge Outcrops",
+          "grade": "5.4-5.8",
+          "discipline": "Trad",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.9285,
+        "lng": -80.1975
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "cragId": "mcconnells-mill-breakneck-bridge",
+  "subAreas": [
+    {
+      "name": "Breakneck Bridge Wall & Boulders",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "The Soggy Noggin",
+          "grade": "5.11a",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "The Vibrating Rabbit",
+          "grade": "V5",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.9415,
+        "lng": -80.1765
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

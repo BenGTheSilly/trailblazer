@@ -1,0 +1,28 @@
+{
+  "cragId": "deer-rock-clarion",
+  "subAreas": [
+    {
+      "name": "Deer Rock Riverside Boulders & Ledge",
+      "type": "Boulder",
+      "climbs": [
+        {
+          "name": "Deer Rock Sandstone Problems (Exploratory)",
+          "grade": "V0-V6",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Deer Rock 30-Foot Top-Rope Ledge",
+          "grade": "5.5-5.9",
+          "discipline": "Trad",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 41.298,
+        "lng": -79.485
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

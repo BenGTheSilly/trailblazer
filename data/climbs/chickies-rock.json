@@ -1,0 +1,121 @@
+{
+  "cragId": "chickies-rock",
+  "subAreas": [
+    {
+      "name": "The Main Wall",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Witches Brew",
+          "grade": "5.4",
+          "discipline": "Trad",
+          "pitches": 2
+        },
+        {
+          "name": "The Library",
+          "grade": "5.4",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Main Street",
+          "grade": "5.6",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "The Undercling",
+          "grade": "5.7",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Josh's Hump",
+          "grade": "5.7 R",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Ape Call",
+          "grade": "5.8",
+          "discipline": "Trad",
+          "pitches": 2
+        }
+      ],
+      "coords": {
+        "lat": 40.0512,
+        "lng": -76.52493
+      },
+      "coordsPrecision": "wall"
+    },
+    {
+      "name": "The Northwest Buttress",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Drop Out",
+          "grade": "5.6",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Hit and Run",
+          "grade": "5.7",
+          "discipline": "Trad",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.05273,
+        "lng": -76.52521
+      },
+      "coordsPrecision": "wall"
+    },
+    {
+      "name": "Trail Valley Area",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "Chickies Direct",
+          "grade": "5.8",
+          "discipline": "Trad",
+          "pitches": 3
+        }
+      ],
+      "coords": {
+        "lat": 40.05202,
+        "lng": -76.52513
+      },
+      "coordsPrecision": "wall"
+    },
+    {
+      "name": "The Cave Area",
+      "type": "Boulder",
+      "climbs": [
+        {
+          "name": "The Exorcist",
+          "grade": "V5",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "That Roof Crack",
+          "grade": "5.8",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Loose Ends",
+          "grade": "5.9",
+          "discipline": "Trad",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.05242,
+        "lng": -76.52518
+      },
+      "coordsPrecision": "wall"
+    }
+  ]
+}

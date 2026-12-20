@@ -1,0 +1,28 @@
+{
+  "cragId": "laurel-hill-state-park",
+  "subAreas": [
+    {
+      "name": "Jones Mill Run & Tram Road Outcrops",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "Laurel Hill Forest Boulders (Exploratory)",
+          "grade": "V0-V5",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Laurel Hill Sandstone Ledges",
+          "grade": "5.4-5.8",
+          "discipline": "Trad",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.0133,
+        "lng": -79.2592
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

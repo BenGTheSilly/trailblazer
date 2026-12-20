@@ -1,0 +1,40 @@
+{
+  "cragId": "pole-steeple",
+  "subAreas": [
+    {
+      "name": "Pole Steeple Main Cliff",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Chimney",
+          "grade": "5.2",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Far Face: Slab Right",
+          "grade": "5.3",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Crack II",
+          "grade": "5.6",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Unknown Ceiling",
+          "grade": "5.9+",
+          "discipline": "Trad",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.0411,
+        "lng": -77.2664
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "cragId": "eagle-rock-ridge-oil-creek",
+  "subAreas": [
+    {
+      "name": "Eagle Rock Ridge Boulders",
+      "type": "Boulder",
+      "climbs": [
+        {
+          "name": "Eagle Rock Ridge Sandstone Problems (Exploratory)",
+          "grade": "V0-V6",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 41.5154,
+        "lng": -79.681
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

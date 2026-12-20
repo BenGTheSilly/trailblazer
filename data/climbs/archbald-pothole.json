@@ -1,0 +1,112 @@
+{
+  "cragId": "archbald-pothole",
+  "subAreas": [
+    {
+      "name": "Archbald Roadside Boulders",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "Stork",
+          "grade": "V0-V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Little Corner",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Why was that there?",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Backyard Blob",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Stacked Blocks",
+          "grade": "V1",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Ham",
+          "grade": "V2",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Saltines",
+          "grade": "V2",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Cramped Overhang",
+          "grade": "V2",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "High Heels",
+          "grade": "V3",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Hamoody",
+          "grade": "V3",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Piece of Cake",
+          "grade": "V3",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Da Key Machine",
+          "grade": "V3",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Unlikely Buddha",
+          "grade": "V5",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Hookup Hotspot",
+          "grade": "V5",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Rocket Socks",
+          "grade": "V5-V6",
+          "discipline": "Bouldering",
+          "pitches": 1
+        },
+        {
+          "name": "Cling to Greatness",
+          "grade": "V7+",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 41.5131,
+        "lng": -75.5757
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "cragId": "mcconnells-mill-alpha-pass",
+  "subAreas": [
+    {
+      "name": "Alpha Pass Gorge Cliffs & Talus",
+      "type": "Sector",
+      "climbs": [
+        {
+          "name": "Alpha Pass Exploratory Trad Lines",
+          "grade": "5.5-5.10",
+          "discipline": "Trad",
+          "pitches": 1
+        },
+        {
+          "name": "Slippery Rock Gorge Talus Boulders",
+          "grade": "V0-V4",
+          "discipline": "Bouldering",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 40.9612,
+        "lng": -80.171
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}

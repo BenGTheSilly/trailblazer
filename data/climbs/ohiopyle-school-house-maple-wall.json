@@ -1,0 +1,99 @@
+{
+  "cragId": "ohiopyle-school-house-maple-wall",
+  "subAreas": [
+    {
+      "name": "School House Crag",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Flying Dutchman",
+          "grade": "5.5",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Metamorphosis",
+          "grade": "5.7",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Cry Me a River",
+          "grade": "5.7",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Firefly",
+          "grade": "5.8",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Arachnophobia",
+          "grade": "5.10c/d",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Humpty Dumpty",
+          "grade": "5.10d",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Good Day to Die",
+          "grade": "5.11a",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Kaya",
+          "grade": "5.11b",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Natural Mystic",
+          "grade": "5.11c/d",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Soul Rebel",
+          "grade": "5.12a",
+          "discipline": "Sport",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 39.914,
+        "lng": -79.4782
+      },
+      "coordsPrecision": "crag"
+    },
+    {
+      "name": "Maple Wall",
+      "type": "Cliff / Wall",
+      "climbs": [
+        {
+          "name": "Maple Wall Sport Routes (7 Documented)",
+          "grade": "5.6-5.11",
+          "discipline": "Sport",
+          "pitches": 1
+        },
+        {
+          "name": "Maple Wall Trad Lines (2 Documented)",
+          "grade": "5.6-5.9",
+          "discipline": "Trad",
+          "pitches": 1
+        }
+      ],
+      "coords": {
+        "lat": 39.914,
+        "lng": -79.4782
+      },
+      "coordsPrecision": "crag"
+    }
+  ]
+}
