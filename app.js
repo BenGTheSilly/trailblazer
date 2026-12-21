@@ -3,6 +3,8 @@
 
   const FAVORITES_KEY = 'trailblazer_favorites';
   const TICKS_KEY = 'trailblazer_ticks';
+  const CUSTOM_CRAGS_KEY = 'trailblazer_custom_crags';
+  const CUSTOM_CLIMBS_KEY = 'trailblazer_custom_climbs';
   const PHOTO_DB_NAME = 'trailblazer_photos';
   const PHOTO_STORE_NAME = 'photos';
   const DATA_URL = './data/pa_crags.json';
@@ -18,7 +20,10 @@
   const climbsCache = new Map();
 
   const state = {
+    baseCrags: [],
     crags: [],
+    customCrags: loadStoredJson(CUSTOM_CRAGS_KEY, []),
+    customClimbs: loadStoredJson(CUSTOM_CLIMBS_KEY, {}),
     favorites: loadStoredSet(FAVORITES_KEY),
     ticks: loadStoredSet(TICKS_KEY),
     discipline: 'All',
@@ -60,6 +65,7 @@
     closeCragModal: document.getElementById('close-crag-modal'),
     modalRegion: document.getElementById('modal-region'),
     modalCragName: document.getElementById('modal-crag-name'),
+    deleteCustomCragBtn: document.getElementById('delete-custom-crag-btn'),
     modalFavBtn: document.getElementById('modal-fav-btn'),
     modalDisciplines: document.getElementById('modal-disciplines'),
     modalGrades: document.getElementById('modal-grades'),
@@ -75,6 +81,7 @@
     openChurchMaps: document.getElementById('open-church-maps'),
     openCragMaps: document.getElementById('open-crag-maps'),
     climbsSummaryPill: document.getElementById('climbs-summary-pill'),
+    addRouteBtn: document.getElementById('add-route-btn'),
     climbSearchInput: document.getElementById('climb-search-input'),
     climbDisciplineButtons: Array.from(document.querySelectorAll('.mini-tab-btn')),
     climbsContainer: document.getElementById('climbs-container'),
@@ -84,8 +91,10 @@
     closeRouteModal: document.getElementById('close-route-modal'),
     routeSubareaLabel: document.getElementById('route-subarea-label'),
     routeModalName: document.getElementById('route-modal-name'),
+    deleteCustomRouteBtn: document.getElementById('delete-custom-route-btn'),
     routeModalTick: document.getElementById('route-modal-tick'),
     routeModalBadges: document.getElementById('route-modal-badges'),
+    routeNotesBox: document.getElementById('route-notes-box'),
     routePrecisionBadge: document.getElementById('route-precision-badge'),
     routeCoordsText: document.getElementById('route-coords-text'),
     copyGpsBtn: document.getElementById('copy-gps-btn'),
@@ -120,8 +129,67 @@
     nativeInstallBtn: document.getElementById('native-install-btn'),
     qrModeButtons: Array.from(document.querySelectorAll('[data-qr-mode]')),
     qrSvgWrap: document.getElementById('qr-svg-wrap'),
-    qrUrlText: document.getElementById('qr-url-text')
+    qrUrlText: document.getElementById('qr-url-text'),
+    exportCustomBtn: document.getElementById('export-custom-btn'),
+    importCustomInput: document.getElementById('import-custom-input'),
+    importStatusMsg: document.getElementById('import-status-msg'),
+
+    addCragBtn: document.getElementById('add-crag-btn'),
+    addCragModal: document.getElementById('add-crag-modal'),
+    closeAddCragModal: document.getElementById('close-add-crag-modal'),
+    cancelAddCragBtn: document.getElementById('cancel-add-crag-btn'),
+    addCragForm: document.getElementById('add-crag-form'),
+    cragNameInput: document.getElementById('crag-name-input'),
+    cragRegionInput: document.getElementById('crag-region-input'),
+    cragRockInput: document.getElementById('crag-rock-input'),
+    cragGradesInput: document.getElementById('crag-grades-input'),
+    cragDescInput: document.getElementById('crag-desc-input'),
+    cragUseGpsBtn: document.getElementById('crag-use-gps-btn'),
+    cragLatInput: document.getElementById('crag-lat-input'),
+    cragLngInput: document.getElementById('crag-lng-input'),
+    cragChurchNameInput: document.getElementById('crag-church-name-input'),
+    cragChurchAddrInput: document.getElementById('crag-church-addr-input'),
+    cragChurchDistInput: document.getElementById('crag-church-dist-input'),
+    cragChurchTimeInput: document.getElementById('crag-church-time-input'),
+    cragChurchDirInput: document.getElementById('crag-church-dir-input'),
+    cragPhotosInput: document.getElementById('crag-photos-input'),
+
+    addRouteModal: document.getElementById('add-route-modal'),
+    closeAddRouteModal: document.getElementById('close-add-route-modal'),
+    cancelAddRouteBtn: document.getElementById('cancel-add-route-btn'),
+    addRouteCragLabel: document.getElementById('add-route-crag-label'),
+    addRouteForm: document.getElementById('add-route-form'),
+    routeSubareaSelect: document.getElementById('route-subarea-select'),
+    newSubareaFields: document.getElementById('new-subarea-fields'),
+    newSubareaNameInput: document.getElementById('new-subarea-name-input'),
+    newSubareaTypeInput: document.getElementById('new-subarea-type-input'),
+    routeNameInput: document.getElementById('route-name-input'),
+    routeDisciplineInput: document.getElementById('route-discipline-input'),
+    routeGradeInput: document.getElementById('route-grade-input'),
+    routePitchesInput: document.getElementById('route-pitches-input'),
+    routeUseGpsBtn: document.getElementById('route-use-gps-btn'),
+    routeLatInput: document.getElementById('route-lat-input'),
+    routeLngInput: document.getElementById('route-lng-input'),
+    routeNotesInput: document.getElementById('route-notes-input'),
+    routePhotosInput: document.getElementById('route-photos-input')
   };
+
+  function loadStoredJson(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function saveStoredJson(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      // Ignore storage quota or private-mode errors.
+    }
+  }
 
   function loadStoredSet(key) {
     try {
@@ -558,9 +626,67 @@
     els.climbsContainer.appendChild(p);
   }
 
+  function getMergedClimbsData(cragId, baseData) {
+    const baseSubAreas = baseData && Array.isArray(baseData.subAreas)
+      ? baseData.subAreas.map((sa) => ({ ...sa, climbs: Array.isArray(sa.climbs) ? [...sa.climbs] : [] }))
+      : [];
+
+    const customEntry = state.customClimbs[cragId];
+    if (!customEntry || !Array.isArray(customEntry.subAreas)) {
+      return { cragId, subAreas: baseSubAreas };
+    }
+
+    for (const csa of customEntry.subAreas) {
+      const existing = baseSubAreas.find(
+        (sa) => sa.name && csa.name && sa.name.toLowerCase() === csa.name.toLowerCase()
+      );
+      const customClimbs = Array.isArray(csa.climbs) ? csa.climbs : [];
+      if (existing) {
+        existing.climbs.push(...customClimbs);
+      } else {
+        baseSubAreas.push({
+          name: csa.name || 'Custom Wall',
+          type: csa.type || 'Cliff / Wall',
+          coords: csa.coords || undefined,
+          climbs: [...customClimbs]
+        });
+      }
+    }
+
+    return { cragId, subAreas: baseSubAreas };
+  }
+
+  function rebuildMergedCrags() {
+    const combined = [...state.baseCrags, ...state.customCrags];
+    state.crags = combined.map((crag) => {
+      const customEntry = state.customClimbs[crag.id];
+      if (!customEntry || !Array.isArray(customEntry.subAreas)) {
+        return crag;
+      }
+      let extraCount = 0;
+      const extraDisciplines = new Set(Array.isArray(crag.disciplines) ? crag.disciplines : []);
+      for (const sa of customEntry.subAreas) {
+        const climbs = Array.isArray(sa.climbs) ? sa.climbs : [];
+        extraCount += climbs.length;
+        for (const c of climbs) {
+          if (c.discipline) extraDisciplines.add(c.discipline);
+        }
+      }
+      if (extraCount === 0) return crag;
+      const baseCount = Number.isFinite(crag.routeCount) ? crag.routeCount : 0;
+      const total = baseCount + extraCount;
+      return {
+        ...crag,
+        disciplines: [...extraDisciplines],
+        routeCount: total,
+        routeCountNote: `${total} routes/problems`
+      };
+    });
+  }
+
   function renderCragClimbs(cragId) {
     const crag = state.crags.find((c) => c.id === cragId);
-    const data = climbsCache.get(cragId);
+    const data = getMergedClimbsData(cragId, climbsCache.get(cragId));
     if (!data || !Array.isArray(data.subAreas) || data.subAreas.length === 0) {
       els.climbsSummaryPill.hidden = true;
       renderClimbsStatus('Detailed wall & route guide is not yet available for this crag.');
@@ -804,6 +930,7 @@
 
     els.modalRegion.textContent = crag.region || 'Pennsylvania';
     els.modalCragName.textContent = crag.name;
+    els.deleteCustomCragBtn.hidden = !crag.isCustom;
     syncModalFavoriteButton(crag.id);
 
     els.modalDisciplines.innerHTML = '';
@@ -845,7 +972,14 @@
     if (modalEl === els.routeModal) {
       state.activeRoute = null;
     }
-    if (els.cragModal.hidden && els.installModal.hidden && els.routeModal.hidden && els.photoLightbox.hidden) {
+    if (
+      els.cragModal.hidden &&
+      els.installModal.hidden &&
+      els.routeModal.hidden &&
+      els.photoLightbox.hidden &&
+      els.addCragModal.hidden &&
+      els.addRouteModal.hidden
+    ) {
       document.body.style.overflow = '';
     }
     if (modalEl === els.cragModal && state.lastFocusedElement && typeof state.lastFocusedElement.focus === 'function') {
@@ -951,10 +1085,12 @@
     }
   }
 
-  async function renderFieldPhotos(routeKey) {
+  async function renderFieldPhotos(routeKey, cragId) {
     els.fieldPhotosGrid.innerHTML = '';
     try {
-      const photos = await getFieldPhotos(routeKey);
+      const routePhotos = await getFieldPhotos(routeKey);
+      const cragPhotos = cragId ? await getFieldPhotos(`crag:${cragId}`) : [];
+      const photos = [...routePhotos, ...cragPhotos];
       els.fieldPhotosEmpty.hidden = photos.length > 0;
       for (const item of photos) {
         const url = URL.createObjectURL(item.blob);
@@ -974,7 +1110,7 @@
         delBtn.textContent = '\u00D7';
         delBtn.addEventListener('click', async () => {
           await deleteFieldPhoto(item.id);
-          renderFieldPhotos(routeKey);
+          renderFieldPhotos(routeKey, cragId);
         });
 
         const cap = document.createElement('div');
@@ -1133,11 +1269,14 @@
     const tickKey = makeClimbTickKey(cragId, subArea.name, climb);
     state.activeRoute = { cragId, subArea, climb, tickKey };
 
+    const hasClimbCoords = climb && climb.coords && Number.isFinite(climb.coords.lat) && Number.isFinite(climb.coords.lng);
     const hasWallCoords = subArea && subArea.coords && Number.isFinite(subArea.coords.lat) && Number.isFinite(subArea.coords.lng);
-    const coords = hasWallCoords ? subArea.coords : crag.cragCoords;
+    const coords = hasClimbCoords ? climb.coords : (hasWallCoords ? subArea.coords : crag.cragCoords);
+    const precisionText = hasClimbCoords ? 'Route GPS' : (hasWallCoords ? 'Wall/Boulder GPS' : 'Crag GPS');
 
     els.routeSubareaLabel.textContent = `${crag.name} \u2022 ${subArea.name || 'Main Area'}`;
     els.routeModalName.textContent = climb.name || 'Route Details';
+    els.deleteCustomRouteBtn.hidden = !climb.isCustom;
     els.routeModalTick.checked = state.ticks.has(tickKey);
 
     els.routeModalBadges.innerHTML = '';
@@ -1157,8 +1296,15 @@
       els.routeModalBadges.appendChild(pp);
     }
 
-    els.routePrecisionBadge.textContent = hasWallCoords ? 'Wall/Boulder GPS' : 'Crag GPS';
-    els.routePrecisionBadge.classList.toggle('precision-badge--wall', Boolean(hasWallCoords));
+    if (climb.notes && String(climb.notes).trim()) {
+      els.routeNotesBox.textContent = climb.notes;
+      els.routeNotesBox.hidden = false;
+    } else {
+      els.routeNotesBox.hidden = true;
+    }
+
+    els.routePrecisionBadge.textContent = precisionText;
+    els.routePrecisionBadge.classList.toggle('precision-badge--wall', Boolean(hasClimbCoords || hasWallCoords));
     els.routeCoordsText.textContent = formatCoords(coords);
     els.copyGpsBtn.textContent = 'Copy GPS';
 
@@ -1178,7 +1324,7 @@
     els.whereCrag.textContent = crag.name || 'N/A';
     els.whereRegion.textContent = crag.region || 'Pennsylvania';
     els.whereWall.textContent = subArea.name || 'Main Area';
-    els.whereGps.textContent = `${formatCoords(coords)} (${hasWallCoords ? 'Wall' : 'Crag'})`;
+    els.whereGps.textContent = `${formatCoords(coords)} (${hasClimbCoords ? 'Route' : (hasWallCoords ? 'Wall' : 'Crag')})`;
     const milesTxt = church.distanceMiles != null ? `${church.distanceMiles} mi` : '';
     const minTxt = church.driveTimeMinutes != null ? `~${church.driveTimeMinutes} min` : '';
     const distPart = [milesTxt, minTxt].filter(Boolean).join(' \u2022 ');
@@ -1186,7 +1332,7 @@
     els.whereDirections.textContent = church.baselineDirections || 'Baseline directions unavailable.';
 
     renderCragPhotos(crag);
-    renderFieldPhotos(tickKey);
+    renderFieldPhotos(tickKey, crag.id);
 
     els.routeModal.hidden = false;
     document.body.style.overflow = 'hidden';
@@ -1474,7 +1620,8 @@
         throw new Error('Invalid crags JSON format');
       }
 
-      state.crags = data;
+      state.baseCrags = data;
+      rebuildMergedCrags();
       populateRegions();
       render();
     } catch (err) {
@@ -1489,6 +1636,89 @@
 
   function updateOfflineStatus() {
     els.offlineBadge.hidden = navigator.onLine;
+  }
+
+  function fillCurrentGps(latInput, lngInput, btn) {
+    if (!('geolocation' in navigator)) {
+      btn.textContent = 'GPS Unavailable';
+      return;
+    }
+    const prevText = btn.textContent;
+    btn.textContent = 'Locating...';
+    btn.disabled = true;
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        latInput.value = pos.coords.latitude.toFixed(5);
+        lngInput.value = pos.coords.longitude.toFixed(5);
+        btn.textContent = prevText;
+        btn.disabled = false;
+      },
+      () => {
+        btn.textContent = 'Location Denied';
+        btn.disabled = false;
+        setTimeout(() => { btn.textContent = prevText; }, 1800);
+      },
+      { enableHighAccuracy: true, timeout: 10000 }
+    );
+  }
+
+  function openAddCragModal() {
+    state.lastFocusedElement = document.activeElement;
+    els.addCragForm.reset();
+    els.addCragModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    els.cragNameInput.focus();
+  }
+
+  function openAddRouteModal() {
+    if (!state.activeCragId) return;
+    const crag = state.crags.find((c) => c.id === state.activeCragId);
+    if (!crag) return;
+
+    els.addRouteForm.reset();
+    els.addRouteCragLabel.textContent = `${crag.name} (${crag.region})`;
+
+    const merged = getMergedClimbsData(crag.id, climbsCache.get(crag.id));
+    els.routeSubareaSelect.innerHTML = '';
+
+    for (const sa of merged.subAreas) {
+      const opt = document.createElement('option');
+      opt.value = sa.name;
+      opt.textContent = `${sa.name}${sa.type ? ` (${sa.type})` : ''}`;
+      els.routeSubareaSelect.appendChild(opt);
+    }
+
+    const newOpt = document.createElement('option');
+    newOpt.value = '__new__';
+    newOpt.textContent = 'Create New Wall / Boulder...';
+    els.routeSubareaSelect.appendChild(newOpt);
+
+    const syncSubareaDefaults = () => {
+      const val = els.routeSubareaSelect.value;
+      const isNew = val === '__new__';
+      els.newSubareaFields.hidden = !isNew;
+      els.newSubareaNameInput.required = isNew;
+
+      const selectedSa = merged.subAreas.find((s) => s.name === val);
+      const coords = (selectedSa && selectedSa.coords) || crag.cragCoords;
+      if (coords && Number.isFinite(coords.lat) && Number.isFinite(coords.lng)) {
+        els.routeLatInput.value = String(coords.lat);
+        els.routeLngInput.value = String(coords.lng);
+      } else {
+        els.routeLatInput.value = '';
+        els.routeLngInput.value = '';
+      }
+    };
+
+    els.routeSubareaSelect.onchange = syncSubareaDefaults;
+    if (merged.subAreas.length === 0) {
+      els.routeSubareaSelect.value = '__new__';
+    }
+    syncSubareaDefaults();
+
+    els.addRouteModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    els.routeNameInput.focus();
   }
 
   function bindEvents() {
@@ -1597,7 +1827,246 @@
       if (!file || !state.activeRoute) return;
       await saveFieldPhoto(state.activeRoute.tickKey, file);
       event.target.value = '';
-      renderFieldPhotos(state.activeRoute.tickKey);
+      renderFieldPhotos(state.activeRoute.tickKey, state.activeRoute.cragId);
+    });
+
+    els.addCragBtn.addEventListener('click', openAddCragModal);
+    els.closeAddCragModal.addEventListener('click', () => closeModal(els.addCragModal));
+    els.cancelAddCragBtn.addEventListener('click', () => closeModal(els.addCragModal));
+    els.addCragModal.addEventListener('click', (event) => {
+      if (event.target === els.addCragModal) closeModal(els.addCragModal);
+    });
+    els.cragUseGpsBtn.addEventListener('click', () => {
+      fillCurrentGps(els.cragLatInput, els.cragLngInput, els.cragUseGpsBtn);
+    });
+
+    els.addCragForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const name = els.cragNameInput.value.trim();
+      if (!name) return;
+
+      const checkedDiscs = Array.from(els.addCragForm.querySelectorAll('input[name="crag-discipline"]:checked')).map((el) => el.value);
+      const disciplines = checkedDiscs.length > 0 ? checkedDiscs : ['Bouldering'];
+
+      const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'crag';
+      const id = `custom-${slug}-${Date.now()}`;
+
+      const lat = parseFloat(els.cragLatInput.value);
+      const lng = parseFloat(els.cragLngInput.value);
+      const cragCoords = Number.isFinite(lat) && Number.isFinite(lng) ? { lat, lng } : null;
+
+      const distVal = parseFloat(els.cragChurchDistInput.value);
+      const timeVal = parseInt(els.cragChurchTimeInput.value, 10);
+
+      const newCrag = {
+        id,
+        name,
+        region: els.cragRegionInput.value,
+        disciplines,
+        gradeRange: els.cragGradesInput.value.trim() || 'Varies',
+        rockType: els.cragRockInput.value.trim() || 'Mixed',
+        routeCount: 0,
+        routeCountNote: 'Custom crag',
+        cragCoords,
+        description: els.cragDescInput.value.trim() || 'User-added custom Pennsylvania climbing area.',
+        closestCatholicChurch: {
+          name: els.cragChurchNameInput.value.trim() || 'Local Catholic Parish',
+          address: els.cragChurchAddrInput.value.trim() || 'Pennsylvania',
+          distanceMiles: Number.isFinite(distVal) ? distVal : null,
+          driveTimeMinutes: Number.isFinite(timeVal) ? timeVal : null,
+          churchCoords: null,
+          baselineDirections: els.cragChurchDirInput.value.trim() || 'User-added crag.'
+        },
+        isCustom: true
+      };
+
+      const files = Array.from(els.cragPhotosInput.files || []);
+      for (const file of files) {
+        await saveFieldPhoto(`crag:${id}`, file);
+      }
+
+      state.customCrags.push(newCrag);
+      saveStoredJson(CUSTOM_CRAGS_KEY, state.customCrags);
+      rebuildMergedCrags();
+      populateRegions();
+      render();
+      closeModal(els.addCragModal);
+    });
+
+    els.deleteCustomCragBtn.addEventListener('click', () => {
+      if (!state.activeCragId) return;
+      state.customCrags = state.customCrags.filter((c) => c.id !== state.activeCragId);
+      delete state.customClimbs[state.activeCragId];
+      saveStoredJson(CUSTOM_CRAGS_KEY, state.customCrags);
+      saveStoredJson(CUSTOM_CLIMBS_KEY, state.customClimbs);
+      rebuildMergedCrags();
+      populateRegions();
+      render();
+      closeModal(els.cragModal);
+    });
+
+    els.addRouteBtn.addEventListener('click', openAddRouteModal);
+    els.closeAddRouteModal.addEventListener('click', () => closeModal(els.addRouteModal));
+    els.cancelAddRouteBtn.addEventListener('click', () => closeModal(els.addRouteModal));
+    els.addRouteModal.addEventListener('click', (event) => {
+      if (event.target === els.addRouteModal) closeModal(els.addRouteModal);
+    });
+    els.routeUseGpsBtn.addEventListener('click', () => {
+      fillCurrentGps(els.routeLatInput, els.routeLngInput, els.routeUseGpsBtn);
+    });
+
+    els.addRouteForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!state.activeCragId) return;
+      const cragId = state.activeCragId;
+
+      const isNewSub = els.routeSubareaSelect.value === '__new__';
+      const subAreaName = isNewSub
+        ? (els.newSubareaNameInput.value.trim() || 'Main Wall')
+        : els.routeSubareaSelect.value;
+      const subAreaType = isNewSub ? els.newSubareaTypeInput.value : 'Cliff / Wall';
+
+      const routeName = els.routeNameInput.value.trim();
+      const grade = els.routeGradeInput.value.trim();
+      if (!routeName || !grade) return;
+
+      const lat = parseFloat(els.routeLatInput.value);
+      const lng = parseFloat(els.routeLngInput.value);
+      const coords = Number.isFinite(lat) && Number.isFinite(lng) ? { lat, lng } : undefined;
+
+      const newClimb = {
+        customId: `route-${Date.now()}`,
+        name: routeName,
+        grade,
+        discipline: els.routeDisciplineInput.value,
+        pitches: Math.max(1, parseInt(els.routePitchesInput.value, 10) || 1),
+        coords,
+        notes: els.routeNotesInput.value.trim() || '',
+        isCustom: true
+      };
+
+      if (!state.customClimbs[cragId]) {
+        state.customClimbs[cragId] = { subAreas: [] };
+      }
+      let targetSa = state.customClimbs[cragId].subAreas.find(
+        (s) => s.name.toLowerCase() === subAreaName.toLowerCase()
+      );
+      if (!targetSa) {
+        targetSa = { name: subAreaName, type: subAreaType, coords, climbs: [] };
+        state.customClimbs[cragId].subAreas.push(targetSa);
+      }
+      targetSa.climbs.push(newClimb);
+
+      const tickKey = makeClimbTickKey(cragId, subAreaName, newClimb);
+      const files = Array.from(els.routePhotosInput.files || []);
+      for (const file of files) {
+        await saveFieldPhoto(tickKey, file);
+      }
+
+      saveStoredJson(CUSTOM_CLIMBS_KEY, state.customClimbs);
+      rebuildMergedCrags();
+      render();
+      renderCragClimbs(cragId);
+      closeModal(els.addRouteModal);
+    });
+
+    els.deleteCustomRouteBtn.addEventListener('click', () => {
+      if (!state.activeRoute || !state.activeRoute.climb.isCustom) return;
+      const { cragId, subArea, climb } = state.activeRoute;
+      const entry = state.customClimbs[cragId];
+      if (entry && Array.isArray(entry.subAreas)) {
+        for (const sa of entry.subAreas) {
+          if (sa.name === subArea.name && Array.isArray(sa.climbs)) {
+            sa.climbs = sa.climbs.filter((c) => c.customId !== climb.customId);
+          }
+        }
+        entry.subAreas = entry.subAreas.filter((sa) => sa.climbs && sa.climbs.length > 0);
+        if (entry.subAreas.length === 0) {
+          delete state.customClimbs[cragId];
+        }
+        saveStoredJson(CUSTOM_CLIMBS_KEY, state.customClimbs);
+      }
+      rebuildMergedCrags();
+      render();
+      renderCragClimbs(cragId);
+      closeModal(els.routeModal);
+    });
+
+    els.exportCustomBtn.addEventListener('click', () => {
+      const payload = {
+        app: 'TrailBlazer',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        customCrags: state.customCrags,
+        customClimbs: state.customClimbs
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'trailblazer-custom-data.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    els.importCustomInput.addEventListener('change', async (event) => {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        let addedCrags = 0;
+        let addedRoutes = 0;
+
+        if (Array.isArray(parsed.customCrags)) {
+          const existingIds = new Set(state.customCrags.map((c) => c.id));
+          for (const crag of parsed.customCrags) {
+            if (crag && crag.id && !existingIds.has(crag.id)) {
+              state.customCrags.push({ ...crag, isCustom: true });
+              existingIds.add(crag.id);
+              addedCrags += 1;
+            }
+          }
+          saveStoredJson(CUSTOM_CRAGS_KEY, state.customCrags);
+        }
+
+        if (parsed.customClimbs && typeof parsed.customClimbs === 'object') {
+          for (const [cid, entry] of Object.entries(parsed.customClimbs)) {
+            if (!entry || !Array.isArray(entry.subAreas)) continue;
+            if (!state.customClimbs[cid]) {
+              state.customClimbs[cid] = { subAreas: [] };
+            }
+            for (const sa of entry.subAreas) {
+              if (!sa || !Array.isArray(sa.climbs)) continue;
+              let target = state.customClimbs[cid].subAreas.find((s) => s.name === sa.name);
+              if (!target) {
+                target = { name: sa.name, type: sa.type || 'Cliff / Wall', coords: sa.coords, climbs: [] };
+                state.customClimbs[cid].subAreas.push(target);
+              }
+              const existingRouteIds = new Set(target.climbs.map((c) => c.customId).filter(Boolean));
+              for (const c of sa.climbs) {
+                if (!c.customId || !existingRouteIds.has(c.customId)) {
+                  target.climbs.push({ ...c, isCustom: true });
+                  addedRoutes += 1;
+                }
+              }
+            }
+          }
+          saveStoredJson(CUSTOM_CLIMBS_KEY, state.customClimbs);
+        }
+
+        rebuildMergedCrags();
+        populateRegions();
+        render();
+        els.importStatusMsg.textContent = `Imported ${addedCrags} crags and ${addedRoutes} routes.`;
+        els.importStatusMsg.hidden = false;
+      } catch {
+        els.importStatusMsg.textContent = 'Invalid JSON file.';
+        els.importStatusMsg.hidden = false;
+      }
+      event.target.value = '';
     });
 
     els.closeLightbox.addEventListener('click', () => closeModal(els.photoLightbox));
@@ -1629,8 +2098,12 @@
       if (event.key === 'Escape') {
         if (!els.photoLightbox.hidden) {
           closeModal(els.photoLightbox);
+        } else if (!els.addRouteModal.hidden) {
+          closeModal(els.addRouteModal);
         } else if (!els.routeModal.hidden) {
           closeModal(els.routeModal);
+        } else if (!els.addCragModal.hidden) {
+          closeModal(els.addCragModal);
         } else if (!els.cragModal.hidden) {
           closeModal(els.cragModal);
         } else if (!els.installModal.hidden) {

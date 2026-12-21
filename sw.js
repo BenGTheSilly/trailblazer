@@ -1,10 +1,10 @@
-const CACHE_NAME = 'trailblazer-v6';
+const CACHE_NAME = 'trailblazer-v7';
 
 const APP_SHELL_URLS = [
   './',
   './index.html',
-  './styles.css?v=6',
-  './app.js?v=6',
+  './styles.css?v=7',
+  './app.js?v=7',
   './manifest.json',
   './assets/leaflet/leaflet.css?v=6',
   './assets/leaflet/leaflet.js?v=6',

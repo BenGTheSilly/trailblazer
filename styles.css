@@ -163,6 +163,11 @@ a {
   background-color: var(--accent-orange-hover);
 }
 
+.header-btn--accent {
+  background-color: var(--accent-orange);
+  border-color: var(--bg-elevated);
+}
+
 /* Main container */
 .app-main {
   max-width: 1120px;
@@ -671,6 +676,192 @@ a {
   padding: 6px 11px;
   font-size: 0.82rem;
   border-radius: var(--radius-sm);
+}
+
+.btn-danger {
+  background-color: var(--accent-terracotta-dark);
+  color: var(--bg-elevated);
+  border-color: var(--text-espresso);
+}
+
+.btn-danger:hover {
+  background-color: var(--accent-terracotta);
+}
+
+.climbs-header-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.custom-badge {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background-color: var(--accent-yellow);
+  color: var(--text-espresso);
+}
+
+.route-notes-box {
+  margin: 0;
+  padding: 10px 12px;
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-warm);
+  border-left: 3px solid var(--accent-orange);
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+}
+
+/* Forms & Modals */
+.modal-backdrop--form {
+  z-index: 55;
+}
+
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-field label,
+.form-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-espresso);
+}
+
+.form-field input[type="text"],
+.form-field input[type="number"],
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-warm);
+  background-color: var(--bg-canvas);
+  color: var(--text-espresso);
+  font-size: 0.9rem;
+}
+
+.form-field textarea {
+  min-height: 60px;
+  resize: vertical;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.form-row-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 80px;
+  gap: 8px;
+}
+
+@media (max-width: 480px) {
+  .form-row-2,
+  .form-row-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.form-fieldset {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fieldset-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--accent-terracotta-dark);
+}
+
+.checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.check-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-warm);
+  background-color: var(--bg-canvas);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.check-pill input {
+  accent-color: var(--accent-orange);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+.export-import-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.export-import-card h3 {
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--accent-terracotta-dark);
+}
+
+.export-import-desc {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.export-import-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.import-status-msg {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--accent-terracotta-dark);
 }
 
 /* Stacked Route Modal & Lightbox */
