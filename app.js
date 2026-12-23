@@ -5,6 +5,10 @@
   const TICKS_KEY = 'trailblazer_ticks';
   const CUSTOM_CRAGS_KEY = 'trailblazer_custom_crags';
   const CUSTOM_CLIMBS_KEY = 'trailblazer_custom_climbs';
+  const OOT_SELECTED_PARISH_KEY = 'oot_selected_parish';
+  const OOT_CUSTOM_PARISHES_KEY = 'oot_custom_parishes';
+  const OOT_MEMORIZED_PRAYERS_KEY = 'oot_memorized_prayers';
+  const OOT_HUB_COLLAPSED_KEY = 'oot_hub_collapsed';
   const PHOTO_DB_NAME = 'trailblazer_photos';
   const PHOTO_STORE_NAME = 'photos';
   const DATA_URL = './data/pa_crags.json';
@@ -26,6 +30,16 @@
     customClimbs: loadStoredJson(CUSTOM_CLIMBS_KEY, {}),
     favorites: loadStoredSet(FAVORITES_KEY),
     ticks: loadStoredSet(TICKS_KEY),
+    saintsCalendar: {},
+    baseParishes: [],
+    customParishes: loadStoredJson(OOT_CUSTOM_PARISHES_KEY, []),
+    selectedParishId: localStorage.getItem(OOT_SELECTED_PARISH_KEY) || 'st-titus-titusville',
+    parishSearch: '',
+    prayers: [],
+    prayerIndex: 0,
+    prayerPracticeMode: false,
+    memorizedPrayers: loadStoredSet(OOT_MEMORIZED_PRAYERS_KEY),
+    hubCollapsed: localStorage.getItem(OOT_HUB_COLLAPSED_KEY) === 'true',
     discipline: 'All',
     region: 'all',
     search: '',
@@ -171,7 +185,40 @@
     routeLatInput: document.getElementById('route-lat-input'),
     routeLngInput: document.getElementById('route-lng-input'),
     routeNotesInput: document.getElementById('route-notes-input'),
-    routePhotosInput: document.getElementById('route-photos-input')
+    routePhotosInput: document.getElementById('route-photos-input'),
+
+    hubToggleBtn: document.getElementById('hub-toggle-btn'),
+    hubBody: document.getElementById('hub-body'),
+    saintDatePill: document.getElementById('saint-date-pill'),
+    saintName: document.getElementById('saint-name'),
+    saintRank: document.getElementById('saint-rank'),
+    saintPatronage: document.getElementById('saint-patronage'),
+    saintQuote: document.getElementById('saint-quote'),
+    parishSearchInput: document.getElementById('parish-search-input'),
+    parishSelect: document.getElementById('parish-select'),
+    parishScheduleBody: document.getElementById('parish-schedule-body'),
+    addParishBtn: document.getElementById('add-parish-btn'),
+    holydayWeekPill: document.getElementById('holyday-week-pill'),
+    holydaysList: document.getElementById('holydays-list'),
+    prayerCategoryPill: document.getElementById('prayer-category-pill'),
+    prayerTitle: document.getElementById('prayer-title'),
+    prayerText: document.getElementById('prayer-text'),
+    prayerPracticeBtn: document.getElementById('prayer-practice-btn'),
+    prayerMemorizedCheckbox: document.getElementById('prayer-memorized-checkbox'),
+    nextPrayerBtn: document.getElementById('next-prayer-btn'),
+
+    customParishModal: document.getElementById('custom-parish-modal'),
+    closeCustomParishModal: document.getElementById('close-custom-parish-modal'),
+    cancelCustomParishBtn: document.getElementById('cancel-custom-parish-btn'),
+    customParishForm: document.getElementById('custom-parish-form'),
+    parishNameInput: document.getElementById('parish-name-input'),
+    parishCityInput: document.getElementById('parish-city-input'),
+    parishDioceseInput: document.getElementById('parish-diocese-input'),
+    parishAddressInput: document.getElementById('parish-address-input'),
+    parishVigilInput: document.getElementById('parish-vigil-input'),
+    parishSundayInput: document.getElementById('parish-sunday-input'),
+    parishWeekdayInput: document.getElementById('parish-weekday-input'),
+    parishConfessionInput: document.getElementById('parish-confession-input')
   };
 
   function loadStoredJson(key, fallback) {
@@ -978,7 +1025,8 @@
       els.routeModal.hidden &&
       els.photoLightbox.hidden &&
       els.addCragModal.hidden &&
-      els.addRouteModal.hidden
+      els.addRouteModal.hidden &&
+      els.customParishModal.hidden
     ) {
       document.body.style.overflow = '';
     }
@@ -1721,6 +1769,291 @@
     els.routeNameInput.focus();
   }
 
+  /* Catholic Companion Hub */
+  function syncHubCollapse() {
+    els.hubBody.hidden = state.hubCollapsed;
+    els.hubToggleBtn.textContent = state.hubCollapsed ? 'Expand' : 'Collapse';
+    els.hubToggleBtn.setAttribute('aria-expanded', String(!state.hubCollapsed));
+  }
+
+  function renderSaintOfTheDay() {
+    const now = new Date();
+    const mm = String(now.getMonth() + 1).padStart(2, '0');
+    const dd = String(now.getDate()).padStart(2, '0');
+    const key = `${mm}-${dd}`;
+    els.saintDatePill.textContent = now.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+
+    const entry = state.saintsCalendar && state.saintsCalendar[key];
+    if (!entry) {
+      els.saintName.textContent = 'Daily Liturgical Memorial';
+      els.saintRank.hidden = true;
+      els.saintPatronage.textContent = '';
+      els.saintQuote.textContent = 'Pray for us, all holy saints of God.';
+      return;
+    }
+
+    els.saintName.textContent = entry.name || 'Saint of the Day';
+    if (entry.rank) {
+      els.saintRank.textContent = entry.rank;
+      els.saintRank.hidden = false;
+    } else {
+      els.saintRank.hidden = true;
+    }
+    els.saintPatronage.textContent = entry.patronage ? `Patron of: ${entry.patronage}` : '';
+    els.saintQuote.textContent = entry.quote ? `"${entry.quote}"` : '';
+  }
+
+  function getAllParishes() {
+    return [...state.baseParishes, ...state.customParishes];
+  }
+
+  function renderParishSelectAndSchedule() {
+    const all = getAllParishes();
+    const q = state.parishSearch.toLowerCase();
+    const filtered = q
+      ? all.filter((p) =>
+          [p.name, p.city, p.diocese, p.address].filter(Boolean).join(' ').toLowerCase().includes(q)
+        )
+      : all;
+
+    els.parishSelect.innerHTML = '';
+    if (filtered.length === 0) {
+      const opt = document.createElement('option');
+      opt.value = '';
+      opt.textContent = 'No matching parishes';
+      els.parishSelect.appendChild(opt);
+      els.parishScheduleBody.innerHTML = '<p class="hub-muted">No parishes match your search.</p>';
+      return;
+    }
+
+    for (const p of filtered) {
+      const opt = document.createElement('option');
+      opt.value = p.id;
+      opt.textContent = `${p.name} — ${p.city || 'PA'}`;
+      els.parishSelect.appendChild(opt);
+    }
+
+    let selected = filtered.find((p) => p.id === state.selectedParishId);
+    if (!selected) {
+      selected = filtered[0];
+    }
+    els.parishSelect.value = selected.id;
+
+    els.parishScheduleBody.innerHTML = '';
+    const meta = document.createElement('p');
+    meta.className = 'parish-meta-line';
+    meta.textContent = [selected.address, selected.diocese].filter(Boolean).join(' \u2022 ');
+    els.parishScheduleBody.appendChild(meta);
+
+    const ms = selected.massSchedule || {};
+    const grid = document.createElement('div');
+    grid.className = 'mass-grid';
+
+    const addRow = (label, val) => {
+      if (!val) return;
+      const row = document.createElement('div');
+      row.className = 'mass-row';
+      const lSpan = document.createElement('span');
+      lSpan.className = 'mass-label';
+      lSpan.textContent = label;
+      const vSpan = document.createElement('span');
+      vSpan.className = 'mass-val';
+      vSpan.textContent = val;
+      row.appendChild(lSpan);
+      row.appendChild(vSpan);
+      grid.appendChild(row);
+    };
+
+    const vigil = Array.isArray(ms.saturdayVigil) ? ms.saturdayVigil.join(', ') : '';
+    const sunday = Array.isArray(ms.sunday) ? ms.sunday.join(', ') : '';
+    const confession = Array.isArray(ms.confession) ? ms.confession.join(', ') : '';
+
+    let weekdayText = '';
+    if (ms.weekday && typeof ms.weekday === 'object') {
+      if (typeof ms.weekday === 'string') {
+        weekdayText = ms.weekday;
+      } else {
+        const parts = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+          .filter((d) => Array.isArray(ms.weekday[d]) && ms.weekday[d].length > 0)
+          .map((d) => `${d}: ${ms.weekday[d].join(', ')}`);
+        weekdayText = parts.join(' | ');
+      }
+    }
+
+    addRow('Saturday Vigil', vigil || 'Check parish bulletin');
+    addRow('Sunday Mass', sunday || 'Check parish bulletin');
+    addRow('Weekday (Mon–Sat)', weekdayText || 'Check parish bulletin');
+    addRow('Confession', confession || 'Check parish bulletin');
+
+    els.parishScheduleBody.appendChild(grid);
+  }
+
+  function getGregorianEaster(year) {
+    const a = year % 19;
+    const b = Math.floor(year / 100);
+    const c = year % 100;
+    const d = Math.floor(b / 4);
+    const e = b % 4;
+    const f = Math.floor((b + 8) / 25);
+    const g = Math.floor((b - f + 1) / 3);
+    const h = (19 * a + b - d - g + 15) % 30;
+    const i = Math.floor(c / 4);
+    const k = c % 4;
+    const l = (32 + 2 * e + 2 * i - h - k) % 7;
+    const m = Math.floor((a + 11 * h + 22 * l) / 451);
+    const month = Math.floor((h + l - 7 * m + 114) / 31);
+    const day = ((h + l - 7 * m + 114) % 31) + 1;
+    return new Date(year, month - 1, day);
+  }
+
+  function renderHolyDaysThisWeek() {
+    const now = new Date();
+    const startOfWeek = new Date(now.getFullYear(), now.getMonth(), now.getDate() - now.getDay());
+    const endOfWeek = new Date(startOfWeek.getFullYear(), startOfWeek.getMonth(), startOfWeek.getDate() + 6);
+
+    const fmtShort = (d) => d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+    els.holydayWeekPill.textContent = `${fmtShort(startOfWeek)} – ${fmtShort(endOfWeek)}`;
+
+    const fixedHolyDays = {
+      '01-01': 'Solemnity of Mary, Mother of God',
+      '08-15': 'Assumption of the Blessed Virgin Mary',
+      '11-01': "All Saints' Day",
+      '12-08': 'Immaculate Conception of the Blessed Virgin Mary',
+      '12-25': 'Nativity of the Lord (Christmas)'
+    };
+
+    const found = [];
+    for (let offset = 0; offset < 7; offset++) {
+      const d = new Date(startOfWeek.getFullYear(), startOfWeek.getMonth(), startOfWeek.getDate() + offset);
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      const mmdd = `${mm}-${dd}`;
+
+      if (fixedHolyDays[mmdd]) {
+        found.push({
+          title: fixedHolyDays[mmdd],
+          date: d.toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' }),
+          obligation: true
+        });
+      }
+
+      const easter = getGregorianEaster(d.getFullYear());
+      const ascension = new Date(easter.getFullYear(), easter.getMonth(), easter.getDate() + 39);
+      if (
+        d.getFullYear() === ascension.getFullYear() &&
+        d.getMonth() === ascension.getMonth() &&
+        d.getDate() === ascension.getDate()
+      ) {
+        found.push({
+          title: 'Ascension of the Lord (Ascension Thursday)',
+          date: d.toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' }),
+          obligation: true
+        });
+      }
+    }
+
+    els.holydaysList.innerHTML = '';
+
+    const sundayItem = document.createElement('div');
+    sundayItem.className = 'holyday-item holyday-item--obligation';
+    const sunTitle = document.createElement('div');
+    sunTitle.className = 'holyday-title';
+    sunTitle.textContent = "Sunday Mass Obligation (Lord's Day)";
+    const sunDate = document.createElement('div');
+    sunDate.className = 'holyday-date';
+    sunDate.textContent = `${startOfWeek.toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' })} • Every Sunday`;
+    sundayItem.appendChild(sunTitle);
+    sundayItem.appendChild(sunDate);
+    els.holydaysList.appendChild(sundayItem);
+
+    if (found.length === 0) {
+      const none = document.createElement('div');
+      none.className = 'holyday-item';
+      none.textContent = 'No additional weekday US Holy Days of Obligation fall in this Sunday–Saturday week.';
+      els.holydaysList.appendChild(none);
+    } else {
+      for (const hd of found) {
+        const item = document.createElement('div');
+        item.className = 'holyday-item holyday-item--obligation';
+        const t = document.createElement('div');
+        t.className = 'holyday-title';
+        t.textContent = hd.title;
+        const dt = document.createElement('div');
+        dt.className = 'holyday-date';
+        dt.textContent = `${hd.date} • Holy Day of Obligation`;
+        item.appendChild(t);
+        item.appendChild(dt);
+        els.holydaysList.appendChild(item);
+      }
+    }
+  }
+
+  function getIsoWeekNumber(date) {
+    const tmp = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+    const dayNum = tmp.getUTCDay() || 7;
+    tmp.setUTCDate(tmp.getUTCDate() + 4 - dayNum);
+    const yearStart = new Date(Date.UTC(tmp.getUTCFullYear(), 0, 1));
+    return Math.ceil((((tmp - yearStart) / 86400000) + 1) / 7);
+  }
+
+  function maskPrayerWords(text) {
+    let idx = 0;
+    return text.replace(/[A-Za-z']+/g, (word) => {
+      idx += 1;
+      if (word.length > 2 && idx % 2 === 0) {
+        return '_'.repeat(Math.min(word.length, 7));
+      }
+      return word;
+    });
+  }
+
+  function renderWeeklyPrayer() {
+    if (!Array.isArray(state.prayers) || state.prayers.length === 0) {
+      els.prayerTitle.textContent = 'Prayer unavailable offline';
+      els.prayerText.textContent = '';
+      return;
+    }
+
+    const prayer = state.prayers[state.prayerIndex % state.prayers.length];
+    els.prayerCategoryPill.textContent = prayer.category || 'Prayer';
+    els.prayerTitle.textContent = prayer.title || 'Catholic Prayer';
+    els.prayerText.textContent = state.prayerPracticeMode
+      ? maskPrayerWords(prayer.text || '')
+      : (prayer.text || '');
+
+    els.prayerPracticeBtn.classList.toggle('is-active', state.prayerPracticeMode);
+    els.prayerPracticeBtn.setAttribute('aria-pressed', String(state.prayerPracticeMode));
+    els.prayerMemorizedCheckbox.checked = state.memorizedPrayers.has(prayer.id);
+  }
+
+  async function loadCatholicHubData() {
+    renderHolyDaysThisWeek();
+
+    const [saintsRes, parishesRes, prayersRes] = await Promise.allSettled([
+      fetch('./data/saints_calendar.json').then((r) => (r.ok ? r.json() : {})),
+      fetch('./data/parishes.json').then((r) => (r.ok ? r.json() : [])),
+      fetch('./data/catholic_prayers.json').then((r) => (r.ok ? r.json() : []))
+    ]);
+
+    if (saintsRes.status === 'fulfilled' && saintsRes.value && typeof saintsRes.value === 'object') {
+      state.saintsCalendar = saintsRes.value;
+    }
+    renderSaintOfTheDay();
+
+    if (parishesRes.status === 'fulfilled' && Array.isArray(parishesRes.value)) {
+      state.baseParishes = parishesRes.value;
+    }
+    renderParishSelectAndSchedule();
+
+    if (prayersRes.status === 'fulfilled' && Array.isArray(prayersRes.value)) {
+      state.prayers = prayersRes.value;
+      if (state.prayers.length > 0) {
+        state.prayerIndex = getIsoWeekNumber(new Date()) % state.prayers.length;
+      }
+    }
+    renderWeeklyPrayer();
+  }
+
   function bindEvents() {
     els.searchInput.addEventListener('input', (event) => {
       state.search = event.target.value.trim();
@@ -2069,6 +2402,107 @@
       event.target.value = '';
     });
 
+    els.hubToggleBtn.addEventListener('click', () => {
+      state.hubCollapsed = !state.hubCollapsed;
+      try {
+        localStorage.setItem(OOT_HUB_COLLAPSED_KEY, String(state.hubCollapsed));
+      } catch {
+        // ignore
+      }
+      syncHubCollapse();
+    });
+
+    els.parishSearchInput.addEventListener('input', (event) => {
+      state.parishSearch = event.target.value.trim();
+      renderParishSelectAndSchedule();
+    });
+
+    els.parishSelect.addEventListener('change', (event) => {
+      state.selectedParishId = event.target.value;
+      try {
+        localStorage.setItem(OOT_SELECTED_PARISH_KEY, state.selectedParishId);
+      } catch {
+        // ignore
+      }
+      renderParishSelectAndSchedule();
+    });
+
+    els.addParishBtn.addEventListener('click', () => {
+      els.customParishForm.reset();
+      els.customParishModal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      els.parishNameInput.focus();
+    });
+
+    els.closeCustomParishModal.addEventListener('click', () => closeModal(els.customParishModal));
+    els.cancelCustomParishBtn.addEventListener('click', () => closeModal(els.customParishModal));
+    els.customParishModal.addEventListener('click', (event) => {
+      if (event.target === els.customParishModal) closeModal(els.customParishModal);
+    });
+
+    els.customParishForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const name = els.parishNameInput.value.trim();
+      const city = els.parishCityInput.value.trim();
+      if (!name || !city) return;
+
+      const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'parish';
+      const id = `custom-parish-${slug}-${Date.now()}`;
+      const splitList = (val) => val.split(',').map((s) => s.trim()).filter(Boolean);
+
+      const newParish = {
+        id,
+        name,
+        city,
+        diocese: els.parishDioceseInput.value.trim() || 'Pennsylvania',
+        address: els.parishAddressInput.value.trim() || city,
+        massSchedule: {
+          saturdayVigil: splitList(els.parishVigilInput.value),
+          sunday: splitList(els.parishSundayInput.value),
+          weekday: els.parishWeekdayInput.value.trim() || '',
+          confession: splitList(els.parishConfessionInput.value)
+        },
+        isCustom: true
+      };
+
+      state.customParishes.push(newParish);
+      saveStoredJson(OOT_CUSTOM_PARISHES_KEY, state.customParishes);
+      state.selectedParishId = id;
+      state.parishSearch = '';
+      els.parishSearchInput.value = '';
+      try {
+        localStorage.setItem(OOT_SELECTED_PARISH_KEY, id);
+      } catch {
+        // ignore
+      }
+      renderParishSelectAndSchedule();
+      closeModal(els.customParishModal);
+    });
+
+    els.prayerPracticeBtn.addEventListener('click', () => {
+      state.prayerPracticeMode = !state.prayerPracticeMode;
+      renderWeeklyPrayer();
+    });
+
+    els.nextPrayerBtn.addEventListener('click', () => {
+      if (state.prayers.length === 0) return;
+      state.prayerIndex = (state.prayerIndex + 1) % state.prayers.length;
+      state.prayerPracticeMode = false;
+      renderWeeklyPrayer();
+    });
+
+    els.prayerMemorizedCheckbox.addEventListener('change', () => {
+      if (state.prayers.length === 0) return;
+      const prayer = state.prayers[state.prayerIndex % state.prayers.length];
+      if (!prayer) return;
+      if (els.prayerMemorizedCheckbox.checked) {
+        state.memorizedPrayers.add(prayer.id);
+      } else {
+        state.memorizedPrayers.delete(prayer.id);
+      }
+      saveStoredSet(OOT_MEMORIZED_PRAYERS_KEY, state.memorizedPrayers);
+    });
+
     els.closeLightbox.addEventListener('click', () => closeModal(els.photoLightbox));
     els.photoLightbox.addEventListener('click', (event) => {
       if (event.target === els.photoLightbox) closeModal(els.photoLightbox);
@@ -2104,6 +2538,8 @@
           closeModal(els.routeModal);
         } else if (!els.addCragModal.hidden) {
           closeModal(els.addCragModal);
+        } else if (!els.customParishModal.hidden) {
+          closeModal(els.customParishModal);
         } else if (!els.cragModal.hidden) {
           closeModal(els.cragModal);
         } else if (!els.installModal.hidden) {
@@ -2135,7 +2571,9 @@
   }
 
   updateOfflineStatus();
+  syncHubCollapse();
   bindEvents();
   registerServiceWorker();
+  loadCatholicHubData();
   fetchCrags();
 })();

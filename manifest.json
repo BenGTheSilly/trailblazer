@@ -1,7 +1,7 @@
 {
-  "name": "TrailBlazer",
-  "short_name": "TrailBlazer",
-  "description": "Pennsylvania rock climbing crag guide with Catholic Church baseline navigation.",
+  "name": "Order Of Trailblazers",
+  "short_name": "Order Of Trailblazers",
+  "description": "Pennsylvania rock climbing crags, Catholic Church baseline navigation, and daily Catholic Companion Hub.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

@@ -1,0 +1,945 @@
+[
+  {
+    "id": "st-titus-titusville",
+    "name": "St. Titus Catholic Church",
+    "city": "Titusville, PA",
+    "address": "513 W Main St, Titusville, PA 16354",
+    "diocese": "Diocese of Erie",
+    "phone": "(814) 827-4636",
+    "website": "https://www.sainttitus.com",
+    "massSchedule": {
+      "saturdayVigil": [
+        "4:30 PM"
+      ],
+      "sunday": [
+        "8:00 AM",
+        "10:00 AM"
+      ],
+      "weekday": {
+        "Mon": [
+          "8:30 AM"
+        ],
+        "Tue": [
+          "6:30 PM"
+        ],
+        "Wed": [
+          "8:30 AM"
+        ],
+        "Thu": [
+          "8:30 AM"
+        ],
+        "Fri": [
+          "8:30 AM"
+        ],
+        "Sat": []
+      },
+      "confession": [
+        "Sat 3:00 PM - 4:00 PM"
+      ]
+    },
+    "verifiedNote": "Verified from Diocese of Erie and sainttitus.com; check weekly bulletin for Holy Day changes."
+  },
+  {
+    "id": "holy-redeemer-warren",
+    "name": "Holy Redeemer Roman Catholic Church",
+    "city": "Warren, PA",
+    "address": "11 Russell St, Warren, PA 16365",
+    "diocese": "Diocese of Erie",
+    "phone": "(814) 723-4222",
+    "website": "https://holyredeemerwarren.com",
+    "massSchedule": {
+      "saturdayVigil": [
+        "4:30 PM"
+      ],
+      "sunday": [
+        "8:15 AM"
+      ],
+      "weekday": {
+        "Mon": [],
+        "Tue": [],
+        "Wed": [
+          "7:00 AM"
+        ],
+        "Thu": [
+          "7:00 AM"
+        ],
+        "Fri": [
+          "7:00 AM"
+        ],
+        "Sat": [
+          "7:30 AM (1st Sat)"
+        ]
+      },
+      "confession": [
+        "Thu 5:30 PM - 6:30 PM",
+        "Fri 6:30 AM - 6:55 AM",
+        "Sat 3:00 PM - 4:00 PM"
+      ]
+    },
+    "verifiedNote": "Verified from holyredeemerwarren.com; sister church St. Anthony in Sheffield has 11:00 AM Sunday Mass."
+  },
+  {
+    "id": "st-joseph-oil-city",
+    "name": "St. Joseph Catholic Church",
+    "city": "Oil City, PA",
+    "address": "35 Pearl Ave, Oil City, PA 16301",
+    "diocese": "Diocese of Erie",
+    "phone": "(814) 677-3020",
+    "website": "https://oilcitycatholic.com",
+    "massSchedule": {
+      "saturdayVigil": [
+        "4:00 PM"
+      ],
+      "sunday": [
+        "8:00 AM",
+        "9:45 AM"
+      ],
+      "weekday": {
+        "Mon": [
+          "8:30 AM"
+        ],
+        "Tue": [
+          "12:10 PM"
+        ],
+        "Wed": [
+          "8:30 AM"
+        ],
+        "Thu": [
+          "12:10 PM"
+        ],
+        "Fri": [
+          "8:30 AM"
+        ],
+        "Sat": []
+      },
+      "confession": [
+        "Wed 8:00 AM - 8:30 AM",
+        "Sat 2:50 PM - 3:30 PM"
+      ]
+    },
+    "verifiedNote": "Verified from oilcitycatholic.com (serves former St. Stephen Oil City parish); check bulletin for Holy Day changes."
+  },
+  {
+    "id": "st-thomas-apostle-corry",
+    "name": "St. Thomas the Apostle Parish",
+    "city": "Corry, PA",
+    "address": "203 W Washington St, Corry, PA 16407",
+    "diocese": "Diocese of Erie",
+    "phone": "(814) 663-3041",
+    "website": "https://www.stthomastheapostle.church",
+    "massSchedule": {
+      "saturdayVigil": [
+        "4:30 PM (alternates monthly w/ Union City)"
+      ],
+      "sunday": [
+        "8:00 AM"
+      ],
+      "weekday": {
+        "Mon": [],
+        "Tue": [
+          "8:00 AM"
+        ],
+        "Wed": [
+          "8:00 AM"
+        ],
+        "Thu": [],
+        "Fri": [],
+        "Sat": []
+      },
+      "confession": [
+        "Sat 3:30 PM - 4:00 PM"
+      ]
+    },
+    "verifiedNote": "Verified from stthomastheapostle.church; check bulletin for monthly Saturday Vigil site rotation."
+  },
+  {
+    "id": "immaculate-conception-clarion",
+    "name": "Immaculate Conception Catholic Church",
+    "city": "Clarion, PA",
+    "address": "715 E Main St, Clarion, PA 16214",
+    "diocese": "Diocese of Erie",
+    "phone": "(814) 226-8433",
+    "website": "https://www.icclarion.org",
+    "massSchedule": {
+      "saturdayVigil": [
+        "4:00 PM"
+      ],
+      "sunday": [
+        "8:30 AM",
+        "11:00 AM"
+      ],
+      "weekday": {
+        "Mon": [
+          "7:30 AM"
+        ],
+        "Tue": [
+          "8:30 AM"
+        ],
+        "Wed": [
+          "7:30 AM"
+        ],
+        "Thu": [
+          "8:30 AM"
+        ],
+        "Fri": [
+          "7:30 AM"
+        ],
+        "Sat": []
+      },
+      "confession": [
+        "Sat 3:00 PM"
+      ]
+    },
+    "verifiedNote": "Verified from Diocese of Erie and icclarion.org; check weekly bulletin for Holy Day changes."
+  },
+  {
+    "id": "st-peter-slippery-rock",
+    "name": "St. Peter Church (St. Faustina Parish)",
+    "city": "Slippery Rock, PA",
+    "address": "670 S Main St, Slippery Rock, PA 16057",
+    "diocese": "Diocese of Pittsburgh",
+    "phone": "(724) 794-2880",
+    "website": "https://www.stfaustinaparish.org",
+    "massSchedule": {
+      "saturdayVigil": [
+        "4:00 PM"
+      ],
+      "sunday": [
+        "11:30 AM"
+      ],
+      "weekday": {
+        "Mon": [],
+        "Tue": [],
+        "Wed": [],
+        "Thu": [],
+        "Fri": [],
+        "Sat": []
+      },
+      "confession": [
+        "Sat 5:00 PM (after 4 PM Mass)",
+        "Wed 5:30 PM - 6:30 PM (Newman Center)"
+      ]
+    },
+    "verifiedNote": "Verified from Diocese of Pittsburgh and stfaustinaparish.org; weekday Masses rotate across St. Faustina Parish sites."
+  },
+  {
+    "id": "holy-redeemer-ellwood-city",
+    "name": "Holy Redeemer Church (Divine Grace Parish)",
+    "city": "Ellwood City, PA",
+    "address": "415 Fourth St, Ellwood City, PA 16117",
+    "diocese": "Diocese of Pittsburgh",
+    "phone": "(724) 776-2888",
+    "website": "https://www.divinegracepgh.org",
+    "massSchedule": {
+      "saturdayVigil": [
+        "5:00 PM"
+      ],
+      "sunday": [
+        "9:00 AM",
+        "11:00 AM"
+      ],
+      "weekday": {
+        "Mon": [],
+        "Tue": [],
+        "Wed": [],
+        "Thu": [],
+        "Fri": [],
+        "Sat": []
+      },
+      "confession": [
+        "Check Divine Grace Parish bulletin for weekly rotation"
+      ]
+    },
+    "verifiedNote": "Verified from Diocese of Pittsburgh and divinegracepgh.org; check bulletin for weekday & Holy Day schedules."
+  },
+  {
+    "id": "st-joan-of-arc-farmington",
+    "name": "St. Joan of Arc Catholic Church",
+    "city": "Farmington, PA",
+    "address": "3523 National Pike, Farmington, PA 15437",
+    "diocese": "Diocese of Greensburg",
+    "phone": "(724) 329-4522",
+    "website": "https://www.sjoafarmington.org",
+    "massSchedule": {
+      "saturdayVigil": [
+        "5:30 PM"
+      ],
+      "sunday": [
+        "9:30 AM"
+      ],
+      "weekday": {
+        "Mon": [
+          "9:00 AM"
+        ],
+        "Tue": [],
+        "Wed": [],
+        "Thu": [],
+        "Fri": [
+          "9:00 AM"
+        ],
+        "Sat": []
+      },
+      "confession": [
+        "Sat 4:30 PM - 5:15 PM"
+      ]
+    },
+    "verifiedNote": "Verified from sjoafarmington.org and faysouth.org; check bulletin for Holy Day changes."
+  },
+  {
+    "id": "holy-trinity-ligonier",
+    "name": "Holy Trinity Parish",
+    "city": "Ligonier, PA",
+    "address": "342 W Main St, Ligonier, PA 15658",
+    "diocese": "Diocese of Greensburg",
+    "phone": "(724) 238-6434",
+    "website": "https://www.holytrinityligonier.org",
+    "massSchedule": {
+      "saturdayVigil": [
+        "5:30 PM"
+      ],
+      "sunday": [
+        "8:00 AM",
+        "11:00 AM"
+      ],
+      "weekday": {
+        "Mon": [
+          "8:00 AM"
+        ],
+        "Tue": [
+          "8:00 AM"
+        ],
+        "Wed": [
+          "8:00 AM"
+        ],
+        "Thu": [
+          "8:00 AM"
+        ],
+        "Fri": [
+          "8:00 AM"
+        ],
+        "Sat": []
+      },
+      "confession": [
+        "Sat 4:00 PM"
+      ]
+    },
+    "verifiedNote": "Verified from holytrinityligonier.org; check weekly bulletin for Holy Day changes."
+  },
+  {
+    "id": "immaculate-conception-connellsville",
+    "name": "Immaculate Conception Catholic Church",
+    "city": "Connellsville, PA",
+    "address": "148 E Crawford Ave, Connellsville, PA 15425",
+    "diocese": "Diocese of Greensburg",
+    "phone": "(724) 628-6840",
+    "website": "https://youghcatholic.org",
+    "massSchedule": {
+      "saturdayVigil": [
+        "6:00 PM"
+      ],
+      "sunday": [
+        "9:30 AM"
+      ],
+      "weekday": {
+        "Mon": [],
+        "Tue": [],
+        "Wed": [],
+        "Thu": [
+          "8:00 AM"
+        ],
+        "Fri": [],
+        "Sat": []
+      },
+      "confession": [
+        "Sat 11:30 AM (at St. John the Evangelist)"
+      ]
+    },
+    "verifiedNote": "Verified from youghcatholic.org; check bulletin for Holy Day changes."
+  },
+  {
+    "id": "our-lady-of-victory-state-college",
+    "name": "Our Lady of Victory Catholic Church",
+    "city": "State College, PA",
+    "address": "820 Westerly Pkwy, State College, PA 16801",
+    "diocese": "Diocese of Altoona-Johnstown",
+    "phone": "(814) 237-7832",
+    "website": "https://ourladyofvictory.com",
+    "massSchedule": {
+      "saturdayVigil": [
+        "5:00 PM"
+      ],
+      "sunday": [
+        "7:30 AM",
+        "9:30 AM",
+        "11:30 AM"
+      ],
+      "weekday": {
+        "Mon": [
+          "8:00 AM"
+        ],
+        "Tue": [
+          "8:00 AM"
+        ],
+        "Wed": [
+          "8:00 AM"
+        ],
+        "Thu": [
+          "8:00 AM"
+        ],
+        "Fri": [
+          "8:00 AM"
+        ],
+        "Sat": []
+      },
+      "confession": [
+        "Sat 4:00 PM - 4:30 PM"
+      ]
+    },
+    "verifiedNote": "Verified from ourladyofvictory.com; check weekly bulletin for Holy Day and school Mass changes."
+  },
+  {
+    "id": "most-holy-trinity-huntingdon",
+    "name": "Most Holy Trinity Catholic Church",
+    "city": "Huntingdon, PA",
+    "address": "524 Mifflin St, Huntingdon, PA 16652",
+    "diocese": "Diocese of Altoona-Johnstown",
+    "phone": "(814) 643-0160",
+    "website": "https://www.mhtcc.org",
+    "massSchedule": {
+      "saturdayVigil": [
+        "4:00 PM"
+      ],
+      "sunday": [
+        "10:30 AM"
+      ],
+      "weekday": {
+        "Mon": [
+          "11:00 AM"
+        ],
+        "Tue": [],
+        "Wed": [
+          "11:00 AM"
+        ],
+        "Thu": [],
+        "Fri": [
+          "11:00 AM"
+        ],
+        "Sat": []
+      },
+      "confession": [
+        "Sat 3:00 PM"
+      ]
+    },
+    "verifiedNote": "Verified from mhtcc.org; check weekly bulletin for Holy Day changes."
+  },
+  {
+    "id": "st-bonaventure-grampian",
+    "name": "St. Bonaventure Catholic Church",
+    "city": "Grampian, PA",
+    "address": "461 Main St, Grampian, PA 16838",
+    "diocese": "Diocese of Erie",
+    "phone": "(814) 236-1845",
+    "website": "https://www.sttimbon.org",
+    "massSchedule": {
+      "saturdayVigil": [],
+      "sunday": [
+        "11:00 AM"
+      ],
+      "weekday": {
+        "Mon": [],
+        "Tue": [],
+        "Wed": [],
+        "Thu": [],
+        "Fri": [],
+        "Sat": []
+      },
+      "confession": [
+        "Sun 10:30 AM"
+      ]
+    },
+    "verifiedNote": "Verified from Diocese of Erie and sttimbon.org; paired with St. Timothy in Curwensville for Saturday Vigil and weekday Masses."
+  },
+  {
+    "id": "st-basil-dushore",
+    "name": "St. Basil the Great Church (Immaculate Heart of Mary)",
+    "city": "Dushore, PA",
+    "address": "101 Churchill St, Dushore, PA 18614",
+    "diocese": "Diocese of Scranton",
+    "phone": "(570) 928-8865",
+    "website": "https://www.ihmdushore.com",
+    "massSchedule": {
+      "saturdayVigil": [
+        "4:00 PM"
+      ],
+      "sunday": [
+        "9:30 AM"
+      ],
+      "weekday": {
+        "Mon": [
+          "9:00 AM"
+        ],
+        "Tue": [
+          "9:00 AM"
+        ],
+        "Wed": [
+          "9:00 AM"
+        ],
+        "Thu": [
+          "9:00 AM"
+        ],
+        "Fri": [
+          "9:00 AM"
+        ],
+        "Sat": []
+      },
+      "confession": [
+        "Sat 3:15 PM - 3:45 PM"
+      ]
+    },
+    "verifiedNote": "Verified from ihmdushore.com and Diocese of Scranton; check bulletin for Holy Day changes."
+  },
+  {
+    "id": "holy-trinity-columbia",
+    "name": "Holy Trinity Catholic Church",
+    "city": "Columbia, PA",
+    "address": "409 Cherry St, Columbia, PA 17512",
+    "diocese": "Diocese of Harrisburg",
+    "phone": "(717) 684-2711",
+    "website": "https://holytrinitycolumbiapa.com",
+    "massSchedule": {
+      "saturdayVigil": [
+        "4:00 PM"
+      ],
+      "sunday": [
+        "8:00 AM"
+      ],
+      "weekday": {
+        "Mon": [
+          "8:00 AM"
+        ],
+        "Tue": [],
+        "Wed": [],
+        "Thu": [],
+        "Fri": [
+          "8:00 AM"
+        ],
+        "Sat": []
+      },
+      "confession": [
+        "Sat 2:30 PM - 3:30 PM"
+      ]
+    },
+    "verifiedNote": "Verified from holytrinitycolumbiapa.com; check weekly bulletin for Holy Day changes."
+  },
+  {
+    "id": "st-philip-apostle-lancaster",
+    "name": "St. Philip the Apostle Catholic Church",
+    "city": "Lancaster, PA",
+    "address": "2111 Millersville Pike, Lancaster, PA 17603",
+    "diocese": "Diocese of Harrisburg",
+    "phone": "(717) 872-2166",
+    "website": "https://stphilipmillersville.com",
+    "massSchedule": {
+      "saturdayVigil": [
+        "5:00 PM"
+      ],
+      "sunday": [
+        "8:00 AM",
+        "11:00 AM"
+      ],
+      "weekday": {
+        "Mon": [
+          "9:00 AM"
+        ],
+        "Tue": [
+          "9:00 AM"
+        ],
+        "Wed": [
+          "9:00 AM"
+        ],
+        "Thu": [
+          "9:00 AM",
+          "6:00 PM"
+        ],
+        "Fri": [
+          "9:00 AM"
+        ],
+        "Sat": [
+          "9:00 AM"
+        ]
+      },
+      "confession": [
+        "Thu 5:00 PM - 5:50 PM",
+        "Sat 8:00 AM - 8:50 AM",
+        "Sat 3:30 PM - 4:30 PM"
+      ]
+    },
+    "verifiedNote": "Verified from stphilipmillersville.com; check weekly bulletin for Holy Day changes."
+  },
+  {
+    "id": "sacred-heart-cornwall",
+    "name": "Sacred Heart of Jesus Catholic Church",
+    "city": "Cornwall, PA",
+    "address": "2596 Cornwall Rd, Cornwall, PA 17016",
+    "diocese": "Diocese of Harrisburg",
+    "phone": "(717) 273-1574",
+    "website": "https://sacredheartcornwall.org",
+    "massSchedule": {
+      "saturdayVigil": [
+        "5:00 PM"
+      ],
+      "sunday": [
+        "8:00 AM",
+        "10:30 AM"
+      ],
+      "weekday": {
+        "Mon": [
+          "12:00 PM"
+        ],
+        "Tue": [
+          "8:00 AM"
+        ],
+        "Wed": [
+          "8:00 AM"
+        ],
+        "Thu": [
+          "8:00 AM"
+        ],
+        "Fri": [
+          "8:00 AM"
+        ],
+        "Sat": []
+      },
+      "confession": [
+        "Sat 4:15 PM - 4:45 PM"
+      ]
+    },
+    "verifiedNote": "Verified from Diocese of Harrisburg and sacredheartcornwall.org; check bulletin for Holy Day changes."
+  },
+  {
+    "id": "st-peter-elizabethtown",
+    "name": "St. Peter Catholic Church",
+    "city": "Elizabethtown, PA",
+    "address": "904 Mill Rd, Elizabethtown, PA 17022",
+    "diocese": "Diocese of Harrisburg",
+    "phone": "(717) 367-1255",
+    "website": "https://www.stpeteretown.org",
+    "massSchedule": {
+      "saturdayVigil": [
+        "4:30 PM"
+      ],
+      "sunday": [
+        "8:30 AM",
+        "10:30 AM"
+      ],
+      "weekday": {
+        "Mon": [
+          "8:00 AM (Historic Church)"
+        ],
+        "Tue": [
+          "8:00 AM (Historic Church)"
+        ],
+        "Wed": [
+          "8:00 AM (Historic Church)"
+        ],
+        "Thu": [
+          "6:00 PM"
+        ],
+        "Fri": [
+          "8:00 AM (Historic Church)"
+        ],
+        "Sat": []
+      },
+      "confession": [
+        "Thu 5:15 PM",
+        "Sat 3:00 PM - 3:30 PM"
+      ]
+    },
+    "verifiedNote": "Verified from stpeteretown.org; check weekly bulletin for college Mass & Holy Day changes."
+  },
+  {
+    "id": "st-patrick-carlisle",
+    "name": "St. Patrick Catholic Church",
+    "city": "Carlisle, PA",
+    "address": "85 Marsh Dr, Carlisle, PA 17015",
+    "diocese": "Diocese of Harrisburg",
+    "phone": "(717) 243-4411",
+    "website": "https://www.saintpatrickchurch.org",
+    "massSchedule": {
+      "saturdayVigil": [
+        "5:15 PM"
+      ],
+      "sunday": [
+        "9:30 AM",
+        "11:30 AM",
+        "4:30 PM"
+      ],
+      "weekday": {
+        "Mon": [
+          "8:30 AM"
+        ],
+        "Tue": [
+          "8:30 AM"
+        ],
+        "Wed": [
+          "8:30 AM"
+        ],
+        "Thu": [
+          "8:30 AM"
+        ],
+        "Fri": [
+          "8:30 AM"
+        ],
+        "Sat": []
+      },
+      "confession": [
+        "Sat 3:30 PM - 4:30 PM"
+      ]
+    },
+    "verifiedNote": "Verified from saintpatrickchurch.org; includes Marsh Drive main campus and Pomfret St Shrine campus."
+  },
+  {
+    "id": "st-john-baptist-ottsville",
+    "name": "St. John the Baptist Catholic Church",
+    "city": "Ottsville, PA",
+    "address": "4050 Durham Rd, Ottsville, PA 18942",
+    "diocese": "Archdiocese of Philadelphia",
+    "phone": "(610) 847-5521",
+    "website": "https://stjohnsottsville.org",
+    "massSchedule": {
+      "saturdayVigil": [
+        "4:30 PM"
+      ],
+      "sunday": [
+        "8:00 AM",
+        "10:30 AM"
+      ],
+      "weekday": {
+        "Mon": [
+          "9:00 AM"
+        ],
+        "Tue": [
+          "9:00 AM"
+        ],
+        "Wed": [
+          "9:00 AM"
+        ],
+        "Thu": [
+          "9:00 AM (Old St. John's)"
+        ],
+        "Fri": [
+          "9:00 AM"
+        ],
+        "Sat": []
+      },
+      "confession": [
+        "Sat 4:00 PM - 4:20 PM"
+      ]
+    },
+    "verifiedNote": "Verified from stjohnsottsville.org; Thursday 9:00 AM Mass is at Old St. John's in Kintnersville."
+  },
+  {
+    "id": "immaculate-conception-douglassville",
+    "name": "Immaculate Conception B.V.M. Catholic Church",
+    "city": "Douglassville, PA",
+    "address": "905 Chestnut St, Douglassville, PA 19518",
+    "diocese": "Diocese of Allentown",
+    "phone": "(610) 582-2411",
+    "website": "https://www.icbvm.org",
+    "massSchedule": {
+      "saturdayVigil": [
+        "5:15 PM"
+      ],
+      "sunday": [
+        "7:30 AM",
+        "9:00 AM",
+        "11:00 AM"
+      ],
+      "weekday": {
+        "Mon": [],
+        "Tue": [
+          "7:00 PM"
+        ],
+        "Wed": [
+          "7:30 AM"
+        ],
+        "Thu": [
+          "7:00 PM"
+        ],
+        "Fri": [
+          "9:00 AM"
+        ],
+        "Sat": []
+      },
+      "confession": [
+        "Sat 4:00 PM - 5:00 PM"
+      ]
+    },
+    "verifiedNote": "Verified from icbvm.org; check weekly bulletin for Holy Day changes."
+  },
+  {
+    "id": "st-matthew-east-stroudsburg",
+    "name": "St. Matthew's Catholic Church",
+    "city": "East Stroudsburg, PA",
+    "address": "78 Ridgeway St, East Stroudsburg, PA 18301",
+    "diocese": "Diocese of Scranton",
+    "phone": "(570) 421-2342",
+    "website": "https://www.stmatthewspa.org",
+    "massSchedule": {
+      "saturdayVigil": [
+        "4:00 PM"
+      ],
+      "sunday": [
+        "8:00 AM",
+        "9:15 AM (Spanish)",
+        "10:45 AM",
+        "12:15 PM",
+        "2:00 PM (Spanish)",
+        "6:00 PM"
+      ],
+      "weekday": {
+        "Mon": [
+          "8:00 AM (Spanish)",
+          "12:00 PM"
+        ],
+        "Tue": [
+          "8:00 AM (Spanish)",
+          "12:00 PM"
+        ],
+        "Wed": [
+          "8:00 AM (Spanish)",
+          "12:00 PM"
+        ],
+        "Thu": [
+          "8:00 AM (Spanish)",
+          "12:00 PM"
+        ],
+        "Fri": [
+          "8:00 AM (Spanish)",
+          "12:00 PM",
+          "6:30 PM (Spanish)"
+        ],
+        "Sat": [
+          "7:00 AM (Spanish)",
+          "8:00 AM"
+        ]
+      },
+      "confession": [
+        "Fri 5:30 PM - 6:20 PM (Spanish)",
+        "Sat 8:30 AM - 9:00 AM",
+        "Sat 3:00 PM - 3:45 PM"
+      ]
+    },
+    "verifiedNote": "Verified from Diocese of Scranton and stmatthewspa.org; check bulletin for Holy Day changes."
+  },
+  {
+    "id": "immaculate-conception-jim-thorpe",
+    "name": "Immaculate Conception Catholic Church",
+    "city": "Jim Thorpe, PA",
+    "address": "180 W Broadway, Jim Thorpe, PA 18229",
+    "diocese": "Diocese of Allentown",
+    "phone": "(570) 325-2791",
+    "website": "https://catholicchurchesofjimthorpe.org",
+    "massSchedule": {
+      "saturdayVigil": [
+        "4:00 PM"
+      ],
+      "sunday": [
+        "10:45 AM"
+      ],
+      "weekday": {
+        "Mon": [
+          "8:00 AM"
+        ],
+        "Tue": [],
+        "Wed": [
+          "6:00 PM (1st/3rd/5th Wed)"
+        ],
+        "Thu": [
+          "8:00 AM"
+        ],
+        "Fri": [],
+        "Sat": []
+      },
+      "confession": [
+        "Sat 3:15 PM - 3:45 PM",
+        "Wed 5:00 PM - 5:50 PM (rotating)"
+      ]
+    },
+    "verifiedNote": "Verified from catholicchurchesofjimthorpe.org; sister church St. Joseph has 8:30 AM Sunday and Tue/Fri 8:00 AM Mass."
+  },
+  {
+    "id": "st-ann-emmaus",
+    "name": "St. Ann Roman Catholic Church",
+    "city": "Emmaus, PA",
+    "address": "415 S 6th St, Emmaus, PA 18049",
+    "diocese": "Diocese of Allentown",
+    "phone": "(610) 965-2426",
+    "website": "https://www.churchstann.org",
+    "massSchedule": {
+      "saturdayVigil": [
+        "4:30 PM"
+      ],
+      "sunday": [
+        "7:30 AM",
+        "9:00 AM",
+        "11:00 AM"
+      ],
+      "weekday": {
+        "Mon": [
+          "8:00 AM"
+        ],
+        "Tue": [
+          "8:00 AM"
+        ],
+        "Wed": [
+          "8:00 AM"
+        ],
+        "Thu": [
+          "8:00 AM"
+        ],
+        "Fri": [
+          "8:00 AM"
+        ],
+        "Sat": [
+          "8:00 AM"
+        ]
+      },
+      "confession": [
+        "Sat 3:00 PM - 4:00 PM"
+      ]
+    },
+    "verifiedNote": "Verified from churchstann.org; check weekly bulletin for Holy Day changes."
+  },
+  {
+    "id": "st-francis-assisi-allentown",
+    "name": "St. Francis of Assisi Catholic Church",
+    "city": "Allentown, PA",
+    "address": "1046 W Cedar St, Allentown, PA 18102",
+    "diocese": "Diocese of Allentown",
+    "phone": "(610) 433-6102",
+    "website": "https://www.stfrancisallentown.org",
+    "massSchedule": {
+      "saturdayVigil": [
+        "4:30 PM"
+      ],
+      "sunday": [
+        "8:30 AM",
+        "10:30 AM"
+      ],
+      "weekday": {
+        "Mon": [],
+        "Tue": [],
+        "Wed": [],
+        "Thu": [],
+        "Fri": [],
+        "Sat": []
+      },
+      "confession": [
+        "Mon 6:15 PM - 6:45 PM",
+        "Sat 3:15 PM - 4:00 PM"
+      ]
+    },
+    "verifiedNote": "Verified from stfrancisallentown.org; check parish bulletin for weekday & Holy Day Mass times."
+  }
+]

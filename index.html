@@ -4,16 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#B83A24">
-  <meta name="description" content="TrailBlazer — Pennsylvania rock climbing crags with closest Catholic Church baseline navigation and offline PWA support.">
+  <meta name="description" content="Order Of Trailblazers — Pennsylvania rock climbing crags, Catholic Church baseline navigation, and daily Catholic Companion Hub.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="TrailBlazer">
-  <title>TrailBlazer — PA Climbing &amp; Church Baseline</title>
-  <link rel="manifest" href="./manifest.json">
+  <meta name="apple-mobile-web-app-title" content="Order Of Trailblazers">
+  <title>Order Of Trailblazers — PA Climbing &amp; Catholic Companion</title>
+  <link rel="manifest" href="./manifest.json?v=8">
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=5">
   <link rel="icon" type="image/png" href="./assets/shark-face-boulder.png?v=5">
   <link rel="stylesheet" href="./assets/leaflet/leaflet.css?v=6">
-  <link rel="stylesheet" href="./styles.css?v=7">
+  <link rel="stylesheet" href="./styles.css?v=8">
 </head>
 <body>
   <header class="app-header">
@@ -23,8 +23,8 @@
           <img src="./assets/shark-face-boulder.png?v=5" alt="TrailBlazer Shark Face boulder logo" class="brand-logo" width="44" height="44">
         </span>
         <div>
-          <h1 class="brand-title">TrailBlazer</h1>
-          <p class="brand-subtitle">PA Crags &amp; Catholic Church Baseline</p>
+          <h1 class="brand-title">Order Of Trailblazers</h1>
+          <p class="brand-subtitle">PA Crags &amp; Catholic Companion</p>
         </div>
       </div>
 
@@ -46,6 +46,79 @@
   </header>
 
   <main class="app-main">
+    <section id="catholic-hub" class="catholic-hub" aria-label="Catholic Companion Hub">
+      <div class="hub-header">
+        <div class="hub-title-wrap">
+          <span class="hub-cross" aria-hidden="true">&#10013;</span>
+          <div>
+            <h2 class="hub-title">Catholic Companion Hub</h2>
+            <p class="hub-subtitle">Daily Saint, Parish Mass Times, Holy Days &amp; Weekly Prayer</p>
+          </div>
+        </div>
+        <button type="button" id="hub-toggle-btn" class="btn btn-secondary btn-sm" aria-expanded="true" aria-controls="hub-body">
+          Collapse
+        </button>
+      </div>
+
+      <div id="hub-body" class="hub-grid">
+        <!-- 1. Saint of the Day -->
+        <article id="saint-card" class="hub-card">
+          <div class="hub-card-top">
+            <span class="hub-kicker">Saint of the Day</span>
+            <span id="saint-date-pill" class="hub-pill"></span>
+          </div>
+          <div class="saint-title-row">
+            <h3 id="saint-name" class="hub-card-title">Loading saint...</h3>
+            <span id="saint-rank" class="rank-badge" hidden></span>
+          </div>
+          <p id="saint-patronage" class="saint-patronage"></p>
+          <blockquote id="saint-quote" class="saint-quote"></blockquote>
+        </article>
+
+        <!-- 2. Selected Parish & Weekly Mass Times -->
+        <article id="parish-card" class="hub-card">
+          <div class="hub-card-top">
+            <span class="hub-kicker">Parish &amp; Weekly Mass Times</span>
+            <button type="button" id="add-parish-btn" class="btn btn-primary btn-sm">+ Custom Parish</button>
+          </div>
+          <div class="parish-controls">
+            <input type="search" id="parish-search-input" class="parish-search" placeholder="Search parish or town..." aria-label="Search parishes">
+            <select id="parish-select" class="parish-select" aria-label="Select Catholic parish"></select>
+          </div>
+          <div id="parish-schedule-body" class="parish-schedule-body">
+            <p class="hub-muted">Loading parish Mass schedule...</p>
+          </div>
+        </article>
+
+        <!-- 3. Holy Days of Obligation This Week -->
+        <article id="holydays-card" class="hub-card">
+          <div class="hub-card-top">
+            <span class="hub-kicker">Holy Days of Obligation This Week</span>
+            <span id="holyday-week-pill" class="hub-pill"></span>
+          </div>
+          <div id="holydays-list" class="holydays-list"></div>
+        </article>
+
+        <!-- 4. Weekly Prayer Memorization Task -->
+        <article id="prayer-card" class="hub-card">
+          <div class="hub-card-top">
+            <span class="hub-kicker">Weekly Prayer Memorization</span>
+            <span id="prayer-category-pill" class="hub-pill"></span>
+          </div>
+          <h3 id="prayer-title" class="hub-card-title">Loading prayer...</h3>
+          <p id="prayer-text" class="prayer-text"></p>
+          <div class="prayer-actions">
+            <button type="button" id="prayer-practice-btn" class="btn btn-secondary btn-sm" aria-pressed="false">Practice (Hide Words)</button>
+            <label class="route-tick-pill">
+              <input type="checkbox" id="prayer-memorized-checkbox" class="climb-tick-checkbox">
+              <span>Memorized</span>
+            </label>
+            <button type="button" id="next-prayer-btn" class="btn btn-primary btn-sm">Next Prayer &rarr;</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section class="controls-panel" aria-label="Search and filter crags">
       <div class="search-row">
         <div class="search-box">
@@ -327,6 +400,60 @@
     </div>
   </div>
 
+  <!-- Custom Parish Modal -->
+  <div id="custom-parish-modal" class="modal-backdrop modal-backdrop--form" role="dialog" aria-modal="true" aria-labelledby="custom-parish-title" hidden>
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="custom-parish-title" class="modal-title">Add Custom Parish</h2>
+        <button type="button" id="close-custom-parish-modal" class="close-btn" aria-label="Close add parish form">&times;</button>
+      </div>
+      <form id="custom-parish-form" class="modal-body form-stack">
+        <div class="form-field">
+          <label for="parish-name-input">Parish Name *</label>
+          <input type="text" id="parish-name-input" required placeholder="e.g. St. Patrick Catholic Church">
+        </div>
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="parish-city-input">City, PA *</label>
+            <input type="text" id="parish-city-input" required placeholder="e.g. Franklin, PA">
+          </div>
+          <div class="form-field">
+            <label for="parish-diocese-input">Diocese</label>
+            <input type="text" id="parish-diocese-input" placeholder="e.g. Diocese of Erie">
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="parish-address-input">Street Address</label>
+          <input type="text" id="parish-address-input" placeholder="e.g. 949 Liberty St, Franklin, PA 16323">
+        </div>
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="parish-vigil-input">Saturday Vigil</label>
+            <input type="text" id="parish-vigil-input" placeholder="e.g. 4:30 PM">
+          </div>
+          <div class="form-field">
+            <label for="parish-sunday-input">Sunday Masses</label>
+            <input type="text" id="parish-sunday-input" placeholder="e.g. 8:00 AM, 10:30 AM">
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="parish-weekday-input">Weekday Masses</label>
+            <input type="text" id="parish-weekday-input" placeholder="e.g. Mon-Fri 8:00 AM">
+          </div>
+          <div class="form-field">
+            <label for="parish-confession-input">Confession</label>
+            <input type="text" id="parish-confession-input" placeholder="e.g. Sat 3:30 PM - 4:15 PM">
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" id="cancel-custom-parish-btn" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Parish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Add Crag Modal -->
   <div id="add-crag-modal" class="modal-backdrop modal-backdrop--form" role="dialog" aria-modal="true" aria-labelledby="add-crag-title" hidden>
     <div class="modal-sheet">
@@ -596,6 +723,6 @@
   </div>
 
   <script src="./assets/leaflet/leaflet.js?v=6" defer></script>
-  <script src="./app.js?v=7" defer></script>
+  <script src="./app.js?v=8" defer></script>
 </body>
 </html>

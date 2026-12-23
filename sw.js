@@ -1,17 +1,20 @@
-const CACHE_NAME = 'trailblazer-v7';
+const CACHE_NAME = 'order-of-trailblazers-v8';
 
 const APP_SHELL_URLS = [
   './',
   './index.html',
-  './styles.css?v=7',
-  './app.js?v=7',
-  './manifest.json',
+  './styles.css?v=8',
+  './app.js?v=8',
+  './manifest.json?v=8',
   './assets/leaflet/leaflet.css?v=6',
   './assets/leaflet/leaflet.js?v=6',
   './assets/shark-face-boulder.png?v=5',
   './assets/icon-192.png?v=5',
   './assets/icon-512.png?v=5',
-  './assets/apple-touch-icon.png?v=5'
+  './assets/apple-touch-icon.png?v=5',
+  './data/saints_calendar.json',
+  './data/parishes.json',
+  './data/catholic_prayers.json'
 ];
 
 const DATA_URL = './data/pa_crags.json';
@@ -56,6 +59,9 @@ self.addEventListener('fetch', (event) => {
     url.pathname.endsWith('/app.js') ||
     url.pathname.endsWith('/manifest.json') ||
     url.pathname.endsWith('/data/pa_crags.json') ||
+    url.pathname.endsWith('/data/saints_calendar.json') ||
+    url.pathname.endsWith('/data/parishes.json') ||
+    url.pathname.endsWith('/data/catholic_prayers.json') ||
     (url.pathname.includes('/data/climbs/') && url.pathname.endsWith('.json'))
   ) {
     event.respondWith(

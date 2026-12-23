@@ -1,0 +1,2198 @@
+{
+  "01-01": {
+    "name": "Solemnity of Mary, the Holy Mother of God",
+    "rank": "Solemnity",
+    "patronage": "Mothers, the Church, and New Year Peace",
+    "quote": "And Mary kept all these things, reflecting on them in her heart. (Luke 2:19)"
+  },
+  "01-02": {
+    "name": "Sts. Basil the Great and Gregory Nazianzen",
+    "rank": "Memorial",
+    "patronage": "Hospital Administrators, Cappadocia, and Poets",
+    "quote": "A tree is known by its fruit; a man by his deeds. A good deed is never lost. — St. Basil the Great"
+  },
+  "01-03": {
+    "name": "Most Holy Name of Jesus",
+    "rank": "Optional Memorial",
+    "patronage": "Christians and Reverence in Speech",
+    "quote": "At the name of Jesus every knee should bend, in heaven and on earth and under the earth. (Philippians 2:10)"
+  },
+  "01-04": {
+    "name": "St. Elizabeth Ann Seton",
+    "rank": "Memorial",
+    "patronage": "Catholic Schools, Educators, and Widows",
+    "quote": "Live simply, so that all may simply live."
+  },
+  "01-05": {
+    "name": "St. John Neumann",
+    "rank": "Memorial",
+    "patronage": "Catholic Education, Philadelphia, and Immigrants",
+    "quote": "Everyone who breathes, high and low, educated and ignorant, young and old, man and woman, has a mission, has a work."
+  },
+  "01-06": {
+    "name": "St. André Bessette",
+    "rank": "Optional Memorial",
+    "patronage": "Caregivers, Oratories, and the Sick",
+    "quote": "When you invoke St. Joseph, you don't have to say much. Say: 'If you were in my place, St. Joseph, what would you do?'"
+  },
+  "01-07": {
+    "name": "St. Raymond of Penyafort",
+    "rank": "Optional Memorial",
+    "patronage": "Canon Lawyers and Medical Record Librarians",
+    "quote": "Look then upon Jesus, the author and preserver of faith: in complete tranquility of spirit, cast all your care upon Him."
+  },
+  "01-08": {
+    "name": "St. Severinus of Noricum",
+    "rank": "Optional Memorial",
+    "patronage": "Austria, Prisoners, and Winegrowers",
+    "quote": "Do not look for earthly wealth; seek the kingdom of God and all else will follow."
+  },
+  "01-09": {
+    "name": "St. Adrian of Canterbury",
+    "rank": "Optional Memorial",
+    "patronage": "Scholars and Monastic Schools",
+    "quote": "Wisdom is rooted in humility and the patient study of Sacred Scripture."
+  },
+  "01-10": {
+    "name": "St. Gregory of Nyssa",
+    "rank": "Optional Memorial",
+    "patronage": "Theologians and Christian Mystics",
+    "quote": "Concepts create idols; only wonder comprehends anything."
+  },
+  "01-11": {
+    "name": "St. Paulinus of Aquileia",
+    "rank": "Optional Memorial",
+    "patronage": "Northern Italy and Missionaries",
+    "quote": "Where charity and love are found, there God Himself is present."
+  },
+  "01-12": {
+    "name": "St. Marguerite Bourgeoys",
+    "rank": "Optional Memorial",
+    "patronage": "Loss of Parents and Poverty",
+    "quote": "Be faithful to grace, and you will never lack the strength you need."
+  },
+  "01-13": {
+    "name": "St. Hilary of Poitiers",
+    "rank": "Optional Memorial",
+    "patronage": "Bishops, Lawyers, and Against Snakebites",
+    "quote": "The Church is triumphant when it is injured; it understands most clearly when it is accused."
+  },
+  "01-14": {
+    "name": "St. Felix of Nola",
+    "rank": "Optional Memorial",
+    "patronage": "Spiders, Eye Diseases, and Persecuted Christians",
+    "quote": "God knows how to protect those who trust in His providence even in the smallest creatures."
+  },
+  "01-15": {
+    "name": "St. Paul the Hermit",
+    "rank": "Optional Memorial",
+    "patronage": "Hermits and Weavers",
+    "quote": "In silence and solitude the soul learns to listen to the voice of God."
+  },
+  "01-16": {
+    "name": "St. Berard and Companions",
+    "rank": "Optional Memorial",
+    "patronage": "Franciscan Martyrs and Missionaries",
+    "quote": "We do not fear those who can harm the body, for our joy is in Christ Jesus."
+  },
+  "01-17": {
+    "name": "St. Anthony of Egypt (the Abbot)",
+    "rank": "Memorial",
+    "patronage": "Monks, Basketmakers, and Skin Diseases",
+    "quote": "Our life and our death is with our neighbor. If we gain our brother, we have gained God."
+  },
+  "01-18": {
+    "name": "St. Margaret of Hungary",
+    "rank": "Optional Memorial",
+    "patronage": "Hungary and Peace Among Nations",
+    "quote": "To love God above all things is the only true royalty."
+  },
+  "01-19": {
+    "name": "St. Canute IV of Denmark",
+    "rank": "Optional Memorial",
+    "patronage": "Denmark and Christian Rulers",
+    "quote": "Justice and mercy must walk hand in hand before the altar of God."
+  },
+  "01-20": {
+    "name": "St. Fabian & St. Sebastian",
+    "rank": "Optional Memorial",
+    "patronage": "Athletes, Soldiers, and Against Plagues",
+    "quote": "Keep your courage steady; Christ is the strength of those who endure. — St. Sebastian"
+  },
+  "01-21": {
+    "name": "St. Agnes",
+    "rank": "Memorial",
+    "patronage": "Young Girls, Chastity, and Gardeners",
+    "quote": "Christ is my spouse; He chose me first and His I will be."
+  },
+  "01-22": {
+    "name": "St. Vincent of Saragossa",
+    "rank": "Optional Memorial",
+    "patronage": "Winemakers, Deacons, and Sailors",
+    "quote": "I am a Christian, and my faith is unshaken by any earthly torment."
+  },
+  "01-23": {
+    "name": "St. Marianne Cope",
+    "rank": "Optional Memorial",
+    "patronage": "Outcasts, Healthcare Workers, and Hawaii",
+    "quote": "I am not afraid of any disease; I am here to serve God's suffering children."
+  },
+  "01-24": {
+    "name": "St. Francis de Sales",
+    "rank": "Memorial",
+    "patronage": "Writers, Journalists, and the Deaf",
+    "quote": "Be who you are and be that well, to give honor to the Master Craftsman whose handiwork you are."
+  },
+  "01-25": {
+    "name": "Conversion of St. Paul the Apostle",
+    "rank": "Feast",
+    "patronage": "Missionaries, Writers, and Evangelists",
+    "quote": "I live, no longer I, but Christ lives in me. (Galatians 2:20)"
+  },
+  "01-26": {
+    "name": "Sts. Timothy and Titus",
+    "rank": "Memorial",
+    "patronage": "Bishops, Stomach Ailments, and Crete",
+    "quote": "Fight the good fight of the faith. Take hold of the eternal life to which you were called. (1 Timothy 6:12)"
+  },
+  "01-27": {
+    "name": "St. Angela Merici",
+    "rank": "Optional Memorial",
+    "patronage": "Sick People, Educators, and the Handicapped",
+    "quote": "Do not lose heart, even if you should discover that you lack qualities necessary for the work to which you are called."
+  },
+  "01-28": {
+    "name": "St. Thomas Aquinas",
+    "rank": "Memorial",
+    "patronage": "Students, Universities, and Theologians",
+    "quote": "To one who has faith, no explanation is necessary. To one without faith, no explanation is possible."
+  },
+  "01-29": {
+    "name": "St. Gildas the Wise",
+    "rank": "Optional Memorial",
+    "patronage": "Scholars and Celtic Monastics",
+    "quote": "Truth is the strongest foundation for both the Church and the soul."
+  },
+  "01-30": {
+    "name": "St. Hyacintha Mariscotti",
+    "rank": "Optional Memorial",
+    "patronage": "Penitents and Caregivers of the Elderly",
+    "quote": "No heart is too hard for the grace of repentance to soften."
+  },
+  "01-31": {
+    "name": "St. John Bosco",
+    "rank": "Memorial",
+    "patronage": "Youth, Apprentices, and Editors",
+    "quote": "Run, jump, shout, and make all the noise you want, as long as you do not sin."
+  },
+  "02-01": {
+    "name": "St. Brigid of Kildare",
+    "rank": "Optional Memorial",
+    "patronage": "Ireland, Dairy Workers, and Poets",
+    "quote": "I would like a great lake of beer for the King of Kings; I would like to be watching heaven's family drinking it through all eternity."
+  },
+  "02-02": {
+    "name": "Presentation of the Lord",
+    "rank": "Feast",
+    "patronage": "Consecrated Life and Candlemas",
+    "quote": "Now, Master, you may let your servant go in peace, according to your word, for my eyes have seen your salvation. (Luke 2:29-30)"
+  },
+  "02-03": {
+    "name": "St. Blaise & St. Ansgar",
+    "rank": "Optional Memorial",
+    "patronage": "Throat Illnesses, Wool Combers, and Scandinavia",
+    "quote": "May God deliver you from every ailment of the throat and from every other evil."
+  },
+  "02-04": {
+    "name": "St. Joseph of Leonissa",
+    "rank": "Optional Memorial",
+    "patronage": "Preachers and Prisoners",
+    "quote": "Let the Cross be our standard in every trial and our hope in every darkness."
+  },
+  "02-05": {
+    "name": "St. Agatha",
+    "rank": "Memorial",
+    "patronage": "Breast Cancer Patients, Bakers, and Firefighters",
+    "quote": "Jesus Christ, Lord of all, you see my heart, you know my desires. Possess all that I am."
+  },
+  "02-06": {
+    "name": "St. Paul Miki and Companions",
+    "rank": "Memorial",
+    "patronage": "Japan and Christian Martyrs",
+    "quote": "I die a Christian; there is no other way to salvation than the one taught by Christ."
+  },
+  "02-07": {
+    "name": "St. Colette",
+    "rank": "Optional Memorial",
+    "patronage": "Expectant Mothers and Those Seeking Children",
+    "quote": "Poverty of spirit makes room for the riches of God's grace."
+  },
+  "02-08": {
+    "name": "St. Josephine Bakhita & St. Jerome Emiliani",
+    "rank": "Optional Memorial",
+    "patronage": "Victims of Human Trafficking and Orphans",
+    "quote": "If I were to meet the slave-traders who kidnapped me, I would kneel and kiss their hands, for if that had not happened, I would not be a Christian."
+  },
+  "02-09": {
+    "name": "St. Apollonia",
+    "rank": "Optional Memorial",
+    "patronage": "Dentists and Toothaches",
+    "quote": "My faith in Christ is stronger than fear or pain."
+  },
+  "02-10": {
+    "name": "St. Scholastica",
+    "rank": "Memorial",
+    "patronage": "Benedictine Nuns and Convulsive Children",
+    "quote": "See, I asked you and you would not listen; so I asked my God and He did listen."
+  },
+  "02-11": {
+    "name": "Our Lady of Lourdes",
+    "rank": "Optional Memorial",
+    "patronage": "The Sick and Bodily Healing",
+    "quote": "I do not promise to make you happy in this world, but in the next."
+  },
+  "02-12": {
+    "name": "St. Julian the Hospitaller",
+    "rank": "Optional Memorial",
+    "patronage": "Travelers, Innkeepers, and Ferrymen",
+    "quote": "Welcome the stranger as though you were welcoming Christ Himself."
+  },
+  "02-13": {
+    "name": "St. Catherine dei Ricci",
+    "rank": "Optional Memorial",
+    "patronage": "The Sick and Contemplative Prayer",
+    "quote": "Contemplate the Passion of Christ, and every sorrow becomes bearable."
+  },
+  "02-14": {
+    "name": "Sts. Cyril and Methodius",
+    "rank": "Memorial",
+    "patronage": "Europe, Slavic Peoples, and Ecumenism",
+    "quote": "Let every tongue confess that Jesus Christ is Lord, to the glory of God the Father."
+  },
+  "02-15": {
+    "name": "St. Claude de la Colombière",
+    "rank": "Optional Memorial",
+    "patronage": "Devotion to the Sacred Heart and Toymakers",
+    "quote": "Nothing is more pleasing to God than complete confidence in His mercy."
+  },
+  "02-16": {
+    "name": "St. Juliana of Nicomedia",
+    "rank": "Optional Memorial",
+    "patronage": "The Sick and Expectant Mothers",
+    "quote": "I belong to the living God, and I will never forsake His truth."
+  },
+  "02-17": {
+    "name": "Seven Holy Founders of the Servite Order",
+    "rank": "Optional Memorial",
+    "patronage": "Servites and Devotion to Our Lady of Sorrows",
+    "quote": "Walk together in brotherhood, keeping Mary's sorrows ever before your eyes."
+  },
+  "02-18": {
+    "name": "Bl. Fra Angelico",
+    "rank": "Optional Memorial",
+    "patronage": "Catholic Artists and Painters",
+    "quote": "He who does Christ's work must stay with Christ always."
+  },
+  "02-19": {
+    "name": "St. Conrad of Piacenza",
+    "rank": "Optional Memorial",
+    "patronage": "Hunters and Hernias",
+    "quote": "Repentance and charity mend what pride has broken."
+  },
+  "02-20": {
+    "name": "Sts. Francisco and Jacinta Marto",
+    "rank": "Optional Memorial",
+    "patronage": "Children, Fatima Pilgrims, and Prisoners",
+    "quote": "Pray much and make sacrifices for sinners, for many souls go to hell because there is no one to pray for them. — St. Jacinta Marto"
+  },
+  "02-21": {
+    "name": "St. Peter Damian",
+    "rank": "Optional Memorial",
+    "patronage": "Headaches and Church Reformers",
+    "quote": "Do not despise small things; he who is faithful in little will be trusted with much."
+  },
+  "02-22": {
+    "name": "Chair of St. Peter the Apostle",
+    "rank": "Feast",
+    "patronage": "The Papacy and Unity of the Church",
+    "quote": "You are Peter, and upon this rock I will build my Church. (Matthew 16:18)"
+  },
+  "02-23": {
+    "name": "St. Polycarp",
+    "rank": "Memorial",
+    "patronage": "Earaches and Against Dysentery",
+    "quote": "Eighty-six years I have served Him, and He has done me no wrong. How can I blaspheme my King who saved me?"
+  },
+  "02-24": {
+    "name": "St. Ethelbert of Kent",
+    "rank": "Optional Memorial",
+    "patronage": "England and Converts",
+    "quote": "Open the gates of your kingdom to the Gospel of peace."
+  },
+  "02-25": {
+    "name": "St. Walburga",
+    "rank": "Optional Memorial",
+    "patronage": "Sailors, Farmers, and Against Storms",
+    "quote": "Carry the light of Christ into every dark corner of the earth."
+  },
+  "02-26": {
+    "name": "St. Alexander of Alexandria",
+    "rank": "Optional Memorial",
+    "patronage": "Defenders of Orthodox Faith",
+    "quote": "The Son of God is eternal with the Father, our salvation and our life."
+  },
+  "02-27": {
+    "name": "St. Gregory of Narek",
+    "rank": "Optional Memorial",
+    "patronage": "Armenia, Poets, and Doctors of the Church",
+    "quote": "Accept, O Lord, the sighing of a contrite heart as a sacrifice of praise."
+  },
+  "02-28": {
+    "name": "St. Romanus of Condat",
+    "rank": "Optional Memorial",
+    "patronage": "Monastics and Mental Illness",
+    "quote": "In the quiet of the mountains, the soul discovers the greatness of God."
+  },
+  "02-29": {
+    "name": "St. Oswald of Worcester",
+    "rank": "Optional Memorial",
+    "patronage": "Monastic Reform and Parish Renewal",
+    "quote": "Serve the Lord with gladness and build up the house of prayer with humility."
+  },
+  "03-01": {
+    "name": "St. David of Wales",
+    "rank": "Optional Memorial",
+    "patronage": "Wales, Poets, and Vegetarians",
+    "quote": "Be joyful, keep the faith, and do the little things that you have heard and seen me do."
+  },
+  "03-02": {
+    "name": "St. Agnes of Bohemia",
+    "rank": "Optional Memorial",
+    "patronage": "Bohemia and the Sick",
+    "quote": "True nobility is found in serving the poorest of Christ's brothers and sisters."
+  },
+  "03-03": {
+    "name": "St. Katharine Drexel",
+    "rank": "Memorial",
+    "patronage": "Racial Justice and Philanthropists",
+    "quote": "If we wish to serve God and love our neighbor well, we must manifest our joy in the service we render to Him and them."
+  },
+  "03-04": {
+    "name": "St. Casimir",
+    "rank": "Optional Memorial",
+    "patronage": "Poland, Lithuania, and Youth",
+    "quote": "Better to die than to sin."
+  },
+  "03-05": {
+    "name": "St. John Joseph of the Cross",
+    "rank": "Optional Memorial",
+    "patronage": "Naples and Franciscan Friars",
+    "quote": "Humility is the shortest path to the heart of God."
+  },
+  "03-06": {
+    "name": "St. Colette of Corbie",
+    "rank": "Optional Memorial",
+    "patronage": "Expectant Mothers and Poor Clares",
+    "quote": "Let us love God without measure and trust Him without fear."
+  },
+  "03-07": {
+    "name": "Sts. Perpetua and Felicity",
+    "rank": "Memorial",
+    "patronage": "Mothers, Expectant Mothers, and Ranchers",
+    "quote": "Stand fast in the faith, and love one another, all of you, and be not offended by our sufferings. — St. Perpetua"
+  },
+  "03-08": {
+    "name": "St. John of God",
+    "rank": "Optional Memorial",
+    "patronage": "Hospitals, Nurses, Firefighters, and Heart Patients",
+    "quote": "Do good to yourselves by doing good to the poor."
+  },
+  "03-09": {
+    "name": "St. Frances of Rome",
+    "rank": "Optional Memorial",
+    "patronage": "Motorists and Widows",
+    "quote": "A married woman must leave God at the altar to find Him in her domestic duties."
+  },
+  "03-10": {
+    "name": "Forty Martyrs of Sebaste",
+    "rank": "Optional Memorial",
+    "patronage": "Soldiers and Persecuted Christians",
+    "quote": "Forty we entered the contest; forty let us be crowned together."
+  },
+  "03-11": {
+    "name": "St. Eulogius of Cordoba",
+    "rank": "Optional Memorial",
+    "patronage": "Carpenters and Courage Under Persecution",
+    "quote": "He who confesses Christ before men will be confessed before the Father."
+  },
+  "03-12": {
+    "name": "St. Luigi Orione",
+    "rank": "Optional Memorial",
+    "patronage": "Charitable Workers and the Abandoned",
+    "quote": "Only charity will save the world."
+  },
+  "03-13": {
+    "name": "St. Leander of Seville",
+    "rank": "Optional Memorial",
+    "patronage": "Seville and Church Unity",
+    "quote": "Peace in the Church is worth every labor and every prayer."
+  },
+  "03-14": {
+    "name": "St. Matilda of Ringelheim",
+    "rank": "Optional Memorial",
+    "patronage": "Large Families and Widows",
+    "quote": "Give generously to the needy, for what you give to them you lend to God."
+  },
+  "03-15": {
+    "name": "St. Louise de Marillac",
+    "rank": "Optional Memorial",
+    "patronage": "Social Workers and Caregivers",
+    "quote": "Love the poor and honor them as you would honor Christ Himself."
+  },
+  "03-16": {
+    "name": "St. John de Brébeuf",
+    "rank": "Optional Memorial",
+    "patronage": "Canada and Missionaries",
+    "quote": "Jesus Christ is our true greatness; it is He alone and His cross that should be sought."
+  },
+  "03-17": {
+    "name": "St. Patrick",
+    "rank": "Optional Memorial",
+    "patronage": "Ireland, Engineers, and Against Snakes",
+    "quote": "Christ with me, Christ before me, Christ behind me, Christ in me, Christ beneath me, Christ above me."
+  },
+  "03-18": {
+    "name": "St. Cyril of Jerusalem",
+    "rank": "Optional Memorial",
+    "patronage": "Catechists and Catechumens",
+    "quote": "The dragon sits by the side of the road, watching those who pass. Beware lest he devour you. We go to the Father of Souls, but it is necessary to pass by the dragon."
+  },
+  "03-19": {
+    "name": "St. Joseph, Spouse of the Blessed Virgin Mary",
+    "rank": "Solemnity",
+    "patronage": "The Universal Church, Fathers, Workers, and Carpenters",
+    "quote": "Joseph, son of David, do not be afraid to take Mary your wife into your home. (Matthew 1:20)"
+  },
+  "03-20": {
+    "name": "St. Cuthbert",
+    "rank": "Optional Memorial",
+    "patronage": "Northern England and Sailors",
+    "quote": "Always be at peace and charity among yourselves, and never grow weary of hospitality."
+  },
+  "03-21": {
+    "name": "St. Nicholas of Flüe",
+    "rank": "Optional Memorial",
+    "patronage": "Switzerland and Peacemakers",
+    "quote": "My Lord and my God, take from me everything that distances me from You."
+  },
+  "03-22": {
+    "name": "St. Lea of Rome",
+    "rank": "Optional Memorial",
+    "patronage": "Widows",
+    "quote": "Blessed are those who trade earthly comfort for eternal peace."
+  },
+  "03-23": {
+    "name": "St. Turibius of Mogrovejo",
+    "rank": "Optional Memorial",
+    "patronage": "Latin American Bishops and Peru",
+    "quote": "Christ said, 'I am the Truth'; He did not say, 'I am the custom.'"
+  },
+  "03-24": {
+    "name": "St. Oscar Romero",
+    "rank": "Optional Memorial",
+    "patronage": "El Salvador, the Poor, and Persecuted Christians",
+    "quote": "Aspire not to have more, but to be more."
+  },
+  "03-25": {
+    "name": "The Annunciation of the Lord",
+    "rank": "Solemnity",
+    "patronage": "The Unborn and Expectant Mothers",
+    "quote": "May it be done to me according to your word. (Luke 1:38)"
+  },
+  "03-26": {
+    "name": "St. Ludger",
+    "rank": "Optional Memorial",
+    "patronage": "Missionaries in Northern Europe",
+    "quote": "Preach the Gospel with patience, gentleness, and a fearless heart."
+  },
+  "03-27": {
+    "name": "St. Rupert of Salzburg",
+    "rank": "Optional Memorial",
+    "patronage": "Salt Miners and Salzburg",
+    "quote": "You are the salt of the earth; preserve what is good and true."
+  },
+  "03-28": {
+    "name": "St. Stephen Harding",
+    "rank": "Optional Memorial",
+    "patronage": "Cistercian Monks",
+    "quote": "Love poverty of spirit and let prayer be the breath of the community."
+  },
+  "03-29": {
+    "name": "St. Berthold",
+    "rank": "Optional Memorial",
+    "patronage": "Hermits of Mount Carmel",
+    "quote": "Remain watchful in prayer upon the mountain of the Lord."
+  },
+  "03-30": {
+    "name": "St. John Climacus",
+    "rank": "Optional Memorial",
+    "patronage": "Ascetics and Spiritual Directors",
+    "quote": "Let your prayer be completely simple. For the publican and the prodigal son were reconciled to God by a single phrase."
+  },
+  "03-31": {
+    "name": "St. Benjamin",
+    "rank": "Optional Memorial",
+    "patronage": "Deacons and Martyrs",
+    "quote": "I cannot keep silent about the light of Christ that has been entrusted to me."
+  },
+  "04-01": {
+    "name": "St. Hugh of Grenoble",
+    "rank": "Optional Memorial",
+    "patronage": "Headaches and Temptations",
+    "quote": "God permits trials so that we may learn to lean wholly on His mercy."
+  },
+  "04-02": {
+    "name": "St. Francis of Paola",
+    "rank": "Optional Memorial",
+    "patronage": "Seafarers, Boatmen, and Naval Officers",
+    "quote": "Charity is the foundation of all virtues."
+  },
+  "04-03": {
+    "name": "St. Richard of Chichester",
+    "rank": "Optional Memorial",
+    "patronage": "Coachmen and Bishops",
+    "quote": "Day by day, dear Lord, of thee three things I pray: to see thee more clearly, love thee more dearly, follow thee more nearly."
+  },
+  "04-04": {
+    "name": "St. Isidore of Seville",
+    "rank": "Optional Memorial",
+    "patronage": "The Internet, Computer Users, and Students",
+    "quote": "Prayer purifies us, reading instructs us; both are good when both are possible."
+  },
+  "04-05": {
+    "name": "St. Vincent Ferrer",
+    "rank": "Optional Memorial",
+    "patronage": "Builders, Plumbers, and Fishermen",
+    "quote": "Whatever you do, think not of yourself, but of God."
+  },
+  "04-06": {
+    "name": "St. Crescentia Hoess",
+    "rank": "Optional Memorial",
+    "patronage": "The Suffering and Mystics",
+    "quote": "In every cross lies hidden a blessing from the hand of God."
+  },
+  "04-07": {
+    "name": "St. John Baptist de la Salle",
+    "rank": "Memorial",
+    "patronage": "Teachers and Educators",
+    "quote": "Example makes a much greater impression than words."
+  },
+  "04-08": {
+    "name": "St. Julie Billiart",
+    "rank": "Optional Memorial",
+    "patronage": "Against Poverty and Bodily Ills",
+    "quote": "How good is the good God!"
+  },
+  "04-09": {
+    "name": "St. Casilda of Toledo",
+    "rank": "Optional Memorial",
+    "patronage": "Converts and Childless Women",
+    "quote": "Mercy shown to the prisoner is mercy shown to Christ."
+  },
+  "04-10": {
+    "name": "St. Magdalene of Canossa",
+    "rank": "Optional Memorial",
+    "patronage": "Educators and Works of Charity",
+    "quote": "The greatest charity is to make Jesus known and loved."
+  },
+  "04-11": {
+    "name": "St. Stanislaus",
+    "rank": "Memorial",
+    "patronage": "Poland and Moral Courage",
+    "quote": "A shepherd must speak the truth even to kings."
+  },
+  "04-12": {
+    "name": "St. Teresa of the Andes",
+    "rank": "Optional Memorial",
+    "patronage": "Young People and Chile",
+    "quote": "God is infinite joy; to love Him is to be happy forever."
+  },
+  "04-13": {
+    "name": "St. Martin I",
+    "rank": "Optional Memorial",
+    "patronage": "Defenders of the Faith",
+    "quote": "I pray that God may preserve His Church in truth and peace."
+  },
+  "04-14": {
+    "name": "St. Lydwina of Schiedam",
+    "rank": "Optional Memorial",
+    "patronage": "Ice Skaters and Chronic Illness",
+    "quote": "Offer your pain in union with Christ on the Cross, and it becomes a prayer."
+  },
+  "04-15": {
+    "name": "St. Caesar de Bus",
+    "rank": "Optional Memorial",
+    "patronage": "Catechists and Christian Doctrine",
+    "quote": "Teach the simple truths of the Gospel with a joyful heart."
+  },
+  "04-16": {
+    "name": "St. Bernadette Soubirous",
+    "rank": "Optional Memorial",
+    "patronage": "Shepherds, Illness, and Lourdes",
+    "quote": "I do not have to make you believe; I only have to tell you what I saw."
+  },
+  "04-17": {
+    "name": "St. Kateri Tekakwitha (Traditional) / St. Stephen Harding",
+    "rank": "Optional Memorial",
+    "patronage": "Monastic Renewal and Ecology",
+    "quote": "Wait on the Lord with patience, and He will renew your strength."
+  },
+  "04-18": {
+    "name": "Bl. James Oldo",
+    "rank": "Optional Memorial",
+    "patronage": "Penitents and Franciscans",
+    "quote": "Turn away from vanity and serve the poor with gladness."
+  },
+  "04-19": {
+    "name": "St. Leo IX",
+    "rank": "Optional Memorial",
+    "patronage": "Organists and Musicians",
+    "quote": "Let the beauty of sacred music lift every heart to heaven."
+  },
+  "04-20": {
+    "name": "St. Agnes of Montepulciano",
+    "rank": "Optional Memorial",
+    "patronage": "Dominican Nuns",
+    "quote": "Humility is the soil in which every virtue grows."
+  },
+  "04-21": {
+    "name": "St. Anselm of Canterbury",
+    "rank": "Optional Memorial",
+    "patronage": "Philosophers and Theologians",
+    "quote": "I do not seek to understand in order that I may believe, but rather, I believe in order that I may understand."
+  },
+  "04-22": {
+    "name": "St. Adalbert of Prague",
+    "rank": "Optional Memorial",
+    "patronage": "Bohemia, Poland, and Missionaries",
+    "quote": "Do not fear death when you carry the peace of Christ."
+  },
+  "04-23": {
+    "name": "St. George",
+    "rank": "Optional Memorial",
+    "patronage": "Soldiers, Scouts, England, and Riders",
+    "quote": "Earthly kings cannot command what belongs to God alone."
+  },
+  "04-24": {
+    "name": "St. Fidelis of Sigmaringen",
+    "rank": "Optional Memorial",
+    "patronage": "Lawyers and Capuchin Missionaries",
+    "quote": "Woe to me if I should prove myself a half-hearted soldier in the service of my thorn-crowned Captain."
+  },
+  "04-25": {
+    "name": "St. Mark the Evangelist",
+    "rank": "Feast",
+    "patronage": "Notaries, Venice, and Lions",
+    "quote": "The beginning of the gospel of Jesus Christ, the Son of God. (Mark 1:1)"
+  },
+  "04-26": {
+    "name": "Our Lady of Good Counsel",
+    "rank": "Optional Memorial",
+    "patronage": "Discernment and Guidance",
+    "quote": "Do whatever He tells you. (John 2:5)"
+  },
+  "04-27": {
+    "name": "St. Zita",
+    "rank": "Optional Memorial",
+    "patronage": "Domestic Workers, Waiters, and Lost Keys",
+    "quote": "A servant is not holy if she is not busy; laziness is the enemy of prayer."
+  },
+  "04-28": {
+    "name": "St. Peter Chanel & St. Louis de Montfort",
+    "rank": "Optional Memorial",
+    "patronage": "Oceania and Marian Devotion",
+    "quote": "To Jesus through Mary. — St. Louis de Montfort"
+  },
+  "04-29": {
+    "name": "St. Catherine of Siena",
+    "rank": "Memorial",
+    "patronage": "Europe, Italy, Nurses, and Fire Prevention",
+    "quote": "Be who God meant you to be and you will set the world on fire."
+  },
+  "04-30": {
+    "name": "St. Pius V",
+    "rank": "Optional Memorial",
+    "patronage": "Dominicans and Liturgical Renewal",
+    "quote": "A good shepherd prays without ceasing for the flock entrusted to him."
+  },
+  "05-01": {
+    "name": "St. Joseph the Worker",
+    "rank": "Optional Memorial",
+    "patronage": "Workers, Craftsmen, and Families",
+    "quote": "Whatever you do, do from the heart, as for the Lord and not for others. (Colossians 3:23)"
+  },
+  "05-02": {
+    "name": "St. Athanasius",
+    "rank": "Memorial",
+    "patronage": "Theologians and Defenders of the Creed",
+    "quote": "The Son of God became man so that we might become God."
+  },
+  "05-03": {
+    "name": "Sts. Philip and James, Apostles",
+    "rank": "Feast",
+    "patronage": "Hatters, Pastry Chefs, and Pharmacists",
+    "quote": "Master, show us the Father, and that will be enough for us. (John 14:8)"
+  },
+  "05-04": {
+    "name": "St. Florian",
+    "rank": "Optional Memorial",
+    "patronage": "Firefighters, Chimney Sweeps, and Against Floods",
+    "quote": "I am a soldier of Christ; I do not fear the flames."
+  },
+  "05-05": {
+    "name": "St. Hilary of Arles",
+    "rank": "Optional Memorial",
+    "patronage": "Bishops and Peacemakers",
+    "quote": "Let us correct with gentleness and love with constancy."
+  },
+  "05-06": {
+    "name": "Sts. Marian and James",
+    "rank": "Optional Memorial",
+    "patronage": "Deacons and Martyrs",
+    "quote": "Faithful in the smallest trial, crowned in the eternal kingdom."
+  },
+  "05-07": {
+    "name": "St. Rose Venerini",
+    "rank": "Optional Memorial",
+    "patronage": "Teachers of Young Women",
+    "quote": "I am so resigned to God's will that I care for nothing else."
+  },
+  "05-08": {
+    "name": "St. Peter of Tarentaise",
+    "rank": "Optional Memorial",
+    "patronage": "Peacemakers and Travelers",
+    "quote": "Charity builds bridges where pride builds walls."
+  },
+  "05-09": {
+    "name": "St. Pachomius",
+    "rank": "Optional Memorial",
+    "patronage": "Monastic Communities",
+    "quote": "Do not despise the weak; bear one another's burdens with patience."
+  },
+  "05-10": {
+    "name": "St. Damien de Veuster of Moloka'i",
+    "rank": "Optional Memorial",
+    "patronage": "Lepers, Outcasts, and Hawaii",
+    "quote": "I make myself a leper with the lepers to gain all to Jesus Christ."
+  },
+  "05-11": {
+    "name": "St. Ignatius of Laconi",
+    "rank": "Optional Memorial",
+    "patronage": "Beggars and Students",
+    "quote": "In humility and silence we find the peace of the Gospel."
+  },
+  "05-12": {
+    "name": "Sts. Nereus, Achilleus & St. Pancras",
+    "rank": "Optional Memorial",
+    "patronage": "Children, Jobs, and Against Cramps",
+    "quote": "Better to lay down the sword than to deny the Prince of Peace."
+  },
+  "05-13": {
+    "name": "Our Lady of Fatima",
+    "rank": "Optional Memorial",
+    "patronage": "Peace, Conversion, and Praying the Rosary",
+    "quote": "Pray the Rosary every day in order to obtain peace for the world."
+  },
+  "05-14": {
+    "name": "St. Matthias, Apostle",
+    "rank": "Feast",
+    "patronage": "Carpenters, Tailors, and Alcoholics",
+    "quote": "It was not you who chose me, but I who chose you and appointed you to go and bear fruit. (John 15:16)"
+  },
+  "05-15": {
+    "name": "St. Isidore the Farmer",
+    "rank": "Optional Memorial",
+    "patronage": "Farmers, Rural Communities, and Day Laborers",
+    "quote": "Prayer is never wasted time; God blesses the work of hands offered to Him."
+  },
+  "05-16": {
+    "name": "St. Margaret of Cortona",
+    "rank": "Optional Memorial",
+    "patronage": "Single Mothers, Penitents, and the Homeless",
+    "quote": "I seek nothing else but my Jesus, and I desire nothing else."
+  },
+  "05-17": {
+    "name": "St. Paschal Baylón",
+    "rank": "Optional Memorial",
+    "patronage": "Eucharistic Congresses, Cooks, and Shepherds",
+    "quote": "I am content to be the least in the house of the Lord."
+  },
+  "05-18": {
+    "name": "St. John I",
+    "rank": "Optional Memorial",
+    "patronage": "Prisoners and Travelers",
+    "quote": "Truth cannot be imprisoned, even when its servants are in chains."
+  },
+  "05-19": {
+    "name": "St. Ivo of Kermartin",
+    "rank": "Optional Memorial",
+    "patronage": "Lawyers, Judges, and Orphans",
+    "quote": "Defend the poor and plead the cause of the widow with integrity."
+  },
+  "05-20": {
+    "name": "St. Bernardine of Siena",
+    "rank": "Optional Memorial",
+    "patronage": "Advertisers, Public Relations, and Gambling Addicts",
+    "quote": "The Name of Jesus is the glory of preachers, because it causes His word to be announced and heard with splendor."
+  },
+  "05-21": {
+    "name": "St. Christopher Magallanes and Companions",
+    "rank": "Optional Memorial",
+    "patronage": "Mexico and Persecuted Priests",
+    "quote": "I die innocent, and I ask God that my blood may serve to unite my Mexican brethren."
+  },
+  "05-22": {
+    "name": "St. Rita of Cascia",
+    "rank": "Optional Memorial",
+    "patronage": "Impossible Causes, Abuse Victims, and Marriages",
+    "quote": "Nothing is impossible with God when we forgive and pray with perseverance."
+  },
+  "05-23": {
+    "name": "St. John Baptist de Rossi",
+    "rank": "Optional Memorial",
+    "patronage": "The Homeless and Epilepsy",
+    "quote": "Go out to the streets and find those whom no one else remembers."
+  },
+  "05-24": {
+    "name": "Mary, Help of Christians",
+    "rank": "Optional Memorial",
+    "patronage": "Families and the Church in Trial",
+    "quote": "My soul proclaims the greatness of the Lord; my spirit rejoices in God my savior. (Luke 1:46-47)"
+  },
+  "05-25": {
+    "name": "St. Bede the Venerable, St. Gregory VII & St. Mary Magdalene de' Pazzi",
+    "rank": "Optional Memorial",
+    "patronage": "Scholars, Historians, and Writers",
+    "quote": "I have always taken delight in learning, or teaching, or writing. — St. Bede the Venerable"
+  },
+  "05-26": {
+    "name": "St. Philip Neri",
+    "rank": "Memorial",
+    "patronage": "Rome, Joy, and Humorists",
+    "quote": "A joyful heart is more easily made perfect than a downcast one."
+  },
+  "05-27": {
+    "name": "St. Augustine of Canterbury",
+    "rank": "Optional Memorial",
+    "patronage": "England and Missionaries",
+    "quote": "Let the Gospel take root gently in every culture and every heart."
+  },
+  "05-28": {
+    "name": "St. Germain of Paris",
+    "rank": "Optional Memorial",
+    "patronage": "Prisoners and Music",
+    "quote": "Set the captive free by charity, and sing the mercies of the Lord."
+  },
+  "05-29": {
+    "name": "St. Paul VI",
+    "rank": "Optional Memorial",
+    "patronage": "Christian Unity and Dialogue",
+    "quote": "Modern man listens more willingly to witnesses than to teachers, and if he does listen to teachers, it is because they are witnesses."
+  },
+  "05-30": {
+    "name": "St. Joan of Arc",
+    "rank": "Optional Memorial",
+    "patronage": "France, Soldiers, and Courage",
+    "quote": "I am not afraid; I was born to do this."
+  },
+  "05-31": {
+    "name": "Visitation of the Blessed Virgin Mary",
+    "rank": "Feast",
+    "patronage": "Expectant Mothers and Hospitality",
+    "quote": "Blessed are you who believed that what was spoken to you by the Lord would be fulfilled. (Luke 1:45)"
+  },
+  "06-01": {
+    "name": "St. Justin Martyr",
+    "rank": "Memorial",
+    "patronage": "Philosophers and Apologists",
+    "quote": "You can kill us, but you cannot harm us."
+  },
+  "06-02": {
+    "name": "Sts. Marcellinus and Peter",
+    "rank": "Optional Memorial",
+    "patronage": "Sacristans and Roman Martyrs",
+    "quote": "We rejoice to give our lives for the Shepherd who gave His life for us."
+  },
+  "06-03": {
+    "name": "St. Charles Lwanga and Companions",
+    "rank": "Memorial",
+    "patronage": "African Youth and Converts",
+    "quote": "A well which has many sources never runs dry; when we are gone, others will come after us."
+  },
+  "06-04": {
+    "name": "St. Francis Caracciolo",
+    "rank": "Optional Memorial",
+    "patronage": "Italian Cooks and Adoration",
+    "quote": "The zeal of your house consumes me; let all our work be seasoned with prayer."
+  },
+  "06-05": {
+    "name": "St. Boniface",
+    "rank": "Memorial",
+    "patronage": "Germany, Brewers, and Missionaries",
+    "quote": "Let us stand fast in what is right, and prepare our souls for trial."
+  },
+  "06-06": {
+    "name": "St. Norbert",
+    "rank": "Optional Memorial",
+    "patronage": "Peace, Expectant Mothers, and Bohemia",
+    "quote": "Reconcile enemies and keep the Eucharist at the center of your life."
+  },
+  "06-07": {
+    "name": "Bl. Anne of St. Bartholomew",
+    "rank": "Optional Memorial",
+    "patronage": "Carmelite Nuns and Infirmarians",
+    "quote": "God asks for a willing heart more than great deeds."
+  },
+  "06-08": {
+    "name": "St. William of York",
+    "rank": "Optional Memorial",
+    "patronage": "York and Reconciliation",
+    "quote": "Forgive injuries swiftly and keep peace with all."
+  },
+  "06-09": {
+    "name": "St. Ephrem of Syria",
+    "rank": "Optional Memorial",
+    "patronage": "Spiritual Directors and Poets",
+    "quote": "Lord, grant me to see my own faults and not to judge my brother."
+  },
+  "06-10": {
+    "name": "St. Landericus (Landry) of Paris",
+    "rank": "Optional Memorial",
+    "patronage": "Hospitals and Care of the Poor",
+    "quote": "Even the sacred vessels belong to the poor when hunger strikes the city."
+  },
+  "06-11": {
+    "name": "St. Barnabas, Apostle",
+    "rank": "Memorial",
+    "patronage": "Cyprus, Peacemakers, and Against Hailstorms",
+    "quote": "He was a good man, filled with the Holy Spirit and faith. (Acts 11:24)"
+  },
+  "06-12": {
+    "name": "St. John of Sahagún",
+    "rank": "Optional Memorial",
+    "patronage": "Salamanca and Peacemakers",
+    "quote": "Blessed are those who lay down anger to restore friendship."
+  },
+  "06-13": {
+    "name": "St. Anthony of Padua",
+    "rank": "Memorial",
+    "patronage": "Lost Items, the Poor, and Travelers",
+    "quote": "Actions speak louder than words; let your words teach and your actions speak."
+  },
+  "06-14": {
+    "name": "St. Methodius I of Constantinople",
+    "rank": "Optional Memorial",
+    "patronage": "Sacred Art and Icons",
+    "quote": "Truth shines brightest when defended with patience and humility."
+  },
+  "06-15": {
+    "name": "St. Germaine Cousin",
+    "rank": "Optional Memorial",
+    "patronage": "Abuse Victims, Shepherdesses, and the Abandoned",
+    "quote": "Do not despise the lowly, for God chooses them to confound the proud."
+  },
+  "06-16": {
+    "name": "St. John Francis Regis",
+    "rank": "Optional Memorial",
+    "patronage": "Social Workers, Lace Makers, and Illegitimate Children",
+    "quote": "I have no greater joy than to bring one straying soul back to the Shepherd."
+  },
+  "06-17": {
+    "name": "St. Emily de Vialar",
+    "rank": "Optional Memorial",
+    "patronage": "Missionaries and Teachers",
+    "quote": "Be all for God and all for your neighbor."
+  },
+  "06-18": {
+    "name": "St. Gregory Barbarigo",
+    "rank": "Optional Memorial",
+    "patronage": "Seminarians and Education",
+    "quote": "Formation of the heart is the first duty of a pastor."
+  },
+  "06-19": {
+    "name": "St. Romuald",
+    "rank": "Optional Memorial",
+    "patronage": "Camaldolese Monks and Hermits",
+    "quote": "Sit in your cell as in paradise; put the whole world behind you and forget it."
+  },
+  "06-20": {
+    "name": "St. Silverius",
+    "rank": "Optional Memorial",
+    "patronage": "Exiles and Defenders of the Church",
+    "quote": "I would rather suffer exile than betray the truth entrusted to Peter."
+  },
+  "06-21": {
+    "name": "St. Aloysius Gonzaga",
+    "rank": "Memorial",
+    "patronage": "Youth, Students, and Caregivers",
+    "quote": "It is better to be a child of God than king of the whole world."
+  },
+  "06-22": {
+    "name": "St. Paulinus of Nola & Sts. John Fisher and Thomas More",
+    "rank": "Optional Memorial",
+    "patronage": "Politicians, Lawyers, and Bellringers",
+    "quote": "I die the King's good servant, but God's first. — St. Thomas More"
+  },
+  "06-23": {
+    "name": "St. Joseph Cafasso",
+    "rank": "Optional Memorial",
+    "patronage": "Prisoners and Confessors",
+    "quote": "We are born to love God and to help others reach heaven."
+  },
+  "06-24": {
+    "name": "Nativity of St. John the Baptist",
+    "rank": "Solemnity",
+    "patronage": "Baptism, Highways, and Tailors",
+    "quote": "He must increase; I must decrease. (John 3:30)"
+  },
+  "06-25": {
+    "name": "St. William of Vercelli",
+    "rank": "Optional Memorial",
+    "patronage": "Hermits and Travelers",
+    "quote": "Climb the mountain of prayer with perseverance."
+  },
+  "06-26": {
+    "name": "St. Josemaría Escrivá",
+    "rank": "Optional Memorial",
+    "patronage": "Everyday Work and Sanctification of Labor",
+    "quote": "Sanctify your work, sanctify yourself in your work, sanctify others through your work."
+  },
+  "06-27": {
+    "name": "St. Cyril of Alexandria",
+    "rank": "Optional Memorial",
+    "patronage": "Alexandria and Marian Doctrine",
+    "quote": "Through Mary, the Light of the world shone upon those sitting in darkness."
+  },
+  "06-28": {
+    "name": "St. Irenaeus",
+    "rank": "Memorial",
+    "patronage": "Church Unity and Apologists",
+    "quote": "The glory of God is man fully alive."
+  },
+  "06-29": {
+    "name": "Sts. Peter and Paul, Apostles",
+    "rank": "Solemnity",
+    "patronage": "Rome, Fishermen, Missionaries, and the Church",
+    "quote": "I have competed well; I have finished the race; I have kept the faith. (2 Timothy 4:7)"
+  },
+  "06-30": {
+    "name": "First Martyrs of the Holy Roman Church",
+    "rank": "Optional Memorial",
+    "patronage": "Rome and Persecuted Christians",
+    "quote": "The blood of the martyrs is the seed of the Church. — Tertullian"
+  },
+  "07-01": {
+    "name": "St. Junípero Serra",
+    "rank": "Optional Memorial",
+    "patronage": "California and Vocations",
+    "quote": "Always go forward and never turn back."
+  },
+  "07-02": {
+    "name": "St. Bernardino Realino",
+    "rank": "Optional Memorial",
+    "patronage": "Lecce and Pastors",
+    "quote": "Love God with simplicity and serve His people with tireless care."
+  },
+  "07-03": {
+    "name": "St. Thomas, Apostle",
+    "rank": "Feast",
+    "patronage": "Architects, Builders, India, and Doubters",
+    "quote": "My Lord and my God! (John 20:28)"
+  },
+  "07-04": {
+    "name": "St. Elizabeth of Portugal",
+    "rank": "Optional Memorial",
+    "patronage": "Peacemakers, Queens, and Victims of Jealousy",
+    "quote": "God made me queen so that I might serve others and reconcile those at war."
+  },
+  "07-05": {
+    "name": "St. Anthony Zaccaria & St. Elizabeth of Portugal",
+    "rank": "Optional Memorial",
+    "patronage": "Physicians and Eucharistic Devotion",
+    "quote": "Run like madmen toward God and toward your neighbor! — St. Anthony Zaccaria"
+  },
+  "07-06": {
+    "name": "St. Maria Goretti",
+    "rank": "Optional Memorial",
+    "patronage": "Youth, Purity, and Forgiveness",
+    "quote": "I forgive him and I want him to be with me in paradise."
+  },
+  "07-07": {
+    "name": "St. Willibald",
+    "rank": "Optional Memorial",
+    "patronage": "Pilgrims and Missionaries",
+    "quote": "Every journey taken for Christ leads home to heaven."
+  },
+  "07-08": {
+    "name": "Sts. Aquila and Priscilla",
+    "rank": "Optional Memorial",
+    "patronage": "Married Couples and Tentmakers",
+    "quote": "Make your home a domestic church where Christ is always welcome."
+  },
+  "07-09": {
+    "name": "St. Augustine Zhao Rong and Companions",
+    "rank": "Optional Memorial",
+    "patronage": "China and Persecuted Believers",
+    "quote": "Heaven is worth every earthly sacrifice."
+  },
+  "07-10": {
+    "name": "St. Veronica Giuliani",
+    "rank": "Optional Memorial",
+    "patronage": "Mystics and Poor Clares",
+    "quote": "Love is not loved; let us love Him all the more."
+  },
+  "07-11": {
+    "name": "St. Benedict of Nursia",
+    "rank": "Memorial",
+    "patronage": "Europe, Monks, Spelunkers, and Students",
+    "quote": "Pray and work (Ora et labora). Never despair of God's mercy."
+  },
+  "07-12": {
+    "name": "Sts. Louis and Zélie Martin",
+    "rank": "Optional Memorial",
+    "patronage": "Married Couples, Parents, and Watchmakers",
+    "quote": "The good God must be served first. — St. Louis Martin"
+  },
+  "07-13": {
+    "name": "St. Henry II",
+    "rank": "Optional Memorial",
+    "patronage": "The Childless, the Handicapped, and Oblates",
+    "quote": "A ruler is first a servant of the King of Kings."
+  },
+  "07-14": {
+    "name": "St. Kateri Tekakwitha",
+    "rank": "Memorial",
+    "patronage": "Ecology, Nature, and Native Americans",
+    "quote": "I am not my own; I have given myself to Jesus."
+  },
+  "07-15": {
+    "name": "St. Bonaventure",
+    "rank": "Memorial",
+    "patronage": "Theologians and Bowel Disorders",
+    "quote": "In our journey to God, love goes farther than intellect alone."
+  },
+  "07-16": {
+    "name": "Our Lady of Mount Carmel",
+    "rank": "Optional Memorial",
+    "patronage": "Carmelites and Wearers of the Brown Scapular",
+    "quote": "Whoever dies clothed in this scapular shall not suffer eternal fire."
+  },
+  "07-17": {
+    "name": "St. Alexius",
+    "rank": "Optional Memorial",
+    "patronage": "Beggars, Pilgrims, and Nurses",
+    "quote": "Hidden in humility, the soul rests secure in God."
+  },
+  "07-18": {
+    "name": "St. Camillus de Lellis",
+    "rank": "Optional Memorial",
+    "patronage": "Hospitals, Nurses, and the Sick",
+    "quote": "Put more heart in those hands."
+  },
+  "07-19": {
+    "name": "St. Macrina the Younger",
+    "rank": "Optional Memorial",
+    "patronage": "Monastic Women and Families",
+    "quote": "Keep your eyes fixed on the resurrection, where sorrow is turned to joy."
+  },
+  "07-20": {
+    "name": "St. Apollinaris",
+    "rank": "Optional Memorial",
+    "patronage": "Ravenna and Epilepsy",
+    "quote": "A faithful pastor stands firm for his flock in every storm."
+  },
+  "07-21": {
+    "name": "St. Lawrence of Brindisi",
+    "rank": "Optional Memorial",
+    "patronage": "Capuchin Preachers and Linguists",
+    "quote": "The Word of God is light to the mind and fire to the will."
+  },
+  "07-22": {
+    "name": "St. Mary Magdalene",
+    "rank": "Feast",
+    "patronage": "Penitent Sinners, Hairstylists, and Pharmacists",
+    "quote": "I have seen the Lord! (John 20:18)"
+  },
+  "07-23": {
+    "name": "St. Bridget of Sweden",
+    "rank": "Optional Memorial",
+    "patronage": "Europe and Widows",
+    "quote": "Lord, show me the way and make me ready to follow it."
+  },
+  "07-24": {
+    "name": "St. Sharbel Makhlūf",
+    "rank": "Optional Memorial",
+    "patronage": "Lebanon and Inner Peace",
+    "quote": "Do not walk in the world without prayer; prayer is the breath of the soul."
+  },
+  "07-25": {
+    "name": "St. James, Apostle",
+    "rank": "Feast",
+    "patronage": "Pilgrims, Spain, and Veterinarians",
+    "quote": "Can you drink the chalice that I am going to drink? They said to him, 'We can.' (Matthew 20:22)"
+  },
+  "07-26": {
+    "name": "Sts. Joachim and Anne",
+    "rank": "Memorial",
+    "patronage": "Grandparents, Parents, and Childless Couples",
+    "quote": "Blessed are those who wait upon the Lord with faith across the generations."
+  },
+  "07-27": {
+    "name": "St. Pantaleon",
+    "rank": "Optional Memorial",
+    "patronage": "Physicians and Lottery Players",
+    "quote": "Heal the body with medicine, and the soul with the love of Christ."
+  },
+  "07-28": {
+    "name": "St. Alphonsa of the Immaculate Conception",
+    "rank": "Optional Memorial",
+    "patronage": "India and the Chronically Ill",
+    "quote": "A grain of wheat must fall into the ground and die to bear much fruit."
+  },
+  "07-29": {
+    "name": "Sts. Martha, Mary, and Lazarus",
+    "rank": "Memorial",
+    "patronage": "Homemakers, Cooks, and Hospitality",
+    "quote": "Yes, Lord. I have come to believe that you are the Christ, the Son of God. — St. Martha (John 11:27)"
+  },
+  "07-30": {
+    "name": "St. Peter Chrysologus & Bl. Solanus Casey",
+    "rank": "Optional Memorial",
+    "patronage": "Preachers and Porters",
+    "quote": "Thank God ahead of time. — Bl. Solanus Casey"
+  },
+  "07-31": {
+    "name": "St. Ignatius of Loyola",
+    "rank": "Memorial",
+    "patronage": "Retreats, Soldiers, and Jesuits",
+    "quote": "Go forth and set the world on fire. Ad Majorem Dei Gloriam."
+  },
+  "08-01": {
+    "name": "St. Alphonsus Liguori",
+    "rank": "Memorial",
+    "patronage": "Confessors, Moral Theologians, and Arthritis",
+    "quote": "He who prays is certainly saved; he who does not pray is certainly damned."
+  },
+  "08-02": {
+    "name": "St. Eusebius of Vercelli & St. Peter Julian Eymard",
+    "rank": "Optional Memorial",
+    "patronage": "Eucharistic Adoration",
+    "quote": "The Eucharist is the supreme proof of the love of Jesus. — St. Peter Julian Eymard"
+  },
+  "08-03": {
+    "name": "St. Lydia Purpuraria",
+    "rank": "Optional Memorial",
+    "patronage": "Dyers and Hospitality",
+    "quote": "If you have judged me faithful to the Lord, come and stay at my house. (Acts 16:15)"
+  },
+  "08-04": {
+    "name": "St. John Vianney",
+    "rank": "Memorial",
+    "patronage": "Parish Priests",
+    "quote": "The priesthood is the love of the heart of Jesus."
+  },
+  "08-05": {
+    "name": "Dedication of the Basilica of St. Mary Major",
+    "rank": "Optional Memorial",
+    "patronage": "Rome and Marian Shrines",
+    "quote": "Hail, full of grace, the Lord is with you. (Luke 1:28)"
+  },
+  "08-06": {
+    "name": "Transfiguration of the Lord",
+    "rank": "Feast",
+    "patronage": "Mountaintop Prayer and Hope",
+    "quote": "This is my beloved Son, with whom I am well pleased; listen to him. (Matthew 17:5)"
+  },
+  "08-07": {
+    "name": "St. Sixtus II and Companions & St. Cajetan",
+    "rank": "Optional Memorial",
+    "patronage": "Job Seekers and the Unemployed",
+    "quote": "Seek first the kingdom of God and His righteousness, and all these things will be given you besides. — St. Cajetan"
+  },
+  "08-08": {
+    "name": "St. Dominic",
+    "rank": "Memorial",
+    "patronage": "Astronomers, Scientists, and Preachers",
+    "quote": "Arm yourself with prayer rather than a sword; wear humility rather than fine clothes."
+  },
+  "08-09": {
+    "name": "St. Teresa Benedicta of the Cross (Edith Stein)",
+    "rank": "Optional Memorial",
+    "patronage": "Europe, Converts, and Martyrs",
+    "quote": "Do not accept anything as the truth if it lacks love. And do not accept anything as love which lacks truth."
+  },
+  "08-10": {
+    "name": "St. Lawrence, Deacon and Martyr",
+    "rank": "Feast",
+    "patronage": "Deacons, Cooks, Librarians, and Comedians",
+    "quote": "Turn me over; I am done on this side!"
+  },
+  "08-11": {
+    "name": "St. Clare of Assisi",
+    "rank": "Memorial",
+    "patronage": "Television, Eye Disease, and Good Weather",
+    "quote": "Love God, serve God; everything is in that."
+  },
+  "08-12": {
+    "name": "St. Jane Frances de Chantal",
+    "rank": "Optional Memorial",
+    "patronage": "Forgotten People and Widows",
+    "quote": "Hold your eyes on God and leave the doing to Him."
+  },
+  "08-13": {
+    "name": "Sts. Pontian and Hippolytus",
+    "rank": "Optional Memorial",
+    "patronage": "Prisoners and Reconciliation",
+    "quote": "Reconciliation in Christ heals every division."
+  },
+  "08-14": {
+    "name": "St. Maximilian Kolbe",
+    "rank": "Memorial",
+    "patronage": "Drug Addicts, Prisoners, Journalists, and Amateur Radio",
+    "quote": "Hatred is not a creative force; only love is."
+  },
+  "08-15": {
+    "name": "The Assumption of the Blessed Virgin Mary",
+    "rank": "Solemnity",
+    "patronage": "France, Airmail, and Christian Hope",
+    "quote": "The Almighty has done great things for me, and holy is his Name. (Luke 1:49)"
+  },
+  "08-16": {
+    "name": "St. Stephen of Hungary & St. Roch",
+    "rank": "Optional Memorial",
+    "patronage": "Hungary, Dogs, and Against Plagues",
+    "quote": "Receive the stranger with kindness, for every nation belongs to God. — St. Stephen of Hungary"
+  },
+  "08-17": {
+    "name": "St. Joan of the Cross (Jeanne Delanoue)",
+    "rank": "Optional Memorial",
+    "patronage": "The Poor and Abandoned",
+    "quote": "God will always provide for those who care for His little ones."
+  },
+  "08-18": {
+    "name": "St. Helena",
+    "rank": "Optional Memorial",
+    "patronage": "Archaeologists, Converts, and Difficult Marriages",
+    "quote": "Seek the Cross of Christ above all earthly treasure."
+  },
+  "08-19": {
+    "name": "St. John Eudes",
+    "rank": "Optional Memorial",
+    "patronage": "Seminarians and Devotion to the Sacred Hearts",
+    "quote": "Christian life is a continuation and completion of the life of Jesus in us."
+  },
+  "08-20": {
+    "name": "St. Bernard of Clairvaux",
+    "rank": "Memorial",
+    "patronage": "Beekeepers, Candlemakers, and Cistercians",
+    "quote": "What we love we shall grow to resemble."
+  },
+  "08-21": {
+    "name": "St. Pius X",
+    "rank": "Memorial",
+    "patronage": "First Communicants and Pilgrims",
+    "quote": "Holy Communion is the shortest and safest way to Heaven."
+  },
+  "08-22": {
+    "name": "Queenship of the Blessed Virgin Mary",
+    "rank": "Memorial",
+    "patronage": "Peace and Marian Devotion",
+    "quote": "My kingdom is not of this world; Mary reigns by her humility and love."
+  },
+  "08-23": {
+    "name": "St. Rose of Lima",
+    "rank": "Optional Memorial",
+    "patronage": "Latin America, Gardeners, and Florists",
+    "quote": "Apart from the cross, there is no other ladder by which we may get to heaven."
+  },
+  "08-24": {
+    "name": "St. Bartholomew, Apostle",
+    "rank": "Feast",
+    "patronage": "Leatherworkers, Plasterers, and Armenia",
+    "quote": "Rabbi, you are the Son of God; you are the King of Israel. (John 1:49)"
+  },
+  "08-25": {
+    "name": "St. Louis IX of France & St. Joseph Calasanz",
+    "rank": "Optional Memorial",
+    "patronage": "Parents, Sculptors, and Catholic Schools",
+    "quote": "Have a heart that is gentle toward the poor and firm in justice. — St. Louis IX"
+  },
+  "08-26": {
+    "name": "St. Teresa of Jesus Jornet Ibars",
+    "rank": "Optional Memorial",
+    "patronage": "Care of the Elderly",
+    "quote": "Serve the elderly with the tenderness you would show to Christ."
+  },
+  "08-27": {
+    "name": "St. Monica",
+    "rank": "Memorial",
+    "patronage": "Mothers, Wives, and Difficult Marriages",
+    "quote": "Nothing is far from God."
+  },
+  "08-28": {
+    "name": "St. Augustine of Hippo",
+    "rank": "Memorial",
+    "patronage": "Brewers, Printers, and Theologians",
+    "quote": "You have made us for yourself, O Lord, and our hearts are restless until they rest in you."
+  },
+  "08-29": {
+    "name": "Passion of St. John the Baptist",
+    "rank": "Memorial",
+    "patronage": "Courage in Truth-Telling",
+    "quote": "Prepare the way of the Lord, make straight his paths. (Mark 1:3)"
+  },
+  "08-30": {
+    "name": "St. Jeanne Jugan",
+    "rank": "Optional Memorial",
+    "patronage": "Little Sisters of the Poor and the Elderly",
+    "quote": "Never forget that the poor are our Lord."
+  },
+  "08-31": {
+    "name": "St. Raymond Nonnatus",
+    "rank": "Optional Memorial",
+    "patronage": "Expectant Mothers, Midwives, and Unborn Children",
+    "quote": "Suffering for the freedom of others is the highest honor of a Christian."
+  },
+  "09-01": {
+    "name": "St. Giles",
+    "rank": "Optional Memorial",
+    "patronage": "Beggars, the Disabled, and Forests",
+    "quote": "Even the beasts of the forest know the gentleness of a heart at peace with God."
+  },
+  "09-02": {
+    "name": "Bl. John Francis Burté and Companions",
+    "rank": "Optional Memorial",
+    "patronage": "Persecuted Clergy",
+    "quote": "We remain faithful to the Church even unto death."
+  },
+  "09-03": {
+    "name": "St. Gregory the Great",
+    "rank": "Memorial",
+    "patronage": "Musicians, Singers, Students, and Teachers",
+    "quote": "The proof of love is in the works. Where love exists, it works great things."
+  },
+  "09-04": {
+    "name": "St. Rosalia",
+    "rank": "Optional Memorial",
+    "patronage": "Palermo and Against Plagues",
+    "quote": "I leave the vanity of the world for the love of my Lord Jesus Christ."
+  },
+  "09-05": {
+    "name": "St. Teresa of Calcutta (Mother Teresa)",
+    "rank": "Optional Memorial",
+    "patronage": "Missionaries of Charity and the Poorest of the Poor",
+    "quote": "Not all of us can do great things. But we can do small things with great love."
+  },
+  "09-06": {
+    "name": "St. Eleutherius of Spoleto",
+    "rank": "Optional Memorial",
+    "patronage": "Monastic Prayer",
+    "quote": "Persistent prayer moves the heart of God."
+  },
+  "09-07": {
+    "name": "St. Cloud (Clodoald)",
+    "rank": "Optional Memorial",
+    "patronage": "Nail Makers and Hermits",
+    "quote": "Better a quiet life with Christ than an earthly crown."
+  },
+  "09-08": {
+    "name": "The Nativity of the Blessed Virgin Mary",
+    "rank": "Feast",
+    "patronage": "Mothers and New Beginnings",
+    "quote": "Your birth, O Virgin Mother of God, proclaimed joy to the whole world."
+  },
+  "09-09": {
+    "name": "St. Peter Claver",
+    "rank": "Memorial",
+    "patronage": "Slaves, Colombia, and Race Relations",
+    "quote": "We must speak to them with our hands before we try to speak to them with our lips."
+  },
+  "09-10": {
+    "name": "St. Nicholas of Tolentino",
+    "rank": "Optional Memorial",
+    "patronage": "Souls in Purgatory and Mariners",
+    "quote": "Pray for the faithful departed, and charity will abound."
+  },
+  "09-11": {
+    "name": "Sts. Protus and Hyacinth",
+    "rank": "Optional Memorial",
+    "patronage": "Christian Steadfastness",
+    "quote": "Nothing can separate us from the love of Christ."
+  },
+  "09-12": {
+    "name": "Most Holy Name of Mary",
+    "rank": "Optional Memorial",
+    "patronage": "Reverence and Trust in Mary's Intercession",
+    "quote": "In dangers, in doubts, in difficulties, think of Mary, call upon Mary. — St. Bernard"
+  },
+  "09-13": {
+    "name": "St. John Chrysostom",
+    "rank": "Memorial",
+    "patronage": "Preachers, Orators, and Epilepsy",
+    "quote": "If you cannot find Christ in the beggar at the church door, you will not find Him in the chalice."
+  },
+  "09-14": {
+    "name": "The Exaltation of the Holy Cross",
+    "rank": "Feast",
+    "patronage": "Redemption and Christian Hope",
+    "quote": "We adore you, O Christ, and we praise you, because by your holy cross you have redeemed the world."
+  },
+  "09-15": {
+    "name": "Our Lady of Sorrows",
+    "rank": "Memorial",
+    "patronage": "The Grieving and Suffering",
+    "quote": "Standing by the cross of Jesus were his mother... (John 19:25)"
+  },
+  "09-16": {
+    "name": "Sts. Cornelius and Cyprian",
+    "rank": "Memorial",
+    "patronage": "Against Earaches and Church Unity",
+    "quote": "You cannot have God for your Father if you do not have the Church for your mother. — St. Cyprian"
+  },
+  "09-17": {
+    "name": "St. Robert Bellarmine & St. Hildegard of Bingen",
+    "rank": "Optional Memorial",
+    "patronage": "Catechists, Scientists, and Musicians",
+    "quote": "Creation is a symphony of the Holy Spirit. — St. Hildegard of Bingen"
+  },
+  "09-18": {
+    "name": "St. Joseph of Cupertino",
+    "rank": "Optional Memorial",
+    "patronage": "Students Taking Exams, Pilots, and Astronauts",
+    "quote": "Love God with all your heart, and He will lift you above every fear."
+  },
+  "09-19": {
+    "name": "St. Januarius",
+    "rank": "Optional Memorial",
+    "patronage": "Naples and Blood Banks",
+    "quote": "Faith is stronger than fire and enduring through every age."
+  },
+  "09-20": {
+    "name": "Sts. Andrew Kim Tae-gŏn, Paul Chŏng Ha-sang, and Companions",
+    "rank": "Memorial",
+    "patronage": "Korea and Lay Evangelists",
+    "quote": "If I had a thousand lives to give, I would give them all for Jesus Christ. — St. Andrew Kim Tae-gŏn"
+  },
+  "09-21": {
+    "name": "St. Matthew, Apostle and Evangelist",
+    "rank": "Feast",
+    "patronage": "Accountants, Bankers, and Tax Collectors",
+    "quote": "Jesus said to him, 'Follow me.' And he got up and followed him. (Matthew 9:9)"
+  },
+  "09-22": {
+    "name": "St. Maurice and Companions",
+    "rank": "Optional Memorial",
+    "patronage": "Soldiers, Alpine Troops, and Weavers",
+    "quote": "We are your soldiers, O Emperor, but first we are servants of God."
+  },
+  "09-23": {
+    "name": "St. Pius of Pietrelcina (Padre Pio)",
+    "rank": "Memorial",
+    "patronage": "Civil Defense Volunteers and Stress Relief",
+    "quote": "Pray, hope, and don't worry. Worry is useless."
+  },
+  "09-24": {
+    "name": "Our Lady of Walsingham / Our Lady of Mercy",
+    "rank": "Optional Memorial",
+    "patronage": "Captives and Pilgrims",
+    "quote": "Mercy triumphs over judgment when we turn to the Mother of God."
+  },
+  "09-25": {
+    "name": "St. Finbar of Cork",
+    "rank": "Optional Memorial",
+    "patronage": "Cork and Christian Education",
+    "quote": "Let knowledge and holiness grow together in every heart."
+  },
+  "09-26": {
+    "name": "Sts. Cosmas and Damian",
+    "rank": "Optional Memorial",
+    "patronage": "Physicians, Surgeons, Pharmacists, and Twins",
+    "quote": "Without cost you have received; without cost you are to give. (Matthew 10:8)"
+  },
+  "09-27": {
+    "name": "St. Vincent de Paul",
+    "rank": "Memorial",
+    "patronage": "Charitable Societies, Hospitals, and Volunteers",
+    "quote": "Charity is the cement which binds communities to God and persons to one another."
+  },
+  "09-28": {
+    "name": "St. Wenceslaus & St. Lawrence Ruiz and Companions",
+    "rank": "Optional Memorial",
+    "patronage": "Bohemia, the Philippines, and Brewers",
+    "quote": "Had I a thousand lives, all of them would I give to Him. — St. Lawrence Ruiz"
+  },
+  "09-29": {
+    "name": "Sts. Michael, Gabriel, and Raphael, Archangels",
+    "rank": "Feast",
+    "patronage": "Police Officers, Paramedics, Messengers, and Travelers",
+    "quote": "Who is like unto God? — Meaning of the name Michael"
+  },
+  "09-30": {
+    "name": "St. Jerome",
+    "rank": "Memorial",
+    "patronage": "Translators, Librarians, and Scripture Scholars",
+    "quote": "Ignorance of Scripture is ignorance of Christ."
+  },
+  "10-01": {
+    "name": "St. Thérèse of the Child Jesus (Lisieux)",
+    "rank": "Memorial",
+    "patronage": "Missions, Florists, Pilots, and Tuberculosis",
+    "quote": "I will spend my heaven doing good on earth. Miss no single opportunity of making some small sacrifice."
+  },
+  "10-02": {
+    "name": "The Holy Guardian Angels",
+    "rank": "Memorial",
+    "patronage": "Children and Protection on Journeys",
+    "quote": "For He commands His angels with regard to you, to guard you wherever you go. (Psalm 91:11)"
+  },
+  "10-03": {
+    "name": "St. Theodora Guérin",
+    "rank": "Optional Memorial",
+    "patronage": "Indiana and Catholic Educators",
+    "quote": "Put yourself gently into the hands of Providence."
+  },
+  "10-04": {
+    "name": "St. Francis of Assisi",
+    "rank": "Memorial",
+    "patronage": "Animals, Ecology, Italy, and Merchants",
+    "quote": "Start by doing what's necessary; then do what's possible; and suddenly you are doing the impossible."
+  },
+  "10-05": {
+    "name": "St. Faustina Kowalska & Bl. Francis Xavier Seelos",
+    "rank": "Optional Memorial",
+    "patronage": "Divine Mercy and the Dying",
+    "quote": "Jesus, I trust in You. — St. Faustina Kowalska"
+  },
+  "10-06": {
+    "name": "St. Bruno & Bl. Marie Rose Durocher",
+    "rank": "Optional Memorial",
+    "patronage": "Carthusians and Against Possession",
+    "quote": "O Goodness! What joy and exultation solitude and silence bring to those who love God. — St. Bruno"
+  },
+  "10-07": {
+    "name": "Our Lady of the Rosary",
+    "rank": "Memorial",
+    "patronage": "Peace and Praying the Rosary",
+    "quote": "The Rosary is the weapon for these times. — St. Padre Pio"
+  },
+  "10-08": {
+    "name": "St. Pelagia the Penitent",
+    "rank": "Optional Memorial",
+    "patronage": "Actresses and Penitents",
+    "quote": "No past sin is greater than the mercy of a loving Savior."
+  },
+  "10-09": {
+    "name": "St. Denis and Companions & St. John Leonardi",
+    "rank": "Optional Memorial",
+    "patronage": "France, Paris, and Pharmacists",
+    "quote": "Be steadfast in the faith, and carry the Gospel through every trial."
+  },
+  "10-10": {
+    "name": "St. Francis Borgia",
+    "rank": "Optional Memorial",
+    "patronage": "Earthquakes and Portugal",
+    "quote": "Never again will I serve a master who can die."
+  },
+  "10-11": {
+    "name": "St. John XXIII",
+    "rank": "Optional Memorial",
+    "patronage": "Papal Delegates and Christian Unity",
+    "quote": "Consult not your fears but your hopes and your dreams."
+  },
+  "10-12": {
+    "name": "St. Wilfrid of Ripon",
+    "rank": "Optional Memorial",
+    "patronage": "Cathedral Builders and Unity with Rome",
+    "quote": "Build the house of God in unity and truth."
+  },
+  "10-13": {
+    "name": "St. Edward the Confessor",
+    "rank": "Optional Memorial",
+    "patronage": "Kings, Difficult Marriages, and Separated Spouses",
+    "quote": "Weep not for me; I go from the land of the dying to the land of the living."
+  },
+  "10-14": {
+    "name": "St. Callistus I",
+    "rank": "Optional Memorial",
+    "patronage": "Cemetery Workers",
+    "quote": "The Church is a home of mercy for the repentant sinner."
+  },
+  "10-15": {
+    "name": "St. Teresa of Jesus (Avila)",
+    "rank": "Memorial",
+    "patronage": "Headaches, Lace Makers, and Spain",
+    "quote": "Let nothing disturb you, let nothing frighten you; all things are passing away: God never changes."
+  },
+  "10-16": {
+    "name": "St. Hedwig & St. Margaret Mary Alacoque",
+    "rank": "Optional Memorial",
+    "patronage": "Brides, Widows, and Devotion to the Sacred Heart",
+    "quote": "Behold this Heart which has so loved men that It has spared nothing. — Sacred Heart to St. Margaret Mary"
+  },
+  "10-17": {
+    "name": "St. Ignatius of Antioch",
+    "rank": "Memorial",
+    "patronage": "Church in the East and Throat Diseases",
+    "quote": "I am God's wheat, and I am ground by the teeth of wild beasts that I may be found pure bread of Christ."
+  },
+  "10-18": {
+    "name": "St. Luke, Evangelist",
+    "rank": "Feast",
+    "patronage": "Physicians, Surgeons, Artists, and Brewers",
+    "quote": "Be merciful, just as also your Father is merciful. (Luke 6:36)"
+  },
+  "10-19": {
+    "name": "Sts. John de Brébeuf, Isaac Jogues, and Companions",
+    "rank": "Memorial",
+    "patronage": "North America and Canada",
+    "quote": "I will not flee; I will stay with my flock to the end. — St. John de Brébeuf"
+  },
+  "10-20": {
+    "name": "St. Paul of the Cross",
+    "rank": "Optional Memorial",
+    "patronage": "Passionists and Those Suffering Grief",
+    "quote": "The Passion of Jesus is the greatest and most stupendous work of Divine Love."
+  },
+  "10-21": {
+    "name": "St. Hilarion",
+    "rank": "Optional Memorial",
+    "patronage": "Hermits",
+    "quote": "Go forth, my soul! What do you fear? Seventy years you have served Christ, and are you afraid of death?"
+  },
+  "10-22": {
+    "name": "St. John Paul II",
+    "rank": "Optional Memorial",
+    "patronage": "World Youth Day and Families",
+    "quote": "Do not be afraid. Open wide the doors for Christ!"
+  },
+  "10-23": {
+    "name": "St. John of Capistrano",
+    "rank": "Optional Memorial",
+    "patronage": "Judges and Military Chaplains",
+    "quote": "Those who are called to the table of the Lord must glow with the charity they have received."
+  },
+  "10-24": {
+    "name": "St. Anthony Mary Claret",
+    "rank": "Optional Memorial",
+    "patronage": "Weavers, Textile Merchants, and Catholic Press",
+    "quote": "The love of Christ impels us to bring the Gospel to every soul."
+  },
+  "10-25": {
+    "name": "Sts. Crispin and Crispinian",
+    "rank": "Optional Memorial",
+    "patronage": "Shoemakers, Cobblers, and Leatherworkers",
+    "quote": "Work honestly with your hands so you may have something to share with the poor."
+  },
+  "10-26": {
+    "name": "St. Cedd",
+    "rank": "Optional Memorial",
+    "patronage": "Missionaries in England",
+    "quote": "Establish houses of prayer where peace and learning abide."
+  },
+  "10-27": {
+    "name": "St. Frumentius",
+    "rank": "Optional Memorial",
+    "patronage": "Ethiopia and Evangelization",
+    "quote": "The Gospel takes root wherever faithful witnesses plant it with love."
+  },
+  "10-28": {
+    "name": "Sts. Simon and Jude, Apostles",
+    "rank": "Feast",
+    "patronage": "Lost Causes and Desperate Situations",
+    "quote": "Build yourselves up in your most holy faith; pray in the Holy Spirit. (Jude 1:20)"
+  },
+  "10-29": {
+    "name": "St. Narcissus of Jerusalem",
+    "rank": "Optional Memorial",
+    "patronage": "Jerusalem and Patience Under Slander",
+    "quote": "God defends the innocent in His own good time."
+  },
+  "10-30": {
+    "name": "St. Alphonsus Rodriguez",
+    "rank": "Optional Memorial",
+    "patronage": "Porters and Doorkeepers",
+    "quote": "I go to open the door to Christ every time a guest knocks."
+  },
+  "10-31": {
+    "name": "St. Wolfgang of Regensburg",
+    "rank": "Optional Memorial",
+    "patronage": "Woodworkers and Stroke Victims",
+    "quote": "Be generous to the poor and steadfast in prayer."
+  },
+  "11-01": {
+    "name": "All Saints",
+    "rank": "Solemnity",
+    "patronage": "The Communion of Saints and Every Believer",
+    "quote": "Blessed are the pure of heart, for they shall see God. (Matthew 5:8)"
+  },
+  "11-02": {
+    "name": "All Souls' Day (Commemoration of All the Faithful Departed)",
+    "rank": "Feast",
+    "patronage": "Souls in Purgatory and the Grieving",
+    "quote": "Eternal rest grant unto them, O Lord, and let perpetual light shine upon them."
+  },
+  "11-03": {
+    "name": "St. Martin de Porres",
+    "rank": "Optional Memorial",
+    "patronage": "Mixed-Race People, Barbers, Innkeepers, and Social Justice",
+    "quote": "Everything, even sweeping, scraping vegetables, weeding a garden and waiting on the sick could be a prayer, if it were offered to God."
+  },
+  "11-04": {
+    "name": "St. Charles Borromeo",
+    "rank": "Memorial",
+    "patronage": "Bishops, Seminarians, and Catechists",
+    "quote": "Be sure that you first preach by the way you live."
+  },
+  "11-05": {
+    "name": "Sts. Elizabeth and Zechariah",
+    "rank": "Optional Memorial",
+    "patronage": "Expectant Parents and Older Couples",
+    "quote": "Blessed is the Lord, the God of Israel, for he has visited and brought redemption to his people. (Luke 1:68)"
+  },
+  "11-06": {
+    "name": "St. Leonard of Noblac",
+    "rank": "Optional Memorial",
+    "patronage": "Prisoners, Coal Miners, and Pregnant Women",
+    "quote": "Visit the prisoner and bring the light of Christ's mercy."
+  },
+  "11-07": {
+    "name": "St. Willibrord",
+    "rank": "Optional Memorial",
+    "patronage": "The Netherlands, Luxembourg, and Epilepsy",
+    "quote": "In God's service, no distance is too far and no labor is in vain."
+  },
+  "11-08": {
+    "name": "Bl. John Duns Scotus",
+    "rank": "Optional Memorial",
+    "patronage": "Theologians and Franciscans",
+    "quote": "God loves without any necessity, out of pure and infinite generosity."
+  },
+  "11-09": {
+    "name": "Dedication of the Lateran Basilica",
+    "rank": "Feast",
+    "patronage": "The Mother Church of Rome and the World",
+    "quote": "I saw water flowing from the right side of the temple, alleluia! (Ezekiel 47:1)"
+  },
+  "11-10": {
+    "name": "St. Leo the Great",
+    "rank": "Memorial",
+    "patronage": "Confessors, Musicians, and Church Unity",
+    "quote": "Christian, recognize your dignity!"
+  },
+  "11-11": {
+    "name": "St. Martin of Tours",
+    "rank": "Memorial",
+    "patronage": "Soldiers, Tailors, Winemakers, and Beggars",
+    "quote": "Lord, if your people still need me, I do not refuse the work."
+  },
+  "11-12": {
+    "name": "St. Josaphat",
+    "rank": "Memorial",
+    "patronage": "Ukraine and Christian Reunion",
+    "quote": "Grant that all may be one, O Lord, as You and the Father are one."
+  },
+  "11-13": {
+    "name": "St. Frances Xavier Cabrini",
+    "rank": "Memorial",
+    "patronage": "Immigrants, Hospital Administrators, and Impossible Causes",
+    "quote": "I can do all things in Him who strengthens me."
+  },
+  "11-14": {
+    "name": "St. Lawrence O'Toole",
+    "rank": "Optional Memorial",
+    "patronage": "Dublin and Peacemakers",
+    "quote": "Peace is forged through prayer, fasting, and fearless charity."
+  },
+  "11-15": {
+    "name": "St. Albert the Great",
+    "rank": "Optional Memorial",
+    "patronage": "Scientists, Medical Technicians, and Philosophers",
+    "quote": "The greater and more persistent your confidence in God, the more abundantly you will receive what you ask."
+  },
+  "11-16": {
+    "name": "St. Margaret of Scotland & St. Gertrude the Great",
+    "rank": "Optional Memorial",
+    "patronage": "Scotland, Large Families, and Souls in Purgatory",
+    "quote": "Give your heart to the poor, and your home will be blessed. — St. Margaret of Scotland"
+  },
+  "11-17": {
+    "name": "St. Elizabeth of Hungary",
+    "rank": "Memorial",
+    "patronage": "Bakers, Charities, and the Homeless",
+    "quote": "How could I bear a crown of gold when the Lord bears a crown of thorns?"
+  },
+  "11-18": {
+    "name": "Dedication of the Basilicas of Sts. Peter and Paul & St. Rose Philippine Duchesne",
+    "rank": "Optional Memorial",
+    "patronage": "Perseverance in Prayer and Frontier Missionaries",
+    "quote": "We cultivate a very small field for Christ, but we love it, knowing that God does not require great achievements but a heart that holds back nothing. — St. Rose Philippine Duchesne"
+  },
+  "11-19": {
+    "name": "St. Mechtilde of Hackeborn",
+    "rank": "Optional Memorial",
+    "patronage": "Liturgical Singers and Mystics",
+    "quote": "Let every breath be a hymn of praise to the Sacred Heart."
+  },
+  "11-20": {
+    "name": "St. Edmund the Martyr",
+    "rank": "Optional Memorial",
+    "patronage": "East Anglia and Torture Victims",
+    "quote": "I will never surrender my faith in Christ to save my earthly crown."
+  },
+  "11-21": {
+    "name": "Presentation of the Blessed Virgin Mary",
+    "rank": "Memorial",
+    "patronage": "Contemplatives and Consecrated Virgins",
+    "quote": "Here I am, Lord; I come to do your will. (Hebrews 10:7)"
+  },
+  "11-22": {
+    "name": "St. Cecilia",
+    "rank": "Memorial",
+    "patronage": "Musicians, Singers, and Poets",
+    "quote": "Sing to the Lord a new song, both with your voice and with your life."
+  },
+  "11-23": {
+    "name": "St. Clement I, St. Columban & Bl. Miguel Pro",
+    "rank": "Optional Memorial",
+    "patronage": "Mariners, Motorcyclists, and Religious Freedom",
+    "quote": "Viva Cristo Rey! (Long live Christ the King!) — Bl. Miguel Pro"
+  },
+  "11-24": {
+    "name": "St. Andrew Dũng-Lạc and Companions",
+    "rank": "Memorial",
+    "patronage": "Vietnam and Persecuted Christians",
+    "quote": "The cross of Christ is our only boast and our surest path to glory."
+  },
+  "11-25": {
+    "name": "St. Catherine of Alexandria",
+    "rank": "Optional Memorial",
+    "patronage": "Philosophers, Students, and Librarians",
+    "quote": "Wisdom and courage are gifts from the Father of Lights."
+  },
+  "11-26": {
+    "name": "St. Leonard of Port Maurice",
+    "rank": "Optional Memorial",
+    "patronage": "Parish Missions and Stations of the Cross",
+    "quote": "Walk the Way of the Cross daily in your heart."
+  },
+  "11-27": {
+    "name": "St. Fergal (Virgil) of Salzburg",
+    "rank": "Optional Memorial",
+    "patronage": "Salzburg and Scholars",
+    "quote": "Faith and reason both come from the same Creator."
+  },
+  "11-28": {
+    "name": "St. Catherine Labouré",
+    "rank": "Optional Memorial",
+    "patronage": "The Elderly and Wearers of the Miraculous Medal",
+    "quote": "O Mary, conceived without sin, pray for us who have recourse to thee."
+  },
+  "11-29": {
+    "name": "St. Saturninus of Toulouse",
+    "rank": "Optional Memorial",
+    "patronage": "Toulouse and Early Missionaries",
+    "quote": "Nothing can silence the witness of a faithful bishop."
+  },
+  "11-30": {
+    "name": "St. Andrew, Apostle",
+    "rank": "Feast",
+    "patronage": "Scotland, Fishermen, and Singers",
+    "quote": "We have found the Messiah! (John 1:41)"
+  },
+  "12-01": {
+    "name": "St. Edmund Campion",
+    "rank": "Optional Memorial",
+    "patronage": "England and Jesuits",
+    "quote": "The expense is reckoned, the enterprise is begun; it is of God, it cannot be withstood."
+  },
+  "12-02": {
+    "name": "St. Bibiana (Vivian)",
+    "rank": "Optional Memorial",
+    "patronage": "Epilepsy, Single Laywomen, and Headaches",
+    "quote": "Steadfast in purity and faith, no threat can shake a soul anchored in Christ."
+  },
+  "12-03": {
+    "name": "St. Francis Xavier",
+    "rank": "Memorial",
+    "patronage": "Foreign Missions, Navigators, and India",
+    "quote": "Tell the students to give up their small ambitions and come eastward to preach the Gospel of Christ."
+  },
+  "12-04": {
+    "name": "St. John Damascene & St. Barbara",
+    "rank": "Optional Memorial",
+    "patronage": "Iconographers, Miners, Artillerymen, and Against Lightning",
+    "quote": "I do not worship matter; I worship the Creator of matter, who became matter for my sake. — St. John Damascene"
+  },
+  "12-05": {
+    "name": "St. Sabas",
+    "rank": "Optional Memorial",
+    "patronage": "Monastics in the Holy Land",
+    "quote": "Silence and humility guard the treasure of prayer."
+  },
+  "12-06": {
+    "name": "St. Nicholas of Myra",
+    "rank": "Optional Memorial",
+    "patronage": "Children, Sailors, Merchants, and the Poor",
+    "quote": "The giver of every good and perfect gift delights in secret generosity."
+  },
+  "12-07": {
+    "name": "St. Ambrose",
+    "rank": "Memorial",
+    "patronage": "Beekeepers, Candlemakers, and Milan",
+    "quote": "No duty is more urgent than that of returning thanks."
+  },
+  "12-08": {
+    "name": "The Immaculate Conception of the Blessed Virgin Mary",
+    "rank": "Solemnity",
+    "patronage": "The United States of America",
+    "quote": "Behold, I am the handmaid of the Lord. May it be done to me according to your word. (Luke 1:38)"
+  },
+  "12-09": {
+    "name": "St. Juan Diego Cuauhtlatoatzin",
+    "rank": "Optional Memorial",
+    "patronage": "Indigenous Peoples and Pilgrims",
+    "quote": "Am I not here, I who am your Mother? — Our Lady of Guadalupe to St. Juan Diego"
+  },
+  "12-10": {
+    "name": "Our Lady of Loreto",
+    "rank": "Optional Memorial",
+    "patronage": "Aviators, Pilots, and Builders",
+    "quote": "The Word became flesh and made his dwelling among us. (John 1:14)"
+  },
+  "12-11": {
+    "name": "St. Damasus I",
+    "rank": "Optional Memorial",
+    "patronage": "Archaeologists and Scripture Scholars",
+    "quote": "Guard the tombs of the martyrs and the purity of Sacred Scripture."
+  },
+  "12-12": {
+    "name": "Our Lady of Guadalupe",
+    "rank": "Feast",
+    "patronage": "The Americas and the Unborn",
+    "quote": "Let not your heart be disturbed. Do not fear any sickness or anguish. Are you not under my shadow and protection?"
+  },
+  "12-13": {
+    "name": "St. Lucy",
+    "rank": "Memorial",
+    "patronage": "The Blind, Eye Disorders, and Writers",
+    "quote": "Those who live purely and devoutly are temples of the Holy Spirit."
+  },
+  "12-14": {
+    "name": "St. John of the Cross",
+    "rank": "Memorial",
+    "patronage": "Contemplatives, Mystics, and Spanish Poets",
+    "quote": "In the evening of life, we will be judged on love alone."
+  },
+  "12-15": {
+    "name": "St. Virginia Centurione Bracelli",
+    "rank": "Optional Memorial",
+    "patronage": "Widows and Care of the Poor",
+    "quote": "Charity sees the face of Christ in every suffering neighbor."
+  },
+  "12-16": {
+    "name": "St. Adelaide of Italy",
+    "rank": "Optional Memorial",
+    "patronage": "Abuse Victims, Empresses, and Second Marriages",
+    "quote": "Forgiveness is the true crown of a Christian heart."
+  },
+  "12-17": {
+    "name": "St. Olympias",
+    "rank": "Optional Memorial",
+    "patronage": "Widows and Deaconesses",
+    "quote": "Use earthly wealth to feed the hungry and console the afflicted."
+  },
+  "12-18": {
+    "name": "St. Malachy (or Advent O Antiphon: O Adonai)",
+    "rank": "Optional Memorial",
+    "patronage": "Clergy and Advent Expectation",
+    "quote": "O Adonai and Leader of the House of Israel, come and redeem us with an outstretched arm!"
+  },
+  "12-19": {
+    "name": "Bl. Urban V",
+    "rank": "Optional Memorial",
+    "patronage": "Universities and Church Reform",
+    "quote": "Seek simplicity of life and fidelity to the Gospel."
+  },
+  "12-20": {
+    "name": "St. Dominic of Silos",
+    "rank": "Optional Memorial",
+    "patronage": "Pregnant Women and Prisoners",
+    "quote": "Trust in the Lord of Advent, who comes to set the captives free."
+  },
+  "12-21": {
+    "name": "St. Peter Canisius",
+    "rank": "Optional Memorial",
+    "patronage": "Catholic Press and Germany",
+    "quote": "If you have too much to do, with God's help you will find time to do it all."
+  },
+  "12-22": {
+    "name": "St. Chaeremon and Companions",
+    "rank": "Optional Memorial",
+    "patronage": "Persecuted Christians",
+    "quote": "Come, Lord Jesus, and be our strength in every trial."
+  },
+  "12-23": {
+    "name": "St. John of Kanty",
+    "rank": "Optional Memorial",
+    "patronage": "Poland, Lithuania, and Teachers",
+    "quote": "Fight all error, but do it with good humor, patience, kindness, and love."
+  },
+  "12-24": {
+    "name": "Sts. Adam and Eve (Vigil of Christmas)",
+    "rank": "Optional Memorial",
+    "patronage": "Tailors and Humanity Restored in Christ",
+    "quote": "Today you will know that the Lord will come and save us, and in the morning you will see his glory."
+  },
+  "12-25": {
+    "name": "The Nativity of the Lord (Christmas)",
+    "rank": "Solemnity",
+    "patronage": "The Universal Church and Christian Joy",
+    "quote": "For today in the city of David a savior has been born for you who is Christ and Lord. (Luke 2:11)"
+  },
+  "12-26": {
+    "name": "St. Stephen, the First Martyr",
+    "rank": "Feast",
+    "patronage": "Deacons, Altar Servers, and Stonemasons",
+    "quote": "Lord, do not hold this sin against them. (Acts 7:60)"
+  },
+  "12-27": {
+    "name": "St. John, Apostle and Evangelist",
+    "rank": "Feast",
+    "patronage": "Love, Loyalty, Friendships, and Authors",
+    "quote": "God is love, and whoever remains in love remains in God and God in him. (1 John 4:16)"
+  },
+  "12-28": {
+    "name": "The Holy Innocents, Martyrs",
+    "rank": "Feast",
+    "patronage": "Babies, Unborn Children, and Choirboys",
+    "quote": "Let the children come to me, and do not prevent them; for the kingdom of heaven belongs to such as these. (Matthew 19:14)"
+  },
+  "12-29": {
+    "name": "St. Thomas Becket",
+    "rank": "Optional Memorial",
+    "patronage": "Secular Clergy and Religious Freedom",
+    "quote": "For the name of Jesus and the protection of the Church, I am ready to embrace death."
+  },
+  "12-30": {
+    "name": "St. Egwin of Worcester",
+    "rank": "Optional Memorial",
+    "patronage": "Orphans and Widows",
+    "quote": "Care for the widow and the orphan as Christ Himself commanded."
+  },
+  "12-31": {
+    "name": "St. Sylvester I",
+    "rank": "Optional Memorial",
+    "patronage": "New Year's Eve and Peace",
+    "quote": "Give thanks to the Lord as the year closes, for His mercy endures forever."
+  }
+}
