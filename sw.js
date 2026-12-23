@@ -1,4 +1,4 @@
-const CACHE_NAME = 'order-of-trailblazers-v8';
+const CACHE_NAME = 'order-of-trailblazers-v9';
 
 const APP_SHELL_URLS = [
   './',
