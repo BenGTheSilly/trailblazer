@@ -1686,6 +1686,15 @@
     els.offlineBadge.hidden = navigator.onLine;
   }
 
+  function updateStandaloneInstallButton() {
+    const isInstalledApp =
+      Boolean(window.navigator.standalone) ||
+      Boolean(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+    if (els.installHelpBtn) {
+      els.installHelpBtn.hidden = isInstalledApp;
+    }
+  }
+
   function fillCurrentGps(latInput, lngInput, btn) {
     if (!('geolocation' in navigator)) {
       btn.textContent = 'GPS Unavailable';
@@ -2558,6 +2567,15 @@
 
     window.addEventListener('online', updateOfflineStatus);
     window.addEventListener('offline', updateOfflineStatus);
+
+    if (window.matchMedia) {
+      const standaloneMq = window.matchMedia('(display-mode: standalone)');
+      if (standaloneMq.addEventListener) {
+        standaloneMq.addEventListener('change', updateStandaloneInstallButton);
+      } else if (standaloneMq.addListener) {
+        standaloneMq.addListener(updateStandaloneInstallButton);
+      }
+    }
   }
 
   function registerServiceWorker() {
@@ -2571,6 +2589,7 @@
   }
 
   updateOfflineStatus();
+  updateStandaloneInstallButton();
   syncHubCollapse();
   bindEvents();
   registerServiceWorker();
