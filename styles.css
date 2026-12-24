@@ -92,12 +92,23 @@ a {
   justify-content: center;
   width: 44px;
   height: 44px;
+  padding: 0;
   border-radius: 10px;
   background-color: var(--bg-canvas);
   border: 2px solid var(--bg-elevated);
   box-shadow: 0 2px 6px rgba(58, 34, 24, 0.25);
   overflow: hidden;
   flex-shrink: 0;
+}
+
+.brand-icon--btn {
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.brand-icon--btn:hover {
+  transform: scale(1.06);
+  border-color: var(--accent-yellow);
 }
 
 .brand-logo {
@@ -1532,6 +1543,221 @@ a {
   font-size: 0.86rem;
   font-weight: 600;
   text-align: center;
+}
+
+/* Infinite 3rd-Person Trad Climbing Game */
+.modal-backdrop--game {
+  z-index: 65;
+}
+
+.modal-sheet--game {
+  max-width: 560px;
+}
+
+.game-header-stats {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.game-modal-body {
+  gap: 10px;
+  padding: 12px 14px 16px;
+}
+
+.knot-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.knot-intro {
+  margin: 0;
+  font-size: 0.88rem;
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-warm);
+  border-left: 4px solid var(--accent-orange);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+}
+
+.knot-canvas {
+  width: 100%;
+  max-width: 420px;
+  height: 190px;
+  align-self: center;
+  background-color: var(--bg-canvas);
+  border: 2px solid var(--border-warm);
+  border-radius: var(--radius-md);
+  display: block;
+}
+
+.knot-steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+@media (min-width: 480px) {
+  .knot-steps {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.knot-step-btn.is-done {
+  background-color: var(--accent-terracotta);
+  border-color: var(--accent-terracotta-dark);
+  color: var(--bg-elevated);
+}
+
+.knot-step-btn:disabled,
+#start-climb-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.climb-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.climb-hud {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+}
+
+.stamina-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hud-label {
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--accent-terracotta-dark);
+}
+
+.stamina-bar {
+  flex: 1;
+  height: 12px;
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--text-espresso);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.stamina-fill {
+  height: 100%;
+  width: 100%;
+  background-color: var(--accent-orange);
+  transition: width 0.15s ease, background-color 0.15s ease;
+}
+
+.stamina-fill.is-low {
+  background-color: var(--accent-terracotta);
+}
+
+.hud-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hud-pill {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-warm);
+}
+
+.game-status-msg {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-terracotta-dark);
+  min-height: 1.2em;
+}
+
+.climb-canvas-wrap {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 2px solid var(--text-espresso);
+  background-color: var(--bg-canvas);
+}
+
+.climb-canvas {
+  width: 100%;
+  height: 330px;
+  display: block;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.game-over-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(58, 34, 24, 0.84);
+  color: var(--bg-elevated);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  text-align: center;
+}
+
+.game-over-overlay h3 {
+  margin: 0;
+  font-size: 1.35rem;
+  color: var(--accent-yellow);
+}
+
+.game-over-overlay p {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.game-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.limb-selector {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.controls-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.gear-actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+@media (min-width: 480px) {
+  .gear-actions {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 
 /* Modals / Drawers */

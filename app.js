@@ -1019,6 +1019,7 @@
     if (modalEl === els.routeModal) {
       state.activeRoute = null;
     }
+    const climbGameEl = document.getElementById('climb-game-modal');
     if (
       els.cragModal.hidden &&
       els.installModal.hidden &&
@@ -1026,7 +1027,8 @@
       els.photoLightbox.hidden &&
       els.addCragModal.hidden &&
       els.addRouteModal.hidden &&
-      els.customParishModal.hidden
+      els.customParishModal.hidden &&
+      (!climbGameEl || climbGameEl.hidden)
     ) {
       document.body.style.overflow = '';
     }

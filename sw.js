@@ -1,10 +1,11 @@
-const CACHE_NAME = 'order-of-trailblazers-v10';
+const CACHE_NAME = 'order-of-trailblazers-v11';
 
 const APP_SHELL_URLS = [
   './',
   './index.html',
-  './styles.css?v=10',
-  './app.js?v=10',
+  './styles.css?v=11',
+  './app.js?v=11',
+  './game.js?v=11',
   './manifest.json?v=8',
   './assets/leaflet/leaflet.css?v=6',
   './assets/leaflet/leaflet.js?v=6',
@@ -57,6 +58,7 @@ self.addEventListener('fetch', (event) => {
     url.pathname.endsWith('/index.html') ||
     url.pathname.endsWith('/styles.css') ||
     url.pathname.endsWith('/app.js') ||
+    url.pathname.endsWith('/game.js') ||
     url.pathname.endsWith('/manifest.json') ||
     url.pathname.endsWith('/data/pa_crags.json') ||
     url.pathname.endsWith('/data/saints_calendar.json') ||
