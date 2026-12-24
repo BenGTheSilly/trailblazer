@@ -2,38 +2,54 @@
   'use strict';
 
   const BEST_HEIGHT_KEY = 'oot_climb_best_ft';
+  const MAX_ARM_REACH = 76;
+  const MAX_LEG_REACH = 84;
+  const CRACK_REACH_RADIUS = 88;
+
   const PALETTE = {
     canvas: '#F3E5D0',
     surface: '#E8D2B5',
     elevated: '#FAF0E1',
     espresso: '#3A2218',
+    hairDark: '#26140D',
+    skin: '#D99B72',
+    skinShadow: '#C48157',
     orange: '#D96B27',
     orangeDark: '#BF5617',
     terracotta: '#B83A24',
     terracottaDark: '#8F2817',
     yellow: '#EAB308',
-    pantsShade: '#D6BA94'
+    pantsShade: '#D6BA94',
+    rockFacetA: '#EAD6BA',
+    rockFacetB: '#DFC5A3',
+    rockShadow: 'rgba(58, 34, 24, 0.16)'
   };
 
   const HOLD_TYPES = {
-    Jug: { drain: 3, recover: 3, color: PALETTE.orange, label: 'Jug' },
-    Crimp: { drain: 11, recover: 0, color: PALETTE.terracotta, label: 'Crimp' },
-    Pinch: { drain: 9, recover: 0, color: PALETTE.orangeDark, label: 'Pinch' },
-    Sloper: { drain: 13, recover: 0, color: PALETTE.surface, label: 'Sloper' },
-    Pocket: { drain: 8, recover: 0, color: PALETTE.espresso, label: 'Pocket' },
-    Foothold: { drain: 2, recover: 1, color: PALETTE.pantsShade, label: 'Foothold' }
+    Jug: { drain: 2.5, recover: 3.5, color: PALETTE.orange, label: 'Jug' },
+    Crimp: { drain: 10.5, recover: 0, color: PALETTE.terracotta, label: 'Crimp' },
+    Pinch: { drain: 8.5, recover: 0, color: PALETTE.orangeDark, label: 'Pinch' },
+    Sloper: { drain: 12.5, recover: 0, color: PALETTE.surface, label: 'Sloper' },
+    Pocket: { drain: 7.5, recover: 0, color: PALETTE.espresso, label: 'Pocket' },
+    Foothold: { drain: 1.5, recover: 1.2, color: PALETTE.pantsShade, label: 'Foothold' }
   };
 
   const els = {
     openBtn: document.getElementById('open-climb-game-btn'),
     modal: document.getElementById('climb-game-modal'),
-    closeBtn: document.getElementById('close-climb-game-modal'),
+    pauseBtn: document.getElementById('climb-pause-btn'),
+    pauseOverlay: document.getElementById('climb-pause-overlay'),
+    pauseResumeBtn: document.getElementById('pause-resume-btn'),
+    pauseRestartBtn: document.getElementById('pause-restart-btn'),
+    pauseExitBtn: document.getElementById('pause-exit-btn'),
     heightFt: document.getElementById('game-height-ft'),
     bestFt: document.getElementById('game-best-ft'),
 
     knotStage: document.getElementById('game-knot-stage'),
+    knotPrompt: document.getElementById('knot-stage-prompt'),
+    knotPills: Array.from(document.querySelectorAll('[data-step-pill]')),
     knotCanvas: document.getElementById('knot-canvas'),
-    knotStepBtns: Array.from(document.querySelectorAll('.knot-step-btn')),
+    knotResetBtn: document.getElementById('knot-reset-btn'),
     startClimbBtn: document.getElementById('start-climb-btn'),
 
     climbStage: document.getElementById('game-climb-stage'),
@@ -58,10 +74,25 @@
   const sharkLogo = new Image();
   sharkLogo.src = './assets/shark-face-boulder.png?v=5';
 
+  /* ---------------- Multi-Touch Knot Mini-Game State ---------------- */
+  const knot = {
+    step: 1,
+    width: 360,
+    height: 220,
+    leftGrip: { x: 115, y: 115, r: 22 },
+    rightGrip: { x: 265, y: 115, r: 22 },
+    pointers: new Map(), // pointerId -> 'left' | 'right'
+    harnessUpperHit: false,
+    harnessLowerHit: false,
+    cinchProgress: 0
+  };
+
+  /* ---------------- 3rd-Person Climb State ---------------- */
   const game = {
-    knotStep: 0,
     running: false,
+    paused: false,
     rafId: null,
+    lastFrameMs: 0,
     bestFt: loadBestHeight(),
     heightFt: 0,
     stamina: 100,
@@ -73,6 +104,8 @@
     maxGenY: 0,
     holds: [],
     cracks: [],
+    facets: [],
+    speckles: [],
     placedGear: [],
     lastClippedY: 0,
     whipper: null,
@@ -84,7 +117,7 @@
       rf: { x: 198, y: 45, holdId: null }
     },
     width: 360,
-    height: 330
+    height: 360
   };
 
   function loadBestHeight() {
@@ -104,158 +137,343 @@
     }
   }
 
-  /* ---------------- Stage 1: Figure-8 Follow-Through Knot ---------------- */
+  /* ---------------- 2-Bone Inverse Kinematics ---------------- */
+  function solve2BoneIK(rx, ry, tx, ty, len1, len2, bendDir) {
+    const dx = tx - rx;
+    const dy = ty - ry;
+    const rawDist = Math.hypot(dx, dy) || 0.001;
+    const maxReach = (len1 + len2) * 0.98;
+    const minReach = Math.abs(len1 - len2) + 2;
+    const dist = Math.max(minReach, Math.min(maxReach, rawDist));
+
+    const clampedTx = rx + (dx / rawDist) * dist;
+    const clampedTy = ry + (dy / rawDist) * dist;
+
+    const cosAngle = Math.max(-1, Math.min(1, (len1 * len1 + dist * dist - len2 * len2) / (2 * len1 * dist)));
+    const baseAngle = Math.atan2(clampedTy - ry, clampedTx - rx);
+    const offsetAngle = Math.acos(cosAngle) * (bendDir >= 0 ? 1 : -1);
+
+    const jointX = rx + Math.cos(baseAngle + offsetAngle) * len1;
+    const jointY = ry + Math.sin(baseAngle + offsetAngle) * len1;
+
+    return { jointX, jointY, endX: clampedTx, endY: clampedTy };
+  }
+
+  /* ---------------- Stage 1: Two-Thumb Figure-8 Knot ---------------- */
+  function syncKnotUi() {
+    const prompts = {
+      1: '<strong>Step 1/4 — Form Figure-8 Twist:</strong> Drag the <strong>Right Grip</strong> around the <strong>Left Grip</strong> into the yellow twist gate.',
+      2: '<strong>Step 2/4 — Thread Harness:</strong> Drag the <strong>Right Tail</strong> through both the upper &amp; lower terracotta harness loops.',
+      3: '<strong>Step 3/4 — Follow-Through Retrace:</strong> Trace the <strong>Right Tail</strong> back through the Figure-8 loop gate.',
+      4: '<strong>Step 4/4 — Two-Thumb Pull Tight:</strong> Hold &amp; pull <strong>Left</strong> and <strong>Right</strong> grips apart simultaneously to cinch!',
+      5: '<strong>Figure-8 Dressed &amp; Checked!</strong> Tap <strong>Start Climbing!</strong> below.'
+    };
+    els.knotPrompt.innerHTML = prompts[knot.step] || prompts[1];
+    els.startClimbBtn.disabled = knot.step < 5;
+
+    for (const pill of els.knotPills) {
+      const s = parseInt(pill.dataset.stepPill, 10);
+      pill.classList.toggle('is-done', s < knot.step);
+      pill.classList.toggle('is-active', s === knot.step);
+    }
+  }
+
   function resetKnotStage() {
-    game.knotStep = 0;
     game.running = false;
+    game.paused = false;
     if (game.rafId) {
       cancelAnimationFrame(game.rafId);
       game.rafId = null;
     }
+
+    const rect = els.knotCanvas.getBoundingClientRect();
+    knot.width = Math.max(300, Math.round(rect.width || 360));
+    knot.height = Math.max(180, Math.round(rect.height || 220));
+    knot.step = 1;
+    knot.pointers.clear();
+    knot.harnessUpperHit = false;
+    knot.harnessLowerHit = false;
+    knot.cinchProgress = 0;
+
+    const midY = knot.height * 0.54;
+    knot.leftGrip = { x: knot.width * 0.36, y: midY, r: 22 };
+    knot.rightGrip = { x: knot.width * 0.74, y: midY, r: 22 };
+
     els.knotStage.hidden = false;
     els.climbStage.hidden = true;
-    els.startClimbBtn.disabled = true;
+    els.pauseOverlay.hidden = true;
 
-    for (const btn of els.knotStepBtns) {
-      const step = parseInt(btn.dataset.knotStep, 10);
-      btn.classList.remove('is-done');
-      btn.disabled = step !== 1;
-    }
-
+    syncKnotUi();
     drawKnotCanvas();
+  }
+
+  function getKnotTargets() {
+    const w = knot.width;
+    const h = knot.height;
+    return {
+      twistGate: { x: w * 0.38, y: h * 0.28, r: 24 },
+      harnessUpper: { x: w * 0.16, y: h * 0.36, r: 22 },
+      harnessLower: { x: w * 0.16, y: h * 0.68, r: 22 },
+      retraceGate: { x: w * 0.54, y: h * 0.52, r: 24 }
+    };
+  }
+
+  function evaluateKnotStep() {
+    const t = getKnotTargets();
+    const rg = knot.rightGrip;
+    const lg = knot.leftGrip;
+
+    if (knot.step === 1) {
+      if (Math.hypot(rg.x - t.twistGate.x, rg.y - t.twistGate.y) < t.twistGate.r + 8) {
+        knot.step = 2;
+        syncKnotUi();
+      }
+    } else if (knot.step === 2) {
+      if (Math.hypot(rg.x - t.harnessUpper.x, rg.y - t.harnessUpper.y) < t.harnessUpper.r + 8) {
+        knot.harnessUpperHit = true;
+      }
+      if (Math.hypot(rg.x - t.harnessLower.x, rg.y - t.harnessLower.y) < t.harnessLower.r + 8) {
+        knot.harnessLowerHit = true;
+      }
+      if (knot.harnessUpperHit && knot.harnessLowerHit) {
+        knot.step = 3;
+        syncKnotUi();
+      }
+    } else if (knot.step === 3) {
+      if (Math.hypot(rg.x - t.retraceGate.x, rg.y - t.retraceGate.y) < t.retraceGate.r + 8) {
+        knot.step = 4;
+        syncKnotUi();
+      }
+    } else if (knot.step === 4) {
+      const separation = rg.x - lg.x;
+      const minCinch = knot.width * 0.56;
+      knot.cinchProgress = Math.max(0, Math.min(1, (separation - knot.width * 0.28) / (minCinch - knot.width * 0.28)));
+      if (separation >= minCinch && lg.x <= knot.width * 0.28 && rg.x >= knot.width * 0.72) {
+        knot.step = 5;
+        knot.cinchProgress = 1;
+        syncKnotUi();
+      }
+    }
   }
 
   function drawKnotCanvas() {
     const canvas = els.knotCanvas;
-    const ctx = canvas.getContext('2d');
-    const w = canvas.width;
-    const h = canvas.height;
+    const dpr = window.devicePixelRatio || 1;
+    const w = knot.width;
+    const h = knot.height;
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+    }
 
-    ctx.clearRect(0, 0, w, h);
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
     ctx.fillStyle = PALETTE.canvas;
     ctx.fillRect(0, 0, w, h);
 
-    // Draw Terracotta Harness tie-in points (left side)
+    // Subtle rock mat texture
+    ctx.strokeStyle = 'rgba(58, 34, 24, 0.08)';
+    ctx.lineWidth = 1;
+    for (let y = 24; y < h; y += 28) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(w, y);
+      ctx.stroke();
+    }
+
+    const t = getKnotTargets();
+
+    // Terracotta Harness Tie-In Loops (left)
     ctx.save();
-    ctx.strokeStyle = PALETTE.terracotta;
-    ctx.lineWidth = 14;
+    ctx.strokeStyle = PALETTE.espresso;
+    ctx.lineWidth = 15;
     ctx.lineCap = 'round';
     ctx.beginPath();
-    ctx.moveTo(45, 55);
-    ctx.quadraticCurveTo(92, 100, 45, 145);
+    ctx.moveTo(w * 0.07, h * 0.25);
+    ctx.quadraticCurveTo(w * 0.23, h * 0.52, w * 0.07, h * 0.79);
     ctx.stroke();
 
-    ctx.strokeStyle = PALETTE.espresso;
-    ctx.lineWidth = 2;
+    ctx.strokeStyle = PALETTE.terracotta;
+    ctx.lineWidth = 10;
     ctx.stroke();
 
-    // Belay loop
-    ctx.strokeStyle = PALETTE.terracottaDark;
-    ctx.lineWidth = 8;
-    ctx.beginPath();
-    ctx.moveTo(74, 86);
-    ctx.lineTo(74, 114);
-    ctx.stroke();
-
-    ctx.fillStyle = PALETTE.espresso;
-    ctx.font = 'bold 11px sans-serif';
-    ctx.fillText('HARNESS', 18, 175);
+    // Upper & Lower tie-in targets
+    if (knot.step === 2) {
+      for (const [hit, pt] of [[knot.harnessUpperHit, t.harnessUpper], [knot.harnessLowerHit, t.harnessLower]]) {
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+        ctx.strokeStyle = hit ? PALETTE.terracotta : PALETTE.yellow;
+        ctx.lineWidth = 3;
+        ctx.setLineDash([5, 4]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    }
     ctx.restore();
 
-    const step = game.knotStep;
-
-    // Step 1+: Figure-8 bight in burnt orange
-    if (step >= 1) {
-      ctx.save();
-      ctx.strokeStyle = PALETTE.espresso;
-      ctx.lineWidth = 12;
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-
-      const drawFig8 = (offset) => {
-        ctx.beginPath();
-        ctx.moveTo(335, 130 + offset);
-        ctx.bezierCurveTo(280, 130 + offset, 240, 62 + offset, 195, 68 + offset);
-        ctx.bezierCurveTo(155, 73 + offset, 160, 130 + offset, 200, 128 + offset);
-        ctx.bezierCurveTo(240, 125 + offset, 238, 65 + offset, 180, 72 + offset);
-        ctx.stroke();
-      };
-
-      drawFig8(0);
-      ctx.strokeStyle = PALETTE.orange;
-      ctx.lineWidth = 8;
-      drawFig8(0);
-      ctx.restore();
-    }
-
-    // Step 2+: Thread through harness tie-in loop
-    if (step >= 2) {
-      ctx.save();
-      ctx.strokeStyle = PALETTE.espresso;
-      ctx.lineWidth = 12;
-      ctx.lineCap = 'round';
+    // Step target gates
+    ctx.save();
+    if (knot.step === 1) {
       ctx.beginPath();
-      ctx.moveTo(180, 72);
-      ctx.bezierCurveTo(120, 65, 62, 85, 68, 102);
-      ctx.bezierCurveTo(72, 118, 125, 122, 175, 116);
-      ctx.stroke();
-
-      ctx.strokeStyle = PALETTE.orange;
-      ctx.lineWidth = 8;
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    // Step 3+: Follow-through retrace
-    if (step >= 3) {
-      ctx.save();
-      ctx.strokeStyle = PALETTE.espresso;
-      ctx.lineWidth = 11;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(175, 116);
-      ctx.bezierCurveTo(215, 112, 230, 82, 198, 80);
-      ctx.bezierCurveTo(170, 80, 174, 140, 222, 140);
-      ctx.bezierCurveTo(268, 140, 295, 146, 326, 152);
-      ctx.stroke();
-
-      ctx.strokeStyle = PALETTE.orangeDark;
-      ctx.lineWidth = 7;
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    // Step 4: Dress & Check Knot (sparing yellow safety highlight)
-    if (step >= 4) {
-      ctx.save();
+      ctx.arc(t.twistGate.x, t.twistGate.y, t.twistGate.r, 0, Math.PI * 2);
       ctx.strokeStyle = PALETTE.yellow;
       ctx.lineWidth = 3;
-      ctx.setLineDash([5, 4]);
-      ctx.strokeRect(148, 54, 112, 102);
-      ctx.setLineDash([]);
-
+      ctx.setLineDash([6, 4]);
+      ctx.stroke();
+      ctx.fillStyle = PALETTE.espresso;
+      ctx.font = 'bold 11px sans-serif';
+      ctx.fillText('TWIST GATE', t.twistGate.x - 32, t.twistGate.y - 28);
+    } else if (knot.step === 3) {
+      ctx.beginPath();
+      ctx.arc(t.retraceGate.x, t.retraceGate.y, t.retraceGate.r, 0, Math.PI * 2);
+      ctx.strokeStyle = PALETTE.yellow;
+      ctx.lineWidth = 3;
+      ctx.setLineDash([6, 4]);
+      ctx.stroke();
+      ctx.fillStyle = PALETTE.espresso;
+      ctx.font = 'bold 11px sans-serif';
+      ctx.fillText('RETRACE', t.retraceGate.x - 24, t.retraceGate.y - 28);
+    } else if (knot.step === 4) {
       ctx.fillStyle = PALETTE.terracottaDark;
       ctx.font = 'bold 12px sans-serif';
-      ctx.fillText('DRESSED & CHECKED (5 PAIRS + TAIL)', 115, 30);
-      ctx.restore();
-    } else {
+      ctx.fillText('<< PULL LEFT', w * 0.08, h * 0.16);
+      ctx.fillText('PULL RIGHT >>', w * 0.68, h * 0.16);
+    }
+    ctx.restore();
+
+    // Live Spline Rope following Left & Right Grips
+    const lg = knot.leftGrip;
+    const rg = knot.rightGrip;
+
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    const drawRopeSpline = () => {
+      ctx.beginPath();
+      ctx.moveTo(w * 0.94, h * 0.84);
+      ctx.quadraticCurveTo(w * 0.72, h * 0.86, lg.x + 20, lg.y + 18);
+      if (knot.step >= 2) {
+        // Figure-8 loop formed
+        ctx.bezierCurveTo(lg.x - 24, lg.y + 22, lg.x - 26, lg.y - 34, lg.x + 12, lg.y - 26);
+        ctx.bezierCurveTo(lg.x + 36, lg.y - 18, lg.x + 18, lg.y + 24, lg.x, lg.y);
+      } else {
+        ctx.lineTo(lg.x, lg.y);
+      }
+      ctx.bezierCurveTo(
+        (lg.x + rg.x) * 0.5,
+        Math.min(lg.y, rg.y) - 34,
+        (lg.x + rg.x) * 0.5,
+        Math.max(lg.y, rg.y) + 26,
+        rg.x,
+        rg.y
+      );
+      ctx.stroke();
+    };
+
+    ctx.strokeStyle = PALETTE.espresso;
+    ctx.lineWidth = 13;
+    drawRopeSpline();
+
+    ctx.strokeStyle = PALETTE.orange;
+    ctx.lineWidth = 9;
+    drawRopeSpline();
+    ctx.restore();
+
+    // Draw Left & Right Thumb Grips
+    for (const [key, grip, label] of [
+      ['left', lg, 'L'],
+      ['right', rg, 'R']
+    ]) {
+      const held = Array.from(knot.pointers.values()).includes(key);
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(grip.x, grip.y, grip.r, 0, Math.PI * 2);
+      ctx.fillStyle = held ? PALETTE.yellow : PALETTE.elevated;
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = key === 'left' ? PALETTE.terracotta : PALETTE.orangeDark;
+      ctx.stroke();
+
       ctx.fillStyle = PALETTE.espresso;
-      ctx.font = 'bold 12px sans-serif';
-      const prompts = [
-        'Step 1: Form Figure-8 Bight',
-        'Step 2: Thread through Harness Tie-In',
-        'Step 3: Follow-Through Retrace',
-        'Step 4: Dress & Check Knot'
-      ];
-      ctx.fillText(prompts[step] || '', 115, 30);
+      ctx.font = 'bold 13px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, grip.x, grip.y);
+      ctx.restore();
+    }
+
+    if (knot.step === 5) {
+      ctx.save();
+      ctx.fillStyle = PALETTE.terracottaDark;
+      ctx.font = 'bold 13px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('KNOT CINCHED & READY', w / 2, 24);
+      ctx.restore();
     }
   }
 
-  /* ---------------- Stage 2: Procedural Cliff & Trad Climb ---------------- */
+  function handleKnotPointerDown(event) {
+    event.preventDefault();
+    const rect = els.knotCanvas.getBoundingClientRect();
+    const px = event.clientX - rect.left;
+    const py = event.clientY - rect.top;
+
+    const dL = Math.hypot(px - knot.leftGrip.x, py - knot.leftGrip.y);
+    const dR = Math.hypot(px - knot.rightGrip.x, py - knot.rightGrip.y);
+
+    let target = null;
+    if (dL <= knot.leftGrip.r + 18 && dL <= dR) {
+      target = 'left';
+    } else if (dR <= knot.rightGrip.r + 18) {
+      target = 'right';
+    }
+
+    if (target) {
+      knot.pointers.set(event.pointerId, target);
+      try {
+        els.knotCanvas.setPointerCapture(event.pointerId);
+      } catch {
+        // ignore
+      }
+      drawKnotCanvas();
+    }
+  }
+
+  function handleKnotPointerMove(event) {
+    const target = knot.pointers.get(event.pointerId);
+    if (!target) return;
+    event.preventDefault();
+
+    const rect = els.knotCanvas.getBoundingClientRect();
+    const px = Math.max(24, Math.min(knot.width - 24, event.clientX - rect.left));
+    const py = Math.max(24, Math.min(knot.height - 24, event.clientY - rect.top));
+
+    if (target === 'left') {
+      knot.leftGrip.x = px;
+      knot.leftGrip.y = py;
+    } else {
+      knot.rightGrip.x = px;
+      knot.rightGrip.y = py;
+    }
+
+    evaluateKnotStep();
+    drawKnotCanvas();
+  }
+
+  function handleKnotPointerUp(event) {
+    if (knot.pointers.has(event.pointerId)) {
+      knot.pointers.delete(event.pointerId);
+      drawKnotCanvas();
+    }
+  }
+
+  /* ---------------- Stage 2: Procedural Rock & Trad Climb ---------------- */
   function initClimbWorld() {
     const rect = els.climbCanvas.getBoundingClientRect();
     game.width = Math.max(300, Math.round(rect.width || 360));
-    game.height = 330;
+    game.height = Math.max(240, Math.round(rect.height || 360));
 
     game.heightFt = 0;
     game.stamina = 100;
@@ -266,14 +484,16 @@
     game.maxGenY = 0;
     game.holds = [];
     game.cracks = [];
+    game.facets = [];
+    game.speckles = [];
     game.placedGear = [];
     game.lastClippedY = 0;
     game.whipper = null;
     game.gameOver = false;
+    game.paused = false;
 
     const midX = game.width / 2;
 
-    // Starting stance holds
     const startHolds = [
       { id: 'h-start-lf', x: midX - 24, y: 42, type: 'Foothold' },
       { id: 'h-start-rf', x: midX + 24, y: 42, type: 'Foothold' },
@@ -289,9 +509,10 @@
       rh: { x: startHolds[3].x, y: startHolds[3].y, holdId: startHolds[3].id }
     };
 
-    generateCliffUpTo(900);
+    generateCliffUpTo(1000);
     els.gameOverOverlay.hidden = true;
-    els.statusMsg.textContent = 'Tap any reachable hold to climb! Place Nuts/Cams in cracks & clip Quickdraws.';
+    els.pauseOverlay.hidden = true;
+    els.statusMsg.textContent = 'Tap any reachable hold to move. Move next to a crack to place Nuts/Cams!';
     updateHud();
   }
 
@@ -302,29 +523,53 @@
 
     let y = Math.max(155, game.maxGenY + 42);
     while (y <= targetY) {
+      // Polygonal rock facets for textured sandstone/diabase wall
+      const fx = Math.random() * game.width;
+      const fw = 55 + Math.random() * 75;
+      const fh = 48 + Math.random() * 52;
+      game.facets.push({
+        pts: [
+          { x: fx, y: y - fh * 0.4 },
+          { x: fx + fw * 0.65, y: y - fh * 0.5 },
+          { x: fx + fw, y: y + fh * 0.3 },
+          { x: fx + fw * 0.3, y: y + fh * 0.55 },
+          { x: fx - fw * 0.2, y: y + fh * 0.15 }
+        ],
+        shade: Math.random() < 0.5 ? PALETTE.rockFacetA : PALETTE.rockFacetB,
+        overhang: Math.random() < 0.3
+      });
+
+      for (let s = 0; s < 4; s++) {
+        game.speckles.push({
+          x: Math.random() * game.width,
+          y: y + (Math.random() * 44 - 22),
+          r: 1 + Math.random() * 1.6
+        });
+      }
+
       const count = 2 + Math.floor(Math.random() * 2);
       for (let i = 0; i < count; i++) {
         const x = padX + Math.random() * usableW;
-        const jitterY = y + (Math.random() * 24 - 12);
+        const jitterY = y + (Math.random() * 22 - 11);
         const type = holdKeys[Math.floor(Math.random() * holdKeys.length)];
         game.holds.push({
           id: `h-${Math.round(jitterY)}-${Math.round(x)}-${game.holds.length}`,
           x,
           y: jitterY,
-          type
+          type,
+          chalked: Math.random() < 0.72
         });
       }
 
-      // Procedural Nut or Cam crack every ~95px
-      if (Math.random() < 0.58) {
+      if (Math.random() < 0.6) {
         const crackType = Math.random() < 0.5 ? 'Nut Crack' : 'Cam Crack';
-        const cx = padX + 20 + Math.random() * (usableW - 40);
+        const cx = padX + 22 + Math.random() * (usableW - 44);
         game.cracks.push({
           id: `c-${Math.round(y)}-${game.cracks.length}`,
           x: cx,
-          y: y + 10,
+          y: y + 12,
           type: crackType,
-          len: 36 + Math.random() * 18
+          len: 38 + Math.random() * 18
         });
       }
 
@@ -341,12 +586,57 @@
     return { x, y };
   }
 
+  function findNearbyCrack(crackType) {
+    const waist = getWaistPos();
+    return game.cracks.find(
+      (c) =>
+        c.type === crackType &&
+        Math.hypot(c.x - waist.x, c.y - (waist.y + 18)) <= CRACK_REACH_RADIUS &&
+        !game.placedGear.some((g) => g.crackId === c.id)
+    );
+  }
+
+  function findNearbyUnclippedGear() {
+    const waist = getWaistPos();
+    return game.placedGear.find(
+      (g) => !g.clipped && Math.hypot(g.x - waist.x, g.y - (waist.y + 18)) <= CRACK_REACH_RADIUS + 12
+    );
+  }
+
+  function updateGearButtons() {
+    const nearNut = findNearbyCrack('Nut Crack');
+    const nearCam = findNearbyCrack('Cam Crack');
+    const nearUnclipped = findNearbyUnclippedGear();
+
+    if (game.nuts <= 0) {
+      els.placeNutBtn.disabled = true;
+      els.placeNutBtn.textContent = 'No Nuts Left';
+    } else if (!nearNut) {
+      els.placeNutBtn.disabled = true;
+      els.placeNutBtn.textContent = 'Move next to crack';
+    } else {
+      els.placeNutBtn.disabled = false;
+      els.placeNutBtn.textContent = 'Place Nut';
+    }
+
+    if (game.cams <= 0) {
+      els.placeCamBtn.disabled = true;
+      els.placeCamBtn.textContent = 'No Cams Left';
+    } else if (!nearCam) {
+      els.placeCamBtn.disabled = true;
+      els.placeCamBtn.textContent = 'Move next to crack';
+    } else {
+      els.placeCamBtn.disabled = false;
+      els.placeCamBtn.textContent = 'Place Cam';
+    }
+
+    els.clipDrawBtn.disabled = game.draws <= 0 || !nearUnclipped;
+  }
+
   function updateHud() {
     const waist = getWaistPos();
     const currentFt = Math.max(0, Math.round((waist.y - 80) / 14));
-    if (currentFt > game.heightFt) {
-      game.heightFt = currentFt;
-    }
+    if (currentFt > game.heightFt) game.heightFt = currentFt;
     if (game.heightFt > game.bestFt) {
       game.bestFt = game.heightFt;
       saveBestHeight(game.bestFt);
@@ -362,6 +652,8 @@
     const pct = Math.max(0, Math.min(100, Math.round(game.stamina)));
     els.staminaFill.style.width = `${pct}%`;
     els.staminaFill.classList.toggle('is-low', pct <= 30);
+
+    updateGearButtons();
   }
 
   function triggerWhipper(reason) {
@@ -392,7 +684,6 @@
       return;
     }
 
-    // Caught on gear! Reposition climber near catch height
     const catchY = w.targetY;
     const midX = game.width / 2;
     game.limbs.lf = { x: midX - 20, y: Math.max(20, catchY - 35), holdId: null };
@@ -418,7 +709,7 @@
   }
 
   function handleCanvasTap(clientX, clientY) {
-    if (game.gameOver || game.whipper) return;
+    if (game.gameOver || game.whipper || game.paused) return;
 
     const rect = els.climbCanvas.getBoundingClientRect();
     const sx = clientX - rect.left;
@@ -439,9 +730,13 @@
 
     const limbKey = pickLimbForHold(bestHold);
     const waist = getWaistPos();
-    const reach = Math.hypot(bestHold.x - waist.x, bestHold.y - waist.y);
-    if (reach > 125) {
-      els.statusMsg.textContent = 'Hold out of reach! Move feet or other hand up first.';
+    const isFoot = limbKey === 'lf' || limbKey === 'rf';
+    const rootX = waist.x + (limbKey.endsWith('l') || limbKey === 'lf' || limbKey === 'lh' ? (limbKey.startsWith('l') ? -12 : 12) : 0);
+    const rootY = isFoot ? waist.y - 12 : waist.y + 18;
+    const maxLimbReach = isFoot ? MAX_LEG_REACH : MAX_ARM_REACH;
+
+    if (Math.hypot(bestHold.x - rootX, bestHold.y - rootY) > maxLimbReach + 18) {
+      els.statusMsg.textContent = 'Too far to reach! Move your feet or opposite hand closer first.';
       return;
     }
 
@@ -464,28 +759,15 @@
   }
 
   function placeProtection(gearKind) {
-    if (game.gameOver || game.whipper) return;
-    if (gearKind === 'Nut' && game.nuts <= 0) {
-      els.statusMsg.textContent = 'Out of Nuts!';
-      return;
-    }
-    if (gearKind === 'Cam' && game.cams <= 0) {
-      els.statusMsg.textContent = 'Out of Cams!';
-      return;
-    }
+    if (game.gameOver || game.whipper || game.paused) return;
+    if (gearKind === 'Nut' && game.nuts <= 0) return;
+    if (gearKind === 'Cam' && game.cams <= 0) return;
 
-    const waist = getWaistPos();
     const targetCrackType = gearKind === 'Nut' ? 'Nut Crack' : 'Cam Crack';
-
-    const nearby = game.cracks.find(
-      (c) =>
-        c.type === targetCrackType &&
-        Math.hypot(c.x - waist.x, c.y - (waist.y + 30)) < 115 &&
-        !game.placedGear.some((g) => g.crackId === c.id)
-    );
-
+    const nearby = findNearbyCrack(targetCrackType);
     if (!nearby) {
-      els.statusMsg.textContent = `No open ${targetCrackType} within reach!`;
+      els.statusMsg.textContent = `Move next to an open ${targetCrackType} first!`;
+      updateHud();
       return;
     }
 
@@ -501,24 +783,16 @@
       clipped: false
     });
 
-    els.statusMsg.textContent = `Placed ${gearKind} in ${nearby.type}! Now clip a Quickdraw.`;
+    els.statusMsg.textContent = `Placed ${gearKind} in ${nearby.type}! Tap Clip Quickdraw to thread rope.`;
     updateHud();
   }
 
   function clipQuickdraw() {
-    if (game.gameOver || game.whipper) return;
-    if (game.draws <= 0) {
-      els.statusMsg.textContent = 'Out of Quickdraws!';
-      return;
-    }
-
-    const waist = getWaistPos();
-    const unclipped = game.placedGear.find(
-      (g) => !g.clipped && Math.hypot(g.x - waist.x, g.y - (waist.y + 20)) < 120
-    );
-
+    if (game.gameOver || game.whipper || game.paused || game.draws <= 0) return;
+    const unclipped = findNearbyUnclippedGear();
     if (!unclipped) {
-      els.statusMsg.textContent = 'Place a Nut or Cam nearby before clipping a Quickdraw.';
+      els.statusMsg.textContent = 'Move next to a placed Nut or Cam to clip a Quickdraw.';
+      updateHud();
       return;
     }
 
@@ -527,47 +801,43 @@
     if (unclipped.y > game.lastClippedY) {
       game.lastClippedY = unclipped.y;
     }
-    els.statusMsg.textContent = `Clipped Quickdraw to ${unclipped.type}! Rope secured.`;
+    els.statusMsg.textContent = `Clipped Quickdraw to ${unclipped.type}! Rope threaded.`;
     updateHud();
   }
 
   function shakeOutRest() {
-    if (game.gameOver || game.whipper) return;
+    if (game.gameOver || game.whipper || game.paused) return;
     game.stamina = Math.min(100, game.stamina + 28);
     els.statusMsg.textContent = 'Shook out & chalked up! (+28 stamina)';
     updateHud();
   }
 
-  /* ---------------- Rendering ---------------- */
+  /* ---------------- Detailed Rendering ---------------- */
   function drawTieDyeShirt(ctx, cx, cy, shoulderW, torsoH) {
     ctx.save();
     ctx.beginPath();
     ctx.moveTo(cx - shoulderW / 2, cy - torsoH / 2);
     ctx.lineTo(cx + shoulderW / 2, cy - torsoH / 2);
-    ctx.lineTo(cx + shoulderW * 0.4, cy + torsoH / 2);
-    ctx.lineTo(cx - shoulderW * 0.4, cy + torsoH / 2);
+    ctx.lineTo(cx + shoulderW * 0.42, cy + torsoH / 2);
+    ctx.lineTo(cx - shoulderW * 0.42, cy + torsoH / 2);
     ctx.closePath();
     ctx.clip();
 
-    // Base tan
     ctx.fillStyle = PALETTE.canvas;
     ctx.fillRect(cx - shoulderW, cy - torsoH, shoulderW * 2, torsoH * 2);
 
-    // Tie-dye swirl rings in burnt orange, terracotta red, and sparing yellow
-    const rings = [
-      { r: 22, color: PALETTE.orange },
-      { r: 16, color: PALETTE.terracotta },
-      { r: 11, color: PALETTE.yellow },
-      { r: 6, color: PALETTE.orangeDark }
-    ];
-    for (const ring of rings) {
+    for (const ring of [
+      { r: 23, color: PALETTE.orange },
+      { r: 17, color: PALETTE.terracotta },
+      { r: 11.5, color: PALETTE.yellow },
+      { r: 6.5, color: PALETTE.orangeDark }
+    ]) {
       ctx.beginPath();
       ctx.arc(cx, cy + 2, ring.r, 0, Math.PI * 2);
       ctx.fillStyle = ring.color;
       ctx.fill();
     }
 
-    // Shark Face boulder logo printed on the back of the shirt
     if (sharkLogo.complete && sharkLogo.naturalWidth > 0) {
       ctx.save();
       ctx.beginPath();
@@ -585,20 +855,25 @@
 
     ctx.restore();
 
-    // Shirt outline
     ctx.strokeStyle = PALETTE.espresso;
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(cx - shoulderW / 2, cy - torsoH / 2);
     ctx.lineTo(cx + shoulderW / 2, cy - torsoH / 2);
-    ctx.lineTo(cx + shoulderW * 0.4, cy + torsoH / 2);
-    ctx.lineTo(cx - shoulderW * 0.4, cy + torsoH / 2);
+    ctx.lineTo(cx + shoulderW * 0.42, cy + torsoH / 2);
+    ctx.lineTo(cx - shoulderW * 0.42, cy + torsoH / 2);
     ctx.closePath();
     ctx.stroke();
   }
 
   function renderClimbFrame() {
     const canvas = els.climbCanvas;
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0) {
+      game.width = Math.round(rect.width);
+      game.height = Math.round(rect.height);
+    }
+
     const dpr = window.devicePixelRatio || 1;
     const targetW = Math.round(game.width * dpr);
     const targetH = Math.round(game.height * dpr);
@@ -610,7 +885,6 @@
     const ctx = canvas.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    // Update camera smoothly toward waist
     const waist = getWaistPos();
     const activeWaistY = game.whipper ? game.whipper.currentY : waist.y;
     const desiredCamY = Math.max(0, activeWaistY - game.height * 0.42);
@@ -618,24 +892,56 @@
 
     const toScreenY = (wy) => game.height - (wy - game.cameraY);
 
-    // Rock face background
+    // Base Sandstone/Diabase Rock Wall
     ctx.fillStyle = PALETTE.canvas;
     ctx.fillRect(0, 0, game.width, game.height);
 
-    // Subtle rock strata lines
-    ctx.strokeStyle = 'rgba(58, 34, 24, 0.1)';
-    ctx.lineWidth = 1.5;
-    const firstStrata = Math.floor(game.cameraY / 60) * 60;
-    for (let sy = firstStrata; sy < game.cameraY + game.height + 60; sy += 60) {
+    // Layered polygonal rock facets & shaded overhangs
+    for (const f of game.facets) {
+      const y0 = toScreenY(f.pts[0].y);
+      if (y0 < -90 || y0 > game.height + 90) continue;
+      ctx.save();
+      ctx.beginPath();
+      f.pts.forEach((pt, idx) => {
+        const py = toScreenY(pt.y);
+        if (idx === 0) ctx.moveTo(pt.x, py);
+        else ctx.lineTo(pt.x, py);
+      });
+      ctx.closePath();
+      ctx.fillStyle = f.shade;
+      ctx.fill();
+      if (f.overhang) {
+        ctx.fillStyle = PALETTE.rockShadow;
+        ctx.fill();
+      }
+      ctx.strokeStyle = 'rgba(58, 34, 24, 0.13)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Mineral grain speckles
+    ctx.fillStyle = 'rgba(58, 34, 24, 0.18)';
+    for (const sp of game.speckles) {
+      const sy = toScreenY(sp.y);
+      if (sy < -10 || sy > game.height + 10) continue;
+      ctx.fillRect(sp.x, sy, sp.r, sp.r);
+    }
+
+    // Horizontal bedding/strata lines
+    ctx.strokeStyle = 'rgba(58, 34, 24, 0.14)';
+    ctx.lineWidth = 1.4;
+    const firstStrata = Math.floor(game.cameraY / 64) * 64;
+    for (let sy = firstStrata; sy < game.cameraY + game.height + 64; sy += 64) {
       const py = toScreenY(sy);
       ctx.beginPath();
       ctx.moveTo(0, py);
-      ctx.bezierCurveTo(game.width * 0.35, py - 8, game.width * 0.65, py + 8, game.width, py);
+      ctx.bezierCurveTo(game.width * 0.3, py - 9, game.width * 0.7, py + 9, game.width, py);
       ctx.stroke();
     }
 
-    // Ground / Deck line
-    if (game.cameraY < 40) {
+    // Ground / Deck
+    if (game.cameraY < 45) {
       const groundY = toScreenY(0);
       ctx.fillStyle = PALETTE.surface;
       ctx.fillRect(0, groundY, game.width, game.height - groundY);
@@ -647,13 +953,26 @@
       ctx.stroke();
     }
 
-    // Cracks
+    // Procedural Cracks (with proximity ring when reachable)
     for (const c of game.cracks) {
       const cy = toScreenY(c.y);
-      if (cy < -40 || cy > game.height + 40) continue;
+      if (cy < -45 || cy > game.height + 45) continue;
+      const inReach = Math.hypot(c.x - waist.x, c.y - (waist.y + 18)) <= CRACK_REACH_RADIUS;
+      const alreadyPro = game.placedGear.some((g) => g.crackId === c.id);
+
       ctx.save();
+      if (inReach && !alreadyPro) {
+        ctx.beginPath();
+        ctx.arc(c.x, cy, 18, 0, Math.PI * 2);
+        ctx.strokeStyle = PALETTE.yellow;
+        ctx.lineWidth = 2;
+        ctx.setLineDash([4, 3]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
       ctx.strokeStyle = PALETTE.espresso;
-      ctx.lineWidth = c.type === 'Cam Crack' ? 6 : 3;
+      ctx.lineWidth = c.type === 'Cam Crack' ? 6.5 : 3.2;
       ctx.lineCap = 'round';
       ctx.beginPath();
       ctx.moveTo(c.x, cy - c.len / 2);
@@ -667,7 +986,7 @@
       ctx.restore();
     }
 
-    // Holds
+    // Holds with chalk marks
     for (const h of game.holds) {
       const hy = toScreenY(h.y);
       if (hy < -20 || hy > game.height + 20) continue;
@@ -677,22 +996,23 @@
       ctx.strokeStyle = PALETTE.espresso;
       ctx.lineWidth = 1.6;
       ctx.beginPath();
-      if (h.type === 'Jug') {
-        ctx.roundRect(h.x - 11, hy - 6, 22, 12, 5);
-      } else if (h.type === 'Crimp') {
-        ctx.rect(h.x - 9, hy - 2.5, 18, 5);
-      } else if (h.type === 'Pinch') {
-        ctx.roundRect(h.x - 5, hy - 9, 10, 18, 3);
-      } else if (h.type === 'Sloper') {
+      if (h.type === 'Jug') ctx.roundRect(h.x - 11, hy - 6, 22, 12, 5);
+      else if (h.type === 'Crimp') ctx.rect(h.x - 9, hy - 2.5, 18, 5);
+      else if (h.type === 'Pinch') ctx.roundRect(h.x - 5, hy - 9, 10, 18, 3);
+      else if (h.type === 'Sloper') {
         ctx.arc(h.x, hy, 9, Math.PI, 0);
         ctx.closePath();
-      } else if (h.type === 'Pocket') {
-        ctx.ellipse(h.x, hy, 7, 5, 0, 0, Math.PI * 2);
-      } else {
-        ctx.rect(h.x - 6, hy - 3, 12, 6);
-      }
+      } else if (h.type === 'Pocket') ctx.ellipse(h.x, hy, 7, 5, 0, 0, Math.PI * 2);
+      else ctx.rect(h.x - 6, hy - 3, 12, 6);
       ctx.fill();
       ctx.stroke();
+
+      if (h.chalked) {
+        ctx.fillStyle = 'rgba(250, 240, 225, 0.75)';
+        ctx.beginPath();
+        ctx.ellipse(h.x, hy - 1, 4, 1.8, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
       ctx.restore();
     }
 
@@ -700,7 +1020,7 @@
     const clippedPoints = [];
     for (const g of game.placedGear) {
       const gy = toScreenY(g.y);
-      if (g.clipped) clippedPoints.push({ x: g.x, y: gy + 12 });
+      if (g.clipped) clippedPoints.push({ x: g.x, y: gy + 13 });
       if (gy < -30 || gy > game.height + 30) continue;
 
       ctx.save();
@@ -729,31 +1049,31 @@
         ctx.lineWidth = 3;
         ctx.beginPath();
         ctx.moveTo(g.x, gy + 4);
-        ctx.lineTo(g.x, gy + 12);
+        ctx.lineTo(g.x, gy + 13);
         ctx.stroke();
 
         ctx.fillStyle = PALETTE.yellow;
         ctx.beginPath();
-        ctx.arc(g.x, gy + 13, 3.5, 0, Math.PI * 2);
+        ctx.arc(g.x, gy + 13, 3.8, 0, Math.PI * 2);
         ctx.fill();
         ctx.strokeStyle = PALETTE.espresso;
-        ctx.lineWidth = 1;
+        ctx.lineWidth = 1.1;
         ctx.stroke();
       }
       ctx.restore();
     }
 
-    // Climber (3rd-Person Back View)
+    // 3rd-Person Detailed Climber with 2-Bone IK
     const climberOffsetY = game.whipper ? game.whipper.currentY - waist.y : 0;
     const cx = waist.x;
     const cy = toScreenY(waist.y + climberOffsetY);
 
-    const lh = { x: game.limbs.lh.x, y: toScreenY(game.limbs.lh.y + climberOffsetY) };
-    const rh = { x: game.limbs.rh.x, y: toScreenY(game.limbs.rh.y + climberOffsetY) };
-    const lf = { x: game.limbs.lf.x, y: toScreenY(game.limbs.lf.y + climberOffsetY) };
-    const rf = { x: game.limbs.rf.x, y: toScreenY(game.limbs.rf.y + climberOffsetY) };
+    const lhTarget = { x: game.limbs.lh.x, y: toScreenY(game.limbs.lh.y + climberOffsetY) };
+    const rhTarget = { x: game.limbs.rh.x, y: toScreenY(game.limbs.rh.y + climberOffsetY) };
+    const lfTarget = { x: game.limbs.lf.x, y: toScreenY(game.limbs.lf.y + climberOffsetY) };
+    const rfTarget = { x: game.limbs.rf.x, y: toScreenY(game.limbs.rf.y + climberOffsetY) };
 
-    // Dynamic burnt-orange rope from harness through clipped quickdraws to ground
+    // Burnt-orange dynamic rope threaded through every clipped quickdraw carabiner
     ctx.save();
     ctx.strokeStyle = PALETTE.orange;
     ctx.lineWidth = 3.5;
@@ -766,49 +1086,74 @@
     ctx.stroke();
     ctx.restore();
 
-    // Tan Pants (legs)
-    ctx.save();
-    ctx.strokeStyle = PALETTE.espresso;
-    ctx.lineWidth = 12;
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(cx - 8, cy + 14);
-    ctx.lineTo(lf.x, lf.y);
-    ctx.moveTo(cx + 8, cy + 14);
-    ctx.lineTo(rf.x, rf.y);
-    ctx.stroke();
+    // 2-Bone IK Legs (Tan pants with knee creases & climbing shoes)
+    const lLeg = solve2BoneIK(cx - 8, cy + 13, lfTarget.x, lfTarget.y, 26, 26, -1);
+    const rLeg = solve2BoneIK(cx + 8, cy + 13, rfTarget.x, rfTarget.y, 26, 26, 1);
 
-    ctx.strokeStyle = PALETTE.surface;
-    ctx.lineWidth = 8.5;
-    ctx.stroke();
+    for (const [hipX, leg] of [[cx - 8, lLeg], [cx + 8, rLeg]]) {
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = PALETTE.espresso;
+      ctx.lineWidth = 12;
+      ctx.beginPath();
+      ctx.moveTo(hipX, cy + 13);
+      ctx.lineTo(leg.jointX, leg.jointY);
+      ctx.lineTo(leg.endX, leg.endY);
+      ctx.stroke();
 
-    // Climbing shoes
-    for (const foot of [lf, rf]) {
+      ctx.strokeStyle = PALETTE.surface;
+      ctx.lineWidth = 8.5;
+      ctx.stroke();
+
+      // Knee crease
+      ctx.strokeStyle = PALETTE.pantsShade;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(leg.jointX - 3, leg.jointY);
+      ctx.lineTo(leg.jointX + 3, leg.jointY);
+      ctx.stroke();
+
+      // Climbing shoe
       ctx.fillStyle = PALETTE.espresso;
       ctx.beginPath();
-      ctx.ellipse(foot.x, foot.y, 6, 4, 0, 0, Math.PI * 2);
+      ctx.ellipse(leg.endX, leg.endY, 6, 4, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = PALETTE.orange;
-      ctx.fillRect(foot.x - 2, foot.y + 1, 4, 2);
+      ctx.fillRect(leg.endX - 2, leg.endY + 1, 4, 2);
+      ctx.restore();
     }
-    ctx.restore();
 
-    // Arms
-    ctx.save();
-    ctx.strokeStyle = PALETTE.espresso;
-    ctx.lineWidth = 9;
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(cx - 12, cy - 12);
-    ctx.lineTo(lh.x, lh.y);
-    ctx.moveTo(cx + 12, cy - 12);
-    ctx.lineTo(rh.x, rh.y);
-    ctx.stroke();
+    // 2-Bone IK Arms (Warm skin tone + chalked hands/fingers)
+    const lArm = solve2BoneIK(cx - 13, cy - 12, lhTarget.x, lhTarget.y, 24, 24, -1);
+    const rArm = solve2BoneIK(cx + 13, cy - 12, rhTarget.x, rhTarget.y, 24, 24, 1);
 
-    ctx.strokeStyle = PALETTE.pantsShade;
-    ctx.lineWidth = 6;
-    ctx.stroke();
-    ctx.restore();
+    for (const [shX, arm] of [[cx - 13, lArm], [cx + 13, rArm]]) {
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = PALETTE.espresso;
+      ctx.lineWidth = 9;
+      ctx.beginPath();
+      ctx.moveTo(shX, cy - 12);
+      ctx.lineTo(arm.jointX, arm.jointY);
+      ctx.lineTo(arm.endX, arm.endY);
+      ctx.stroke();
+
+      ctx.strokeStyle = PALETTE.skin;
+      ctx.lineWidth = 6.2;
+      ctx.stroke();
+
+      // Chalked hand/fingers
+      ctx.fillStyle = PALETTE.elevated;
+      ctx.beginPath();
+      ctx.arc(arm.endX, arm.endY, 4.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = PALETTE.espresso;
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+      ctx.restore();
+    }
 
     // Tie-Dye Shirt + Shark Face Back Print
     drawTieDyeShirt(ctx, cx, cy - 2, 28, 30);
@@ -824,15 +1169,52 @@
     ctx.fillRect(cx - 4, cy + 12, 8, 9);
     ctx.strokeRect(cx - 4, cy + 12, 8, 9);
 
-    // Head (back of head)
-    ctx.fillStyle = PALETTE.espresso;
+    // Neck + Detailed Dark Hair + Helmet (Back View)
+    ctx.fillStyle = PALETTE.skinShadow;
+    ctx.fillRect(cx - 3.5, cy - 20, 7, 5);
+
+    ctx.fillStyle = PALETTE.hairDark;
     ctx.beginPath();
-    ctx.arc(cx, cy - 24, 9, 0, Math.PI * 2);
+    ctx.arc(cx, cy - 23, 9.5, 0, Math.PI * 2);
     ctx.fill();
+    // Hair locks at nape
+    ctx.fillRect(cx - 6, cy - 20, 12, 5);
+
+    // Climbing Helmet
+    ctx.fillStyle = PALETTE.elevated;
+    ctx.strokeStyle = PALETTE.espresso;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.arc(cx, cy - 26, 9.2, Math.PI, 0);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = PALETTE.orange;
+    ctx.fillRect(cx - 5, cy - 30, 10, 2.5);
   }
 
-  function stepLoop() {
+  function stepLoop(nowMs) {
     if (!game.running) return;
+    if (game.paused) {
+      game.lastFrameMs = nowMs;
+      game.rafId = requestAnimationFrame(stepLoop);
+      return;
+    }
+
+    const dt = game.lastFrameMs ? Math.min(0.1, (nowMs - game.lastFrameMs) / 1000) : 0.016;
+    game.lastFrameMs = nowMs;
+
+    if (!game.gameOver && !game.whipper) {
+      // Subtle passive stamina drain while hanging on wall
+      game.stamina = Math.max(0, game.stamina - dt * 1.4);
+      const pct = Math.max(0, Math.min(100, Math.round(game.stamina)));
+      els.staminaFill.style.width = `${pct}%`;
+      els.staminaFill.classList.toggle('is-low', pct <= 30);
+      if (game.stamina <= 0) {
+        triggerWhipper('Pumped out on the wall!');
+      }
+    }
 
     if (game.whipper) {
       game.whipper.velocity += 0.9;
@@ -847,61 +1229,65 @@
     game.rafId = requestAnimationFrame(stepLoop);
   }
 
-  /* ---------------- Modal & Event Wiring ---------------- */
+  /* ---------------- Modal & Pause-Only Exit Wiring ---------------- */
   function openGameModal() {
     els.bestFt.textContent = `${game.bestFt} ft`;
     els.heightFt.textContent = '0 ft';
-    resetKnotStage();
     els.modal.hidden = false;
     document.body.style.overflow = 'hidden';
-    els.closeBtn.focus();
+    resetKnotStage();
+    els.pauseBtn.focus();
   }
 
-  function closeGameModal() {
+  function exitGameModal() {
     game.running = false;
+    game.paused = false;
     if (game.rafId) {
       cancelAnimationFrame(game.rafId);
       game.rafId = null;
     }
+    els.pauseOverlay.hidden = true;
     els.modal.hidden = true;
     document.body.style.overflow = '';
   }
 
   els.openBtn.addEventListener('click', openGameModal);
-  els.closeBtn.addEventListener('click', closeGameModal);
-  els.modal.addEventListener('click', (event) => {
-    if (event.target === els.modal) closeGameModal();
+
+  els.pauseBtn.addEventListener('click', () => {
+    game.paused = true;
+    els.pauseOverlay.hidden = false;
+    els.pauseResumeBtn.focus();
   });
 
-  for (const btn of els.knotStepBtns) {
-    btn.addEventListener('click', () => {
-      const stepNum = parseInt(btn.dataset.knotStep, 10);
-      if (stepNum !== game.knotStep + 1) return;
-      game.knotStep = stepNum;
-      btn.classList.add('is-done');
-      btn.disabled = true;
+  els.pauseResumeBtn.addEventListener('click', () => {
+    game.paused = false;
+    els.pauseOverlay.hidden = true;
+  });
 
-      const nextBtn = els.knotStepBtns.find((b) => parseInt(b.dataset.knotStep, 10) === stepNum + 1);
-      if (nextBtn) {
-        nextBtn.disabled = false;
-      } else {
-        els.startClimbBtn.disabled = false;
-      }
-      drawKnotCanvas();
-    });
-  }
+  els.pauseRestartBtn.addEventListener('click', () => {
+    els.pauseOverlay.hidden = true;
+    resetKnotStage();
+  });
+
+  els.pauseExitBtn.addEventListener('click', exitGameModal);
+
+  els.knotResetBtn.addEventListener('click', resetKnotStage);
+  els.knotCanvas.addEventListener('pointerdown', handleKnotPointerDown);
+  els.knotCanvas.addEventListener('pointermove', handleKnotPointerMove);
+  els.knotCanvas.addEventListener('pointerup', handleKnotPointerUp);
+  els.knotCanvas.addEventListener('pointercancel', handleKnotPointerUp);
 
   els.startClimbBtn.addEventListener('click', () => {
+    if (knot.step < 5) return;
     els.knotStage.hidden = true;
     els.climbStage.hidden = false;
     initClimbWorld();
     game.running = true;
-    stepLoop();
+    game.lastFrameMs = 0;
+    game.rafId = requestAnimationFrame(stepLoop);
   });
 
-  els.retryBtn.addEventListener('click', () => {
-    resetKnotStage();
-  });
+  els.retryBtn.addEventListener('click', resetKnotStage);
 
   for (const btn of els.limbBtns) {
     btn.addEventListener('click', () => {
@@ -919,11 +1305,5 @@
 
   els.climbCanvas.addEventListener('pointerdown', (event) => {
     handleCanvasTap(event.clientX, event.clientY);
-  });
-
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !els.modal.hidden) {
-      closeGameModal();
-    }
   });
 })();

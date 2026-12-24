@@ -1545,13 +1545,39 @@ a {
   text-align: center;
 }
 
-/* Infinite 3rd-Person Trad Climbing Game */
+/* Infinite 3rd-Person Trad Climbing Game (100% Full-Screen) */
 .modal-backdrop--game {
   z-index: 65;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border-radius: 0;
+  padding: 0;
+  align-items: stretch;
+  justify-content: stretch;
 }
 
 .modal-sheet--game {
-  max-width: 560px;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border-radius: 0;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.game-modal-header {
+  flex-shrink: 0;
+  align-items: center;
 }
 
 .game-header-stats {
@@ -1561,19 +1587,26 @@ a {
 }
 
 .game-modal-body {
-  gap: 10px;
-  padding: 12px 14px 16px;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px 12px;
+  overflow: hidden;
 }
 
 .knot-stage {
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .knot-intro {
   margin: 0;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   background-color: var(--bg-canvas);
   border: 1px solid var(--border-warm);
   border-left: 4px solid var(--accent-orange);
@@ -1581,55 +1614,80 @@ a {
   padding: 8px 10px;
 }
 
-.knot-canvas {
-  width: 100%;
-  max-width: 420px;
-  height: 190px;
-  align-self: center;
-  background-color: var(--bg-canvas);
-  border: 2px solid var(--border-warm);
-  border-radius: var(--radius-md);
-  display: block;
-}
-
-.knot-steps {
-  display: grid;
-  grid-template-columns: 1fr;
+.knot-progress-pills {
+  display: flex;
+  flex-wrap: wrap;
   gap: 6px;
 }
 
-@media (min-width: 480px) {
-  .knot-steps {
-    grid-template-columns: 1fr 1fr;
-  }
+.knot-pill {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background-color: var(--bg-surface);
+  color: var(--text-muted);
+  border: 1px solid var(--border-warm);
 }
 
-.knot-step-btn.is-done {
+.knot-pill.is-active {
+  background-color: var(--accent-orange);
+  border-color: var(--accent-orange-hover);
+  color: var(--bg-elevated);
+}
+
+.knot-pill.is-done {
   background-color: var(--accent-terracotta);
   border-color: var(--accent-terracotta-dark);
   color: var(--bg-elevated);
 }
 
-.knot-step-btn:disabled,
-#start-climb-btn:disabled {
-  opacity: 0.5;
+.knot-canvas {
+  flex: 1;
+  min-height: 180px;
+  width: 100%;
+  background-color: var(--bg-canvas);
+  border: 2px solid var(--text-espresso);
+  border-radius: var(--radius-md);
+  display: block;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.knot-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.knot-actions .btn-primary {
+  flex: 1;
+}
+
+#start-climb-btn:disabled,
+.gear-actions button:disabled {
+  opacity: 0.52;
   cursor: not-allowed;
 }
 
 .climb-stage {
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .climb-hud {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-warm);
   border-radius: var(--radius-sm);
-  padding: 8px 10px;
+  padding: 6px 10px;
+  flex-shrink: 0;
 }
 
 .stamina-wrap {
@@ -1639,7 +1697,7 @@ a {
 }
 
 .hud-label {
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 800;
   text-transform: uppercase;
   color: var(--accent-terracotta-dark);
@@ -1647,7 +1705,7 @@ a {
 
 .stamina-bar {
   flex: 1;
-  height: 12px;
+  height: 11px;
   background-color: var(--bg-canvas);
   border: 1px solid var(--text-espresso);
   border-radius: 999px;
@@ -1672,7 +1730,7 @@ a {
 }
 
 .hud-pill {
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 700;
   padding: 2px 8px;
   border-radius: 999px;
@@ -1682,14 +1740,17 @@ a {
 
 .game-status-msg {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
   color: var(--accent-terracotta-dark);
   min-height: 1.2em;
+  flex-shrink: 0;
 }
 
 .climb-canvas-wrap {
   position: relative;
+  flex: 1;
+  min-height: 200px;
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 2px solid var(--text-espresso);
@@ -1698,7 +1759,7 @@ a {
 
 .climb-canvas {
   width: 100%;
-  height: 330px;
+  height: 100%;
   display: block;
   touch-action: none;
   cursor: pointer;
@@ -1707,7 +1768,7 @@ a {
 .game-over-overlay {
   position: absolute;
   inset: 0;
-  background-color: rgba(58, 34, 24, 0.84);
+  background-color: rgba(58, 34, 24, 0.86);
   color: var(--bg-elevated);
   display: flex;
   flex-direction: column;
@@ -1732,7 +1793,8 @@ a {
 .game-controls {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
 .limb-selector {
@@ -1743,7 +1805,7 @@ a {
 }
 
 .controls-label {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 800;
   color: var(--text-muted);
 }
@@ -1754,10 +1816,55 @@ a {
   gap: 6px;
 }
 
-@media (min-width: 480px) {
+@media (min-width: 560px) {
   .gear-actions {
     grid-template-columns: repeat(4, 1fr);
   }
+}
+
+.climb-pause-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background-color: rgba(58, 34, 24, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.pause-card {
+  width: 100%;
+  max-width: 320px;
+  background-color: var(--bg-elevated);
+  border: 2px solid var(--accent-terracotta);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  text-align: center;
+  box-shadow: var(--shadow-modal);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pause-card h3 {
+  margin: 0;
+  font-size: 1.3rem;
+  color: var(--accent-terracotta-dark);
+}
+
+.pause-subtitle {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.pause-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
 }
 
 /* Modals / Drawers */

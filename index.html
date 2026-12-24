@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=5">
   <link rel="icon" type="image/png" href="./assets/shark-face-boulder.png?v=5">
   <link rel="stylesheet" href="./assets/leaflet/leaflet.css?v=6">
-  <link rel="stylesheet" href="./styles.css?v=11">
+  <link rel="stylesheet" href="./styles.css?v=12">
 </head>
 <body>
   <header class="app-header">
@@ -384,33 +384,36 @@
     </div>
   </div>
 
-  <!-- Infinite 3rd-Person Trad Climbing Game Modal -->
+  <!-- Infinite 3rd-Person Trad Climbing Game Modal (100% Full-Screen, Pause-Only Exit) -->
   <div id="climb-game-modal" class="modal-backdrop modal-backdrop--game" role="dialog" aria-modal="true" aria-labelledby="climb-game-title" hidden>
     <div class="modal-sheet modal-sheet--game">
-      <div class="modal-header">
+      <div class="modal-header game-modal-header">
         <div class="modal-title-wrap">
           <h2 id="climb-game-title" class="modal-title">Infinite Trad Climb</h2>
           <p class="game-header-stats">
             Height: <strong id="game-height-ft">0 ft</strong> &bull; Best: <strong id="game-best-ft">0 ft</strong>
           </p>
         </div>
-        <button type="button" id="close-climb-game-modal" class="close-btn" aria-label="Close climbing game">&times;</button>
+        <button type="button" id="climb-pause-btn" class="btn btn-secondary btn-sm">Pause</button>
       </div>
 
       <div class="modal-body game-modal-body">
-        <!-- Stage 1: Figure-8 Follow-Through Knot Tie-In -->
-        <section id="game-knot-stage" class="knot-stage" aria-label="Figure-8 Knot Tie-In">
-          <p class="knot-intro">
-            <strong>Safety Check:</strong> Tie your <strong>Figure-8 Follow-Through</strong> knot into your harness before leaving the ground.
+        <!-- Stage 1: Two-Thumb Multi-Touch Figure-8 Follow-Through Knot Tie-In -->
+        <section id="game-knot-stage" class="knot-stage" aria-label="Two-Thumb Figure-8 Knot Tie-In">
+          <p id="knot-stage-prompt" class="knot-intro">
+            <strong>Step 1/4 — Form Figure-8 Twist:</strong> Hold &amp; drag the <strong>Right Grip</strong> around the <strong>Left Grip</strong> through the yellow gate.
           </p>
-          <canvas id="knot-canvas" class="knot-canvas" width="360" height="200"></canvas>
-          <div class="knot-steps">
-            <button type="button" class="btn btn-secondary btn-sm knot-step-btn" data-knot-step="1">1. Form Figure-8 Bight</button>
-            <button type="button" class="btn btn-secondary btn-sm knot-step-btn" data-knot-step="2" disabled>2. Thread Harness Tie-In</button>
-            <button type="button" class="btn btn-secondary btn-sm knot-step-btn" data-knot-step="3" disabled>3. Follow-Through Retrace</button>
-            <button type="button" class="btn btn-secondary btn-sm knot-step-btn" data-knot-step="4" disabled>4. Dress &amp; Check Knot</button>
+          <div id="knot-progress-pills" class="knot-progress-pills">
+            <span class="knot-pill is-active" data-step-pill="1">1. Twist</span>
+            <span class="knot-pill" data-step-pill="2">2. Harness</span>
+            <span class="knot-pill" data-step-pill="3">3. Retrace</span>
+            <span class="knot-pill" data-step-pill="4">4. Pull Tight</span>
           </div>
-          <button type="button" id="start-climb-btn" class="btn btn-primary btn-full" disabled>Start Climbing!</button>
+          <canvas id="knot-canvas" class="knot-canvas"></canvas>
+          <div class="knot-actions">
+            <button type="button" id="knot-reset-btn" class="btn btn-secondary btn-sm">Reset Rope</button>
+            <button type="button" id="start-climb-btn" class="btn btn-primary" disabled>Start Climbing!</button>
+          </div>
         </section>
 
         <!-- Stage 2: 3rd-Person Infinite Climb -->
@@ -426,7 +429,7 @@
             </div>
           </div>
 
-          <p id="game-status-msg" class="game-status-msg">Tap any reachable hold to move. Place Nuts/Cams in cracks &amp; clip Quickdraws!</p>
+          <p id="game-status-msg" class="game-status-msg">Tap any reachable hold to move. Move next to a crack to place Nuts/Cams!</p>
 
           <div class="climb-canvas-wrap">
             <canvas id="climb-canvas" class="climb-canvas"></canvas>
@@ -447,13 +450,26 @@
               <button type="button" class="mini-tab-btn" data-limb="rf">RF</button>
             </div>
             <div class="gear-actions">
-              <button type="button" id="place-nut-btn" class="btn btn-secondary btn-sm">Place Nut</button>
-              <button type="button" id="place-cam-btn" class="btn btn-secondary btn-sm">Place Cam</button>
-              <button type="button" id="clip-draw-btn" class="btn btn-primary btn-sm">Clip Quickdraw</button>
+              <button type="button" id="place-nut-btn" class="btn btn-secondary btn-sm" disabled>Move next to crack</button>
+              <button type="button" id="place-cam-btn" class="btn btn-secondary btn-sm" disabled>Move next to crack</button>
+              <button type="button" id="clip-draw-btn" class="btn btn-primary btn-sm" disabled>Clip Quickdraw</button>
               <button type="button" id="shake-out-btn" class="btn btn-secondary btn-sm">Shake Out / Rest</button>
             </div>
           </div>
         </section>
+      </div>
+
+      <!-- Pause Overlay (ONLY way to exit) -->
+      <div id="climb-pause-overlay" class="climb-pause-overlay" hidden>
+        <div class="pause-card">
+          <h3>Game Paused</h3>
+          <p class="pause-subtitle">Order Of Trailblazers &bull; Trad Climb</p>
+          <div class="pause-actions">
+            <button type="button" id="pause-resume-btn" class="btn btn-primary btn-full">Resume</button>
+            <button type="button" id="pause-restart-btn" class="btn btn-secondary btn-full">Restart</button>
+            <button type="button" id="pause-exit-btn" class="btn btn-danger btn-full">Exit</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -790,7 +806,7 @@
   </div>
 
   <script src="./assets/leaflet/leaflet.js?v=6" defer></script>
-  <script src="./app.js?v=11" defer></script>
-  <script src="./game.js?v=11" defer></script>
+  <script src="./app.js?v=12" defer></script>
+  <script src="./game.js?v=12" defer></script>
 </body>
 </html>
