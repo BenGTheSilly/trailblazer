@@ -40,6 +40,27 @@
   };
 
   const GEAR_CATALOG = {
+    body: [
+      { id: 'body-male', name: 'Male Athletic', brand: 'Climber Build', cost: 0, kind: 'male', swatch: PALETTE.orange },
+      { id: 'body-female', name: 'Female Athletic', brand: 'Climber Build', cost: 0, kind: 'female', swatch: PALETTE.terracotta }
+    ],
+    skin: [
+      { id: 'skin-fair', name: 'Fair', brand: 'Skin Tone', cost: 0, color: 0xF5D0B5, swatch: '#F5D0B5' },
+      { id: 'skin-light', name: 'Warm Light', brand: 'Skin Tone', cost: 0, color: 0xE8B896, swatch: '#E8B896' },
+      { id: 'skin-tan', name: 'Sun-Kissed Tan', brand: 'Skin Tone', cost: 0, color: 0xD99B72, swatch: '#D99B72' },
+      { id: 'skin-olive', name: 'Olive', brand: 'Skin Tone', cost: 0, color: 0xC48157, swatch: '#C48157' },
+      { id: 'skin-brown', name: 'Rich Brown', brand: 'Skin Tone', cost: 0, color: 0x9A5B3A, swatch: '#9A5B3A' },
+      { id: 'skin-deep', name: 'Deep Espresso', brand: 'Skin Tone', cost: 0, color: 0x6B3B24, swatch: '#6B3B24' }
+    ],
+    hair: [
+      { id: 'hair-crew', name: 'Short Crew', brand: 'Trailblazer Cuts', cost: 0, style: 'crew', color: 0x26140D, swatch: '#26140D' },
+      { id: 'hair-flow', name: 'Messy Flow', brand: 'Trailblazer Cuts', cost: 0, style: 'flow', color: 0x3A2218, swatch: '#3A2218' },
+      { id: 'hair-ponytail', name: 'High Ponytail', brand: 'Trailblazer Cuts', cost: 0, style: 'ponytail', color: 0x26140D, swatch: '#26140D' },
+      { id: 'hair-braids', name: 'Double Braids', brand: 'Crag Style', cost: 45, style: 'braids', color: 0x4A2B18, swatch: '#4A2B18' },
+      { id: 'hair-curly', name: 'Curly Top', brand: 'Crag Style', cost: 65, style: 'curly', color: 0x26140D, swatch: '#26140D' },
+      { id: 'hair-auburn-flow', name: 'Auburn Flow', brand: 'Summit Salon', cost: 80, style: 'flow', color: 0x8F2817, swatch: '#8F2817' },
+      { id: 'hair-golden-pony', name: 'Golden Ponytail', brand: 'Summit Salon', cost: 90, style: 'ponytail', color: 0xD4A138, swatch: '#D4A138' }
+    ],
     shirts: [
       { id: 'shirt-tiedye', name: 'Appalachian Tie-Dye', brand: 'Trailblazer Originals', cost: 0, primary: PALETTE.orange, secondary: PALETTE.terracotta, style: 'tiedye' },
       { id: 'shirt-sandstone', name: 'Sandstone Tee', brand: 'Seneca Threads', cost: 40, primary: PALETTE.elevated, secondary: PALETTE.surface, style: 'solid' },
@@ -300,10 +321,16 @@
       points: 0,
       bestFt: 0,
       unlocked: [
+        'body-male', 'body-female',
+        'skin-fair', 'skin-light', 'skin-tan', 'skin-olive', 'skin-brown', 'skin-deep',
+        'hair-crew', 'hair-flow', 'hair-ponytail',
         'shirt-tiedye', 'logo-shark', 'harness-terracotta',
         'draw-classic', 'shoe-espresso', 'pants-tan', 'rope-orange'
       ],
       equipped: {
+        body: 'body-male',
+        skin: 'skin-tan',
+        hair: 'hair-flow',
         shirts: 'shirt-tiedye',
         logos: 'logo-shark',
         harnesses: 'harness-terracotta',
@@ -588,9 +615,13 @@
   function buildClimberRig() {
     const group = new THREE.Group();
     const clothBump = createClothBumpMap();
+    const bodyKind = getEquippedItem('body').kind;
+    const isFemale = bodyKind === 'female';
+    const skinCfg = getEquippedItem('skin');
+    const hairCfg = getEquippedItem('hair');
 
-    const skinMat = new THREE.MeshStandardMaterial({ color: 0xD99B72, roughness: 0.62 });
-    const hairMat = new THREE.MeshStandardMaterial({ color: 0x26140D, roughness: 0.85 });
+    const skinMat = new THREE.MeshStandardMaterial({ color: skinCfg.color, roughness: 0.62 });
+    const hairMat = new THREE.MeshStandardMaterial({ color: hairCfg.color, roughness: 0.85 });
     const helmetMat = new THREE.MeshStandardMaterial({ color: 0xFAF0E1, roughness: 0.35 });
     const stripeMat = new THREE.MeshStandardMaterial({ color: 0xD96B27, roughness: 0.4 });
     const chalkMat = new THREE.MeshStandardMaterial({ color: 0xFAF0E1, roughness: 0.9 });
@@ -602,24 +633,38 @@
     const shoeMat = new THREE.MeshStandardMaterial({ color: getEquippedItem('shoes').body, roughness: 0.7 });
     const shoeHeelMat = new THREE.MeshStandardMaterial({ color: getEquippedItem('shoes').heel, roughness: 0.48 });
 
-    // 1. Lofted Athletic V-Taper Torso (wide shoulders, lats, scapulae, spine groove, waist taper)
-    const torso = createLoftedMesh([
-      { y: -0.36, rx: 0.20, rz: 0.13, pinchBack: 0.01 },
-      { y: -0.22, rx: 0.19, rz: 0.12, pinchBack: 0.025 },
-      { y: -0.02, rx: 0.23, rz: 0.145, pinchBack: 0.03 },
-      { y: 0.18, rx: 0.28, rz: 0.16, pinchBack: 0.028 },
-      { y: 0.32, rx: 0.26, rz: 0.145, pinchBack: 0.02 },
-      { y: 0.37, rx: 0.11, rz: 0.095, pinchBack: 0.0 }
-    ], 32, shirtMat);
+    // 1. Athletic V-Taper (Male) or Contoured Waist/Hip (Female) Lathe/Lofted Torso
+    const torso = createLoftedMesh(
+      isFemale
+        ? [
+            { y: -0.36, rx: 0.21, rz: 0.145, pinchBack: 0.012 },
+            { y: -0.20, rx: 0.155, rz: 0.11, pinchBack: 0.024 },
+            { y: -0.02, rx: 0.185, rz: 0.135, pinchBack: 0.026 },
+            { y: 0.18, rx: 0.225, rz: 0.145, pinchBack: 0.022 },
+            { y: 0.32, rx: 0.21, rz: 0.13, pinchBack: 0.016 },
+            { y: 0.37, rx: 0.098, rz: 0.088, pinchBack: 0.0 }
+          ]
+        : [
+            { y: -0.36, rx: 0.20, rz: 0.13, pinchBack: 0.01 },
+            { y: -0.22, rx: 0.19, rz: 0.12, pinchBack: 0.025 },
+            { y: -0.02, rx: 0.23, rz: 0.145, pinchBack: 0.03 },
+            { y: 0.18, rx: 0.28, rz: 0.16, pinchBack: 0.028 },
+            { y: 0.32, rx: 0.26, rz: 0.145, pinchBack: 0.02 },
+            { y: 0.37, rx: 0.11, rz: 0.095, pinchBack: 0.0 }
+          ],
+      32,
+      shirtMat
+    );
     group.add(torso);
 
-    const collar = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.022, 8, 16), sleeveMat);
+    const collar = new THREE.Mesh(new THREE.TorusGeometry(isFemale ? 0.098 : 0.11, 0.02, 8, 16), sleeveMat);
     collar.rotation.x = Math.PI / 2;
     collar.position.set(0, 0.365, 0);
     group.add(collar);
 
-    for (const sx of [-0.27, 0.27]) {
-      const deltoid = new THREE.Mesh(new THREE.SphereGeometry(0.108, 12, 10), sleeveMat);
+    const shOff = isFemale ? 0.22 : 0.27;
+    for (const sx of [-shOff, shOff]) {
+      const deltoid = new THREE.Mesh(new THREE.SphereGeometry(isFemale ? 0.09 : 0.108, 12, 10), sleeveMat);
       deltoid.position.set(sx, 0.25, 0);
       deltoid.castShadow = true;
       group.add(deltoid);
@@ -677,12 +722,23 @@
     ], 12, skinMat);
     headGroup.add(neck);
 
-    const skull = createLoftedMesh([
-      { y: 0.06, rx: 0.10, rz: 0.11 },
-      { y: 0.14, rx: 0.155, rz: 0.165 },
-      { y: 0.24, rx: 0.168, rz: 0.175 },
-      { y: 0.32, rx: 0.13, rz: 0.14 }
-    ], 16, skinMat);
+    const skull = createLoftedMesh(
+      isFemale
+        ? [
+            { y: 0.06, rx: 0.088, rz: 0.098 },
+            { y: 0.14, rx: 0.142, rz: 0.155 },
+            { y: 0.24, rx: 0.158, rz: 0.168 },
+            { y: 0.32, rx: 0.124, rz: 0.135 }
+          ]
+        : [
+            { y: 0.06, rx: 0.10, rz: 0.11 },
+            { y: 0.14, rx: 0.155, rz: 0.165 },
+            { y: 0.24, rx: 0.168, rz: 0.175 },
+            { y: 0.32, rx: 0.13, rz: 0.14 }
+          ],
+      16,
+      skinMat
+    );
     headGroup.add(skull);
 
     const nose = new THREE.Mesh(new THREE.ConeGeometry(0.025, 0.06, 6), skinMat);
@@ -696,16 +752,45 @@
       headGroup.add(ear);
     }
 
-    // Layered 3D Hair Locks at nape & temples
+    // 5 Distinct 3D Sculpted Hairstyles
     const hairCap = new THREE.Mesh(new THREE.SphereGeometry(0.182, 16, 12, 0, Math.PI * 2, 0.25, Math.PI * 0.72), hairMat);
     hairCap.position.set(0, 0.18, 0.02);
     headGroup.add(hairCap);
 
-    for (const [hx, hy, hz, r] of [[0, 0.07, 0.11, 0.055], [-0.09, 0.09, 0.08, 0.045], [0.09, 0.09, 0.08, 0.045]]) {
-      const lock = new THREE.Mesh(new THREE.ConeGeometry(r, 0.11, 7), hairMat);
-      lock.rotation.x = Math.PI;
-      lock.position.set(hx, hy, hz);
-      headGroup.add(lock);
+    if (hairCfg.style === 'flow') {
+      for (const [hx, hy, hz, r] of [[0, 0.05, 0.12, 0.065], [-0.09, 0.07, 0.09, 0.05], [0.09, 0.07, 0.09, 0.05]]) {
+        const lock = new THREE.Mesh(new THREE.ConeGeometry(r, 0.14, 7), hairMat);
+        lock.rotation.x = Math.PI;
+        lock.position.set(hx, hy, hz);
+        headGroup.add(lock);
+      }
+    } else if (hairCfg.style === 'ponytail') {
+      const band = new THREE.Mesh(new THREE.TorusGeometry(0.042, 0.014, 6, 12), stripeMat);
+      band.position.set(0, 0.15, 0.18);
+      headGroup.add(band);
+      const tail = createLoftedMesh([
+        { y: -0.22, rx: 0.025, rz: 0.025 },
+        { y: -0.06, rx: 0.058, rz: 0.058 },
+        { y: 0.08, rx: 0.04, rz: 0.04 }
+      ], 12, hairMat);
+      tail.position.set(0, 0.04, 0.22);
+      tail.rotation.x = 0.25;
+      headGroup.add(tail);
+    } else if (hairCfg.style === 'braids') {
+      for (const bx of [-0.11, 0.11]) {
+        for (let seg = 0; seg < 4; seg++) {
+          const bead = new THREE.Mesh(new THREE.SphereGeometry(0.036 - seg * 0.005, 8, 8), hairMat);
+          bead.position.set(bx, 0.10 - seg * 0.055, 0.14 + seg * 0.015);
+          headGroup.add(bead);
+        }
+      }
+    } else if (hairCfg.style === 'curly') {
+      for (let i = 0; i < 8; i++) {
+        const ang = (i / 8) * Math.PI * 2;
+        const puff = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 8), hairMat);
+        puff.position.set(Math.cos(ang) * 0.13, 0.14 + (i % 2) * 0.04, Math.sin(ang) * 0.13);
+        headGroup.add(puff);
+      }
     }
 
     const helmet = new THREE.Mesh(new THREE.SphereGeometry(0.20, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.54), helmetMat);
@@ -817,111 +902,8 @@
       shoeMat,
       shoeHeelMat,
       arms,
-      legs,
-      glbReady: false,
-      glbScene: null,
-      glbBones: {},
-      proceduralParts: []
+      legs
     };
-  }
-
-  function findBoneBySuffix(root, suffixes) {
-    let found = null;
-    root.traverse((obj) => {
-      if (found || !obj.isBone) return;
-      const n = obj.name || '';
-      for (const s of suffixes) {
-        if (n === s || n.endsWith(s) || n.includes(s)) {
-          found = obj;
-          return;
-        }
-      }
-    });
-    return found;
-  }
-
-  function attachGlbClimberToRig(rig) {
-    if (!rig || typeof THREE === 'undefined' || typeof THREE.GLTFLoader !== 'function') return;
-    try {
-      const loader = new THREE.GLTFLoader();
-      loader.load(
-        './assets/models/climber.glb?v=22',
-        (gltf) => {
-          if (!gltf || !gltf.scene) return;
-          const model = gltf.scene;
-
-          // Normalize height to ~1.72 world units
-          const box = new THREE.Box3().setFromObject(model);
-          const size = new THREE.Vector3();
-          box.getSize(size);
-          const scale = size.y > 0.01 ? (1.72 / size.y) : 1;
-          model.scale.setScalar(scale);
-
-          const box2 = new THREE.Box3().setFromObject(model);
-          const center = new THREE.Vector3();
-          box2.getCenter(center);
-          model.position.set(-center.x, -center.y + 0.05, -center.z);
-          model.rotation.y = Math.PI; // Back faces +Z camera
-
-          model.traverse((child) => {
-            if (child.isMesh) {
-              child.castShadow = true;
-              child.receiveShadow = true;
-              if (child.material) {
-                child.material = child.material.clone();
-                if (child.material.map) {
-                  // Tint/blend subtly toward Tie-Dye / Shirt primary
-                  child.material.color.set(getEquippedItem('shirts').primary);
-                }
-              }
-            }
-          });
-
-          const bones = {
-            hips: findBoneBySuffix(model, ['Hips']),
-            spine: findBoneBySuffix(model, ['Spine2', 'Spine1', 'Spine']),
-            head: findBoneBySuffix(model, ['Head']),
-            leftArm: findBoneBySuffix(model, ['LeftArm']),
-            leftForeArm: findBoneBySuffix(model, ['LeftForeArm']),
-            rightArm: findBoneBySuffix(model, ['RightArm']),
-            rightForeArm: findBoneBySuffix(model, ['RightForeArm']),
-            leftUpLeg: findBoneBySuffix(model, ['LeftUpLeg']),
-            leftLeg: findBoneBySuffix(model, ['LeftLeg']),
-            rightUpLeg: findBoneBySuffix(model, ['RightUpLeg']),
-            rightLeg: findBoneBySuffix(model, ['RightLeg'])
-          };
-
-          // Attach back-print badge onto Spine bone so Tie-Dye + Shark Face rock is visible on the back
-          if (bones.spine) {
-            const backBadge = new THREE.Mesh(
-              new THREE.PlaneGeometry(0.28 / scale, 0.28 / scale),
-              new THREE.MeshStandardMaterial({ map: rig.shirtMat.map, roughness: 0.75, transparent: true })
-            );
-            backBadge.position.set(0, 0.05 / scale, -0.14 / scale);
-            backBadge.rotation.y = Math.PI;
-            bones.spine.add(backBadge);
-            rig.glbBackBadge = backBadge;
-          }
-
-          // Hide procedural fallback meshes
-          for (const child of rig.group.children) {
-            child.visible = false;
-          }
-          rig.limbMeshes.visible = false;
-
-          rig.group.add(model);
-          rig.glbScene = model;
-          rig.glbBones = bones;
-          rig.glbReady = true;
-        },
-        undefined,
-        () => {
-          // Keep procedural rig fallback on load failure
-        }
-      );
-    } catch {
-      // Keep procedural rig fallback
-    }
   }
 
   function applyEquippedToRig(rig) {
@@ -934,10 +916,41 @@
     rig.harnessMat.color.setHex(getEquippedItem('harnesses').primary);
     rig.shoeMat.color.setHex(getEquippedItem('shoes').body);
     rig.shoeHeelMat.color.setHex(getEquippedItem('shoes').heel);
-    if (rig.glbBackBadge && rig.glbBackBadge.material) {
-      rig.glbBackBadge.material.map = rig.shirtMat.map;
-      rig.glbBackBadge.material.needsUpdate = true;
-    }
+  }
+
+  function poseLockerRig(rig) {
+    const lArm = solve3DIK(new THREE.Vector3(-0.28, 0.25, 0), new THREE.Vector3(-0.62, 0.65, 0.15), 0.52, 0.52, 0.9, -1);
+    const rArm = solve3DIK(new THREE.Vector3(0.28, 0.25, 0), new THREE.Vector3(0.62, 0.55, 0.15), 0.52, 0.52, 0.9, 1);
+    alignCylinder(rig.arms.lh.upper, new THREE.Vector3(-0.28, 0.25, 0), lArm.joint);
+    alignCylinder(rig.arms.lh.fore, lArm.joint, lArm.end);
+    rig.arms.lh.elbow.position.copy(lArm.joint);
+    rig.arms.lh.hand.position.copy(lArm.end);
+    alignCylinder(rig.arms.rh.upper, new THREE.Vector3(0.28, 0.25, 0), rArm.joint);
+    alignCylinder(rig.arms.rh.fore, rArm.joint, rArm.end);
+    rig.arms.rh.elbow.position.copy(rArm.joint);
+    rig.arms.rh.hand.position.copy(rArm.end);
+
+    const lLeg = solve3DIK(new THREE.Vector3(-0.16, -0.36, 0), new THREE.Vector3(-0.28, -1.15, 0.05), 0.52, 0.52, 0.9, -1);
+    const rLeg = solve3DIK(new THREE.Vector3(0.16, -0.36, 0), new THREE.Vector3(0.28, -1.15, 0.05), 0.52, 0.52, 0.9, 1);
+    alignCylinder(rig.legs.lf.thigh, new THREE.Vector3(-0.16, -0.36, 0), lLeg.joint);
+    alignCylinder(rig.legs.lf.calf, lLeg.joint, lLeg.end);
+    rig.legs.lf.knee.position.copy(lLeg.joint);
+    rig.legs.lf.foot.position.copy(lLeg.end);
+    alignCylinder(rig.legs.rf.thigh, new THREE.Vector3(0.16, -0.36, 0), rLeg.joint);
+    alignCylinder(rig.legs.rf.calf, rLeg.joint, rLeg.end);
+    rig.legs.rf.knee.position.copy(rLeg.joint);
+    rig.legs.rf.foot.position.copy(rLeg.end);
+  }
+
+  function rebuildLockerRig() {
+    if (!locker3D) return;
+    locker3D.container.remove(locker3D.rig.group);
+    locker3D.container.remove(locker3D.rig.limbMeshes);
+    const rig = buildClimberRig();
+    poseLockerRig(rig);
+    locker3D.container.add(rig.group);
+    locker3D.container.add(rig.limbMeshes);
+    locker3D.rig = rig;
   }
 
   /* ---------------- 3D 2-Bone IK & Limb Alignment ---------------- */
@@ -1142,33 +1155,11 @@
       scene.add(dir);
 
       const rig = buildClimberRig();
-      attachGlbClimberToRig(rig);
+      poseLockerRig(rig);
       const container = new THREE.Group();
       container.add(rig.group);
       container.add(rig.limbMeshes);
       scene.add(container);
-
-      const lArm = solve3DIK(new THREE.Vector3(-0.28, 0.25, 0), new THREE.Vector3(-0.62, 0.65, 0.15), 0.52, 0.52, 0.9, -1);
-      const rArm = solve3DIK(new THREE.Vector3(0.28, 0.25, 0), new THREE.Vector3(0.62, 0.55, 0.15), 0.52, 0.52, 0.9, 1);
-      alignCylinder(rig.arms.lh.upper, new THREE.Vector3(-0.28, 0.25, 0), lArm.joint);
-      alignCylinder(rig.arms.lh.fore, lArm.joint, lArm.end);
-      rig.arms.lh.elbow.position.copy(lArm.joint);
-      rig.arms.lh.hand.position.copy(lArm.end);
-      alignCylinder(rig.arms.rh.upper, new THREE.Vector3(0.28, 0.25, 0), rArm.joint);
-      alignCylinder(rig.arms.rh.fore, rArm.joint, rArm.end);
-      rig.arms.rh.elbow.position.copy(rArm.joint);
-      rig.arms.rh.hand.position.copy(rArm.end);
-
-      const lLeg = solve3DIK(new THREE.Vector3(-0.16, -0.36, 0), new THREE.Vector3(-0.28, -1.15, 0.05), 0.52, 0.52, 0.9, -1);
-      const rLeg = solve3DIK(new THREE.Vector3(0.16, -0.36, 0), new THREE.Vector3(0.28, -1.15, 0.05), 0.52, 0.52, 0.9, 1);
-      alignCylinder(rig.legs.lf.thigh, new THREE.Vector3(-0.16, -0.36, 0), lLeg.joint);
-      alignCylinder(rig.legs.lf.calf, lLeg.joint, lLeg.end);
-      rig.legs.lf.knee.position.copy(lLeg.joint);
-      rig.legs.lf.foot.position.copy(lLeg.end);
-      alignCylinder(rig.legs.rf.thigh, new THREE.Vector3(0.16, -0.36, 0), rLeg.joint);
-      alignCylinder(rig.legs.rf.calf, rLeg.joint, rLeg.end);
-      rig.legs.rf.knee.position.copy(rLeg.joint);
-      rig.legs.rf.foot.position.copy(rLeg.end);
 
       locker3D = { renderer, scene, camera, rig, container, lastW: 0, lastH: 0, rafId: null };
     } catch {
@@ -1217,7 +1208,7 @@
   /* ---------------- Game State & Profile UI ---------------- */
   const game = {
     stage: 'title',
-    lockerCategory: 'shirts',
+    lockerCategory: 'body',
     running: false,
     paused: false,
     rafId: null,
@@ -1304,7 +1295,13 @@
   }
 
   function refreshActiveClimberTextures() {
-    if (locker3D) applyEquippedToRig(locker3D.rig);
+    if (locker3D) {
+      if (game.lockerCategory === 'body' || game.lockerCategory === 'skin' || game.lockerCategory === 'hair') {
+        rebuildLockerRig();
+      } else {
+        applyEquippedToRig(locker3D.rig);
+      }
+    }
     if (world3D) applyEquippedToRig(world3D.rig);
   }
 
@@ -1483,7 +1480,6 @@
         scene.add(worldGroup);
 
         const rig = buildClimberRig();
-        attachGlbClimberToRig(rig);
         scene.add(rig.group);
         scene.add(rig.limbMeshes);
 
@@ -1755,29 +1751,6 @@
 
     const lookDy = Math.max(-0.3, Math.min(0.55, game.lookTarget.y - (activeY + 0.5)));
     rig.headGroup.rotation.x = lookDy * 0.55;
-
-    if (rig.glbReady && rig.glbBones) {
-      const b = rig.glbBones;
-      if (b.head) b.head.rotation.x = -lookDy * 0.45;
-      if (b.leftArm) {
-        const lDy = game.limbRender.lh.y - activeY;
-        b.leftArm.rotation.z = Math.max(-1.4, Math.min(1.2, 0.9 - lDy * 0.7));
-        b.leftArm.rotation.x = -0.35;
-      }
-      if (b.rightArm) {
-        const rDy = game.limbRender.rh.y - activeY;
-        b.rightArm.rotation.z = Math.max(-1.2, Math.min(1.4, -0.9 + rDy * 0.7));
-        b.rightArm.rotation.x = -0.35;
-      }
-      if (b.leftUpLeg) {
-        const lfDy = activeY - game.limbRender.lf.y;
-        b.leftUpLeg.rotation.x = Math.max(-0.9, Math.min(0.6, 0.45 - lfDy * 0.4));
-      }
-      if (b.rightUpLeg) {
-        const rfDy = activeY - game.limbRender.rf.y;
-        b.rightUpLeg.rotation.x = Math.max(-0.9, Math.min(0.6, 0.45 - rfDy * 0.4));
-      }
-    }
 
     // Drag-to-Reach preview OR animated limb position
     const getLimbTarget = (k) => {
