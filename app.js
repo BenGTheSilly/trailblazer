@@ -2582,10 +2582,25 @@
 
   function registerServiceWorker() {
     if ('serviceWorker' in navigator) {
+      let refreshing = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!refreshing) {
+          refreshing = true;
+          window.location.reload();
+        }
+      });
+
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {
-          // Service worker registration may fail on non-HTTPS non-localhost origins.
-        });
+        navigator.serviceWorker
+          .register('./sw.js')
+          .then((reg) => {
+            if (reg && typeof reg.update === 'function') {
+              reg.update().catch(() => {});
+            }
+          })
+          .catch(() => {
+            // Service worker registration may fail on non-HTTPS non-localhost origins.
+          });
       });
     }
   }

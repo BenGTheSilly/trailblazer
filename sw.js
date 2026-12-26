@@ -1,12 +1,12 @@
-const CACHE_NAME = 'order-of-trailblazers-v14';
+const CACHE_NAME = 'order-of-trailblazers-v15';
 
 const APP_SHELL_URLS = [
   './',
   './index.html',
-  './styles.css?v=14',
-  './app.js?v=14',
-  './assets/three/three.min.js?v=14',
-  './game.js?v=14',
+  './styles.css?v=15',
+  './app.js?v=15',
+  './assets/three/three.min.js?v=15',
+  './game.js?v=15',
   './manifest.json?v=8',
   './assets/leaflet/leaflet.css?v=6',
   './assets/leaflet/leaflet.js?v=6',
@@ -55,7 +55,7 @@ self.addEventListener('fetch', (event) => {
   // Network-first for app shell (index.html, styles.css, app.js, manifest.json) and crag/climb JSON
   // so fresh updates land immediately when online, falling back to cache only when offline.
   if (
-    url.pathname === '/' ||
+    url.pathname.endsWith('/') ||
     url.pathname.endsWith('/index.html') ||
     url.pathname.endsWith('/styles.css') ||
     url.pathname.endsWith('/app.js') ||
@@ -68,7 +68,7 @@ self.addEventListener('fetch', (event) => {
     (url.pathname.includes('/data/climbs/') && url.pathname.endsWith('.json'))
   ) {
     event.respondWith(
-      fetch(request)
+      fetch(new Request(request, { cache: 'no-store' }))
         .then((response) => {
           if (response && response.ok) {
             const copy = response.clone();
