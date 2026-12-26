@@ -4,6 +4,7 @@
   const PROFILE_KEY = 'oot_game_profile';
   const LEGACY_BEST_KEY = 'oot_climb_best_ft';
   const MAX_ARM_REACH = 1.95;
+  const MAX_DYNO_REACH = 2.85;
   const MAX_LEG_REACH = 2.15;
   const CRACK_REACH_RADIUS = 2.35;
 
@@ -23,12 +24,12 @@
   };
 
   const HOLD_TYPES = {
-    Jug: { drain: 2.5, recover: 3.5, color: 0xD96B27, label: 'Jug' },
-    Crimp: { drain: 10.5, recover: 0, color: 0xB83A24, label: 'Crimp' },
-    Pinch: { drain: 8.5, recover: 0, color: 0xBF5617, label: 'Pinch' },
-    Sloper: { drain: 12.5, recover: 0, color: 0xE8D2B5, label: 'Sloper' },
-    Pocket: { drain: 7.5, recover: 0, color: 0x3A2218, label: 'Pocket' },
-    Foothold: { drain: 1.5, recover: 1.2, color: 0xD6BA94, label: 'Foothold' }
+    Jug: { drain: 2.4, recover: 3.6, color: 0xD96B27, label: 'Jug' },
+    Crimp: { drain: 10.2, recover: 0, color: 0xB83A24, label: 'Crimp' },
+    Pinch: { drain: 8.2, recover: 0, color: 0xBF5617, label: 'Pinch' },
+    Sloper: { drain: 12.0, recover: 0, color: 0xE8D2B5, label: 'Sloper' },
+    Pocket: { drain: 7.4, recover: 0, color: 0x3A2218, label: 'Pocket' },
+    Foothold: { drain: 1.4, recover: 1.3, color: 0xD6BA94, label: 'Foothold' }
   };
 
   const GEAR_CATALOG = {
@@ -117,6 +118,7 @@
 
     pauseOverlay: document.getElementById('climb-pause-overlay'),
     pauseResumeBtn: document.getElementById('pause-resume-btn'),
+    pauseSoundBtn: document.getElementById('pause-sound-btn'),
     pauseLockerBtn: document.getElementById('pause-locker-btn'),
     pauseRestartBtn: document.getElementById('pause-restart-btn'),
     pauseExitBtn: document.getElementById('pause-exit-btn')
@@ -124,7 +126,110 @@
 
   if (!els.openBtn || !els.modal) return;
 
-  /* ---------------- Shark Face Rock Isolation ---------------- */
+  /* ---------------- Synthesized Web Audio SFX & Wind Ambience ---------------- */
+  const sfx = {
+    enabled: true,
+    ctx: null,
+    windGain: null
+  };
+
+  function ensureAudio() {
+    if (!sfx.enabled) return null;
+    try {
+      if (!sfx.ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        sfx.ctx = new AC();
+        startWindAmbience();
+      }
+      if (sfx.ctx.state === 'suspended') {
+        sfx.ctx.resume().catch(() => {});
+      }
+      return sfx.ctx;
+    } catch {
+      return null;
+    }
+  }
+
+  function startWindAmbience() {
+    if (!sfx.ctx || sfx.windGain) return;
+    const bufSize = sfx.ctx.sampleRate * 2;
+    const buf = sfx.ctx.createBuffer(1, bufSize, sfx.ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
+
+    const src = sfx.ctx.createBufferSource();
+    src.buffer = buf;
+    src.loop = true;
+
+    const filter = sfx.ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.value = 320;
+
+    const gain = sfx.ctx.createGain();
+    gain.gain.value = sfx.enabled ? 0.025 : 0;
+
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(sfx.ctx.destination);
+    src.start();
+    sfx.windGain = gain;
+  }
+
+  function playTone(freq, duration, type, volume, endFreq) {
+    const ctx = ensureAudio();
+    if (!ctx || !sfx.enabled) return;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = type || 'sine';
+    osc.frequency.setValueAtTime(freq, ctx.currentTime);
+    if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, ctx.currentTime + duration);
+    g.gain.setValueAtTime(volume, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+    osc.connect(g);
+    g.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + duration);
+  }
+
+  function playGrabSfx() {
+    playTone(135, 0.08, 'triangle', 0.12, 70);
+  }
+
+  function playChalkSfx() {
+    const ctx = ensureAudio();
+    if (!ctx || !sfx.enabled) return;
+    const bufSize = Math.floor(ctx.sampleRate * 0.14);
+    const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < bufSize; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / bufSize);
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    const bp = ctx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.value = 1800;
+    const g = ctx.createGain();
+    g.gain.value = 0.08;
+    src.connect(bp);
+    bp.connect(g);
+    g.connect(ctx.destination);
+    src.start();
+  }
+
+  function playGearSfx() {
+    playTone(920, 0.11, 'triangle', 0.11, 640);
+  }
+
+  function playBinerClinkSfx() {
+    playTone(1950, 0.09, 'sine', 0.1, 2400);
+    setTimeout(() => playTone(2600, 0.08, 'sine', 0.08, 2200), 35);
+  }
+
+  function playDynoSfx() {
+    playTone(180, 0.22, 'sawtooth', 0.08, 420);
+  }
+
+  /* ---------------- Shark Face Rock Background Isolation ---------------- */
   let isolatedSharkCanvas = null;
   const sharkImg = new Image();
   sharkImg.onload = () => {
@@ -246,7 +351,6 @@
       ctx.fillRect(0, 0, 512, 90);
     }
 
-    // Back-print logo centered on the back face (+Z UV region: center of texture)
     const lx = 256;
     const ly = 256;
     if (logo.kind === 'shark' && isolatedSharkCanvas) {
@@ -317,11 +421,11 @@
     return tex;
   }
 
-  /* ---------------- 3D Sculpted Climber Rig ---------------- */
-  function createClimberRig() {
+  /* ---------------- High-Detail Sculpted 3D Climber Rig (LatheGeometry) ---------------- */
+  function buildClimberRig() {
     const group = new THREE.Group();
 
-    const skinMat = new THREE.MeshStandardMaterial({ color: 0xD99B72, roughness: 0.7 });
+    const skinMat = new THREE.MeshStandardMaterial({ color: 0xD99B72, roughness: 0.68 });
     const hairMat = new THREE.MeshStandardMaterial({ color: 0x26140D, roughness: 0.85 });
     const helmetMat = new THREE.MeshStandardMaterial({ color: 0xFAF0E1, roughness: 0.35 });
     const stripeMat = new THREE.MeshStandardMaterial({ color: 0xD96B27, roughness: 0.4 });
@@ -329,68 +433,183 @@
 
     const shirtMat = new THREE.MeshStandardMaterial({ map: createShirtTexture(), roughness: 0.8 });
     const sleeveMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(getEquippedItem('shirts').primary), roughness: 0.8 });
-    const pantsMat = new THREE.MeshStandardMaterial({ color: getEquippedItem('pants').color, roughness: 0.85 });
+    const pantsMat = new THREE.MeshStandardMaterial({ color: getEquippedItem('pants').color, roughness: 0.84 });
     const harnessMat = new THREE.MeshStandardMaterial({ color: getEquippedItem('harnesses').primary, roughness: 0.6 });
-    const shoeMat = new THREE.MeshStandardMaterial({ color: getEquippedItem('shoes').body, roughness: 0.75 });
-    const shoeHeelMat = new THREE.MeshStandardMaterial({ color: getEquippedItem('shoes').heel, roughness: 0.5 });
+    const shoeMat = new THREE.MeshStandardMaterial({ color: getEquippedItem('shoes').body, roughness: 0.72 });
+    const shoeHeelMat = new THREE.MeshStandardMaterial({ color: getEquippedItem('shoes').heel, roughness: 0.48 });
 
-    // Torso (3D fitted T-shirt box/cylinder rotated so back texture faces +Z camera)
-    const torso = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.72, 0.30), shirtMat);
+    // 1. Athletic V-Taper LatheGeometry Torso + Hem Fold + Collar Ring
+    const torsoPts = [
+      new THREE.Vector2(0.01, -0.36),
+      new THREE.Vector2(0.22, -0.36),
+      new THREE.Vector2(0.20, -0.28),
+      new THREE.Vector2(0.19, -0.10),
+      new THREE.Vector2(0.24, 0.14),
+      new THREE.Vector2(0.28, 0.30),
+      new THREE.Vector2(0.16, 0.36),
+      new THREE.Vector2(0.09, 0.37)
+    ];
+    const torsoGeo = new THREE.LatheGeometry(torsoPts, 20);
+    torsoGeo.scale(1.06, 1.0, 0.64);
+    const torso = new THREE.Mesh(torsoGeo, shirtMat);
+    torso.rotation.y = Math.PI; // Back print faces +Z camera
     torso.castShadow = true;
     group.add(torso);
 
-    // Harness waist belt & chalk bag
-    const harnessBelt = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.14, 0.34), harnessMat);
-    harnessBelt.position.set(0, -0.32, 0);
-    harnessBelt.castShadow = true;
-    group.add(harnessBelt);
+    const collar = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.022, 8, 16), sleeveMat);
+    collar.rotation.x = Math.PI / 2;
+    collar.position.set(0, 0.36, 0);
+    group.add(collar);
 
-    const chalkBag = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.07, 0.18, 12), new THREE.MeshStandardMaterial({ color: 0xE8D2B5, roughness: 0.9 }));
-    chalkBag.position.set(0, -0.34, 0.21);
+    // Rounded deltoid shoulders
+    for (const sx of [-0.26, 0.26]) {
+      const deltoid = new THREE.Mesh(new THREE.SphereGeometry(0.105, 12, 10), sleeveMat);
+      deltoid.position.set(sx, 0.25, 0);
+      deltoid.castShadow = true;
+      group.add(deltoid);
+    }
+
+    // 2. Pro Harness: Contoured Waistbelt + Two Leg Loops + Gear Rack + Chalk Bag
+    const waistBelt = new THREE.Mesh(new THREE.TorusGeometry(0.21, 0.048, 10, 20), harnessMat);
+    waistBelt.rotation.x = Math.PI / 2;
+    waistBelt.scale.set(1.08, 0.68, 1);
+    waistBelt.position.set(0, -0.30, 0);
+    waistBelt.castShadow = true;
+    group.add(waistBelt);
+
+    for (const lx of [-0.14, 0.14]) {
+      const legLoop = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.028, 8, 16), harnessMat);
+      legLoop.rotation.x = Math.PI / 2;
+      legLoop.position.set(lx, -0.46, 0);
+      group.add(legLoop);
+
+      // Dangling anodized Nuts & Cams on rear gear loops
+      const rackGear = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.036, 0),
+        new THREE.MeshStandardMaterial({ color: lx < 0 ? 0xD96B27 : 0xEAB308, metalness: 0.5, roughness: 0.35 })
+      );
+      rackGear.position.set(lx * 1.45, -0.38, 0.14);
+      group.add(rackGear);
+    }
+
+    const chalkBag = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.065, 0.17, 12), new THREE.MeshStandardMaterial({ color: 0xE8D2B5, roughness: 0.9 }));
+    chalkBag.position.set(0, -0.33, 0.19);
     chalkBag.castShadow = true;
     group.add(chalkBag);
 
-    // Neck, Head, Sculpted Hair, Helmet
-    const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.10, 0.14, 10), skinMat);
-    neck.position.set(0, 0.42, 0);
-    group.add(neck);
+    // 3. Detailed Head, Ears, Jawline, Layered Dark Hair & Vented Helmet with Chin Strap + Dial
+    const headGroup = new THREE.Group();
+    headGroup.position.set(0, 0.42, 0);
+    group.add(headGroup);
 
-    const head = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 14), skinMat);
-    head.position.set(0, 0.58, 0);
+    const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.095, 0.15, 12), skinMat);
+    neck.position.set(0, 0.03, 0);
+    headGroup.add(neck);
+
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.175, 18, 14), skinMat);
+    head.position.set(0, 0.18, 0);
+    head.scale.set(0.95, 1.08, 1.0);
     head.castShadow = true;
-    group.add(head);
+    headGroup.add(head);
 
-    const hair = new THREE.Mesh(new THREE.SphereGeometry(0.19, 14, 12, 0, Math.PI * 2, 0.35, Math.PI * 0.65), hairMat);
-    hair.position.set(0, 0.56, 0.02);
-    group.add(hair);
+    for (const ex of [-0.165, 0.165]) {
+      const ear = new THREE.Mesh(new THREE.SphereGeometry(0.036, 8, 8), skinMat);
+      ear.position.set(ex, 0.17, 0.01);
+      headGroup.add(ear);
+    }
 
-    const helmet = new THREE.Mesh(new THREE.SphereGeometry(0.20, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.55), helmetMat);
-    helmet.position.set(0, 0.61, 0);
+    const hairCap = new THREE.Mesh(new THREE.SphereGeometry(0.185, 16, 12, 0, Math.PI * 2, 0.25, Math.PI * 0.72), hairMat);
+    hairCap.position.set(0, 0.17, 0.02);
+    headGroup.add(hairCap);
+
+    const napeHair = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.10, 0.11, 12), hairMat);
+    napeHair.position.set(0, 0.07, 0.07);
+    headGroup.add(napeHair);
+
+    const helmet = new THREE.Mesh(new THREE.SphereGeometry(0.20, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.54), helmetMat);
+    helmet.position.set(0, 0.21, 0);
     helmet.castShadow = true;
-    group.add(helmet);
+    headGroup.add(helmet);
 
-    const helmetStripe = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.11, 0.36), stripeMat);
-    helmetStripe.position.set(0, 0.75, 0);
-    group.add(helmetStripe);
+    const helmetStripe = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.10, 0.36), stripeMat);
+    helmetStripe.position.set(0, 0.34, 0);
+    headGroup.add(helmetStripe);
 
-    // Limbs (Upper & Lower segments + Hand/Shoe)
+    const rearDial = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.03, 10), stripeMat);
+    rearDial.rotation.x = Math.PI / 2;
+    rearDial.position.set(0, 0.19, 0.19);
+    headGroup.add(rearDial);
+
+    // 4. Tapered LatheGeometry Pants & Downturned Climbing Shoes + Articulated Hands
+    const pantSegPts = [
+      new THREE.Vector2(0.068, -0.5),
+      new THREE.Vector2(0.088, 0.0),
+      new THREE.Vector2(0.105, 0.5)
+    ];
+    const pantSegGeo = new THREE.LatheGeometry(pantSegPts, 12);
+
+    const makeHandGroup = () => {
+      const hg = new THREE.Group();
+      const palm = new THREE.Mesh(new THREE.SphereGeometry(0.058, 10, 10), chalkMat);
+      palm.scale.set(1.1, 0.9, 0.65);
+      hg.add(palm);
+
+      const thumb = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.018, 0.065, 6), chalkMat);
+      thumb.position.set(-0.05, 0.02, -0.02);
+      thumb.rotation.z = 0.6;
+      hg.add(thumb);
+
+      for (let f = -1.5; f <= 1.5; f += 1) {
+        const finger = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.015, 0.07, 6), chalkMat);
+        finger.position.set(f * 0.025, 0.06, -0.02);
+        finger.rotation.x = 0.45;
+        hg.add(finger);
+      }
+      return hg;
+    };
+
     const makeArm = () => {
-      const upper = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.075, 1, 10), sleeveMat);
-      const fore = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.055, 1, 10), skinMat);
-      const hand = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 10), chalkMat);
-      upper.castShadow = fore.castShadow = hand.castShadow = true;
+      const upper = new THREE.Mesh(new THREE.CylinderGeometry(0.082, 0.068, 1, 10), sleeveMat);
+      const fore = new THREE.Mesh(new THREE.CylinderGeometry(0.064, 0.050, 1, 10), skinMat);
+      const hand = makeHandGroup();
+      upper.castShadow = fore.castShadow = true;
       return { upper, fore, hand };
     };
 
+    const makeShoeGroup = () => {
+      const sg = new THREE.Group();
+      const shoePts = [
+        new THREE.Vector2(0.01, -0.14),
+        new THREE.Vector2(0.062, -0.10),
+        new THREE.Vector2(0.072, 0.02),
+        new THREE.Vector2(0.058, 0.12),
+        new THREE.Vector2(0.01, 0.14)
+      ];
+      const bodyGeo = new THREE.LatheGeometry(shoePts, 12);
+      bodyGeo.rotateX(Math.PI / 2);
+      bodyGeo.scale(1.0, 0.72, 1.0);
+      const body = new THREE.Mesh(bodyGeo, shoeMat);
+      body.castShadow = true;
+      sg.add(body);
+
+      const rand = new THREE.Mesh(new THREE.TorusGeometry(0.062, 0.016, 6, 12), shoeHeelMat);
+      rand.rotation.x = Math.PI / 2;
+      rand.position.set(0, -0.01, 0.06);
+      sg.add(rand);
+
+      const strap = new THREE.Mesh(new THREE.CylinderGeometry(0.066, 0.066, 0.03, 10), shoeHeelMat);
+      strap.position.set(0, 0.02, -0.01);
+      sg.add(strap);
+      return sg;
+    };
+
     const makeLeg = () => {
-      const thigh = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.088, 1, 10), pantsMat);
-      const calf = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.065, 1, 10), pantsMat);
-      const foot = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.10, 0.24), shoeMat);
-      const heel = new THREE.Mesh(new THREE.BoxGeometry(0.145, 0.05, 0.08), shoeHeelMat);
-      heel.position.set(0, -0.02, 0.09);
-      foot.add(heel);
-      thigh.castShadow = calf.castShadow = foot.castShadow = true;
-      return { thigh, calf, foot };
+      const thigh = new THREE.Mesh(pantSegGeo, pantsMat);
+      const calf = new THREE.Mesh(pantSegGeo, pantsMat);
+      const knee = new THREE.Mesh(new THREE.SphereGeometry(0.088, 10, 10), pantsMat);
+      const foot = makeShoeGroup();
+      thigh.castShadow = calf.castShadow = true;
+      return { thigh, calf, knee, foot };
     };
 
     const arms = { lh: makeArm(), rh: makeArm() };
@@ -398,10 +617,11 @@
 
     const limbMeshes = new THREE.Group();
     for (const a of [arms.lh, arms.rh]) limbMeshes.add(a.upper, a.fore, a.hand);
-    for (const l of [legs.lf, legs.rf]) limbMeshes.add(l.thigh, l.calf, l.foot);
+    for (const l of [legs.lf, legs.rf]) limbMeshes.add(l.thigh, l.calf, l.knee, l.foot);
 
     return {
       group,
+      headGroup,
       limbMeshes,
       torso,
       shirtMat,
@@ -478,20 +698,19 @@
     scene.background = new THREE.Color(0xF3E5D0);
 
     const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 30);
-    camera.position.set(0, 0.1, 3.6);
+    camera.position.set(0, 0.12, 3.5);
 
     scene.add(new THREE.HemisphereLight(0xFAF0E1, 0x8F2817, 0.85));
-    const dir = new THREE.DirectionalLight(0xFFF3E0, 1.2);
+    const dir = new THREE.DirectionalLight(0xFFF3E0, 1.25);
     dir.position.set(2, 3, 4);
     scene.add(dir);
 
-    const rig = createClimberRig();
+    const rig = buildClimberRig();
     const container = new THREE.Group();
     container.add(rig.group);
     container.add(rig.limbMeshes);
     scene.add(container);
 
-    // Pose climber in locker preview
     const lArm = solve3DIK(new THREE.Vector3(-0.28, 0.25, 0), new THREE.Vector3(-0.62, 0.65, 0.15), 0.52, 0.52, 0.9, -1);
     const rArm = solve3DIK(new THREE.Vector3(0.28, 0.25, 0), new THREE.Vector3(0.62, 0.55, 0.15), 0.52, 0.52, 0.9, 1);
     alignCylinder(rig.arms.lh.upper, new THREE.Vector3(-0.28, 0.25, 0), lArm.joint);
@@ -505,9 +724,11 @@
     const rLeg = solve3DIK(new THREE.Vector3(0.16, -0.36, 0), new THREE.Vector3(0.28, -1.15, 0.05), 0.52, 0.52, 0.9, 1);
     alignCylinder(rig.legs.lf.thigh, new THREE.Vector3(-0.16, -0.36, 0), lLeg.joint);
     alignCylinder(rig.legs.lf.calf, lLeg.joint, lLeg.end);
+    rig.legs.lf.knee.position.copy(lLeg.joint);
     rig.legs.lf.foot.position.copy(lLeg.end);
     alignCylinder(rig.legs.rf.thigh, new THREE.Vector3(0.16, -0.36, 0), rLeg.joint);
     alignCylinder(rig.legs.rf.calf, rLeg.joint, rLeg.end);
+    rig.legs.rf.knee.position.copy(rLeg.joint);
     rig.legs.rf.foot.position.copy(rLeg.end);
 
     locker3D = { renderer, scene, camera, rig, container, rafId: null };
@@ -564,13 +785,24 @@
     placedGear: [],
     lastClippedY: 0,
     whipper: null,
+    dynoAnim: null,
     gameOver: false,
+    weightShiftX: 0,
+    barnDoorRoll: 0,
+    lookTarget: new THREE.Vector3(0, 2.5, 0),
     limbs: {
       lh: new THREE.Vector3(-0.65, 2.2, 0.25),
       rh: new THREE.Vector3(0.65, 2.3, 0.25),
-      lf: new THREE.Vector3(-0.45, 0.7, 0.2),
-      rf: new THREE.Vector3(0.45, 0.7, 0.2)
-    }
+      lf: new THREE.Vector3(-0.45, 0.7, 0.22),
+      rf: new THREE.Vector3(0.45, 0.7, 0.22)
+    },
+    limbRender: {
+      lh: new THREE.Vector3(-0.65, 2.2, 0.25),
+      rh: new THREE.Vector3(0.65, 2.3, 0.25),
+      lf: new THREE.Vector3(-0.45, 0.7, 0.22),
+      rf: new THREE.Vector3(0.45, 0.7, 0.22)
+    },
+    limbAnims: {}
   };
 
   let world3D = null;
@@ -705,7 +937,6 @@
       rim.position.set(-6, 4, 5);
       scene.add(rim);
 
-      // Valley floor & distant 3D mountain ridges
       const valley = new THREE.Mesh(
         new THREE.PlaneGeometry(120, 120),
         new THREE.MeshStandardMaterial({ color: 0xD6BA94, roughness: 0.95 })
@@ -725,16 +956,15 @@
       const worldGroup = new THREE.Group();
       scene.add(worldGroup);
 
-      const rig = createClimberRig();
+      const rig = buildClimberRig();
       scene.add(rig.group);
       scene.add(rig.limbMeshes);
 
-      // Chalk dust particle system
-      const pCount = 48;
+      const pCount = 52;
       const pPos = new Float32Array(pCount * 3);
       const pGeo = new THREE.BufferGeometry();
       pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-      const pMat = new THREE.PointsMaterial({ color: 0xFAF0E1, size: 0.14, transparent: true, opacity: 0.85 });
+      const pMat = new THREE.PointsMaterial({ color: 0xFAF0E1, size: 0.14, transparent: true, opacity: 0.88 });
       const chalkPoints = new THREE.Points(pGeo, pMat);
       scene.add(chalkPoints);
 
@@ -753,10 +983,8 @@
       };
     }
 
-    // Clear previous run meshes
     while (world3D.worldGroup.children.length > 0) {
-      const child = world3D.worldGroup.children[0];
-      world3D.worldGroup.remove(child);
+      world3D.worldGroup.remove(world3D.worldGroup.children[0]);
     }
     if (world3D.ropeMesh) {
       world3D.scene.remove(world3D.ropeMesh);
@@ -777,8 +1005,12 @@
     game.placedGear = [];
     game.lastClippedY = 0;
     game.whipper = null;
+    game.dynoAnim = null;
     game.gameOver = false;
     game.paused = false;
+    game.weightShiftX = 0;
+    game.barnDoorRoll = 0;
+    game.limbAnims = {};
 
     const startHolds = [
       { id: 'h-lf', x: -0.45, y: 0.7, type: 'Foothold' },
@@ -786,38 +1018,68 @@
       { id: 'h-lh', x: -0.62, y: 2.15, type: 'Jug' },
       { id: 'h-rh', x: 0.62, y: 2.25, type: 'Jug' }
     ];
-    for (const h of startHolds) addHold3D(h.id, h.x, h.y, h.type);
+    for (const h of startHolds) addOrganicHold3D(h.id, h.x, h.y, h.type);
 
     game.limbs.lf.set(-0.45, 0.7, 0.22);
     game.limbs.rf.set(0.45, 0.7, 0.22);
     game.limbs.lh.set(-0.62, 2.15, 0.24);
     game.limbs.rh.set(0.62, 2.25, 0.24);
 
+    for (const k of ['lh', 'rh', 'lf', 'rf']) game.limbRender[k].copy(game.limbs[k]);
+
     generateCliff3DUpTo(26);
     els.gameOverOverlay.hidden = true;
     els.pauseOverlay.hidden = true;
-    els.statusMsg.textContent = 'Tap 3D holds to climb! Move next to a crack to place Nuts/Cams.';
+    els.statusMsg.textContent = 'Tap holds to climb! Yellow-ringed holds are Dyno jumps.';
     updateHud();
     updateClimberPose3D();
     updateRope3D();
   }
 
-  function addHold3D(id, x, y, type) {
+  /* ---------------- Organic Sculpted 3D Holds (IcosahedronGeometry) ---------------- */
+  function addOrganicHold3D(id, x, y, type) {
     const info = HOLD_TYPES[type] || HOLD_TYPES.Jug;
-    let geo;
-    if (type === 'Jug') geo = new THREE.BoxGeometry(0.42, 0.22, 0.34);
-    else if (type === 'Crimp') geo = new THREE.BoxGeometry(0.36, 0.09, 0.20);
-    else if (type === 'Pinch') geo = new THREE.BoxGeometry(0.18, 0.38, 0.26);
-    else if (type === 'Sloper') geo = new THREE.SphereGeometry(0.20, 12, 10);
-    else if (type === 'Pocket') geo = new THREE.TorusGeometry(0.14, 0.06, 8, 14);
-    else geo = new THREE.BoxGeometry(0.26, 0.12, 0.22);
+    const geo = new THREE.IcosahedronGeometry(0.18, 1);
+    const pos = geo.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const vx = pos.getX(i);
+      const vy = pos.getY(i);
+      const vz = pos.getZ(i);
+      const n = 1 + 0.22 * Math.sin(vx * 9 + x) * Math.cos(vy * 7 + y);
+      pos.setXYZ(i, vx * n, vy * n, vz * n);
+    }
+    geo.computeVertexNormals();
 
-    const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: info.color, roughness: 0.72 }));
+    if (type === 'Jug') geo.scale(1.25, 0.72, 1.05);
+    else if (type === 'Crimp') geo.scale(1.15, 0.34, 0.65);
+    else if (type === 'Pinch') geo.scale(0.55, 1.15, 0.85);
+    else if (type === 'Sloper') geo.scale(1.1, 0.85, 0.9);
+    else if (type === 'Pocket') geo.scale(0.85, 0.75, 0.5);
+    else geo.scale(0.8, 0.45, 0.65);
+
+    const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: info.color, roughness: 0.75 }));
     mesh.position.set(x, y, 0.14);
     mesh.castShadow = true;
     mesh.receiveShadow = true;
 
-    const holdData = { id, x, y, type, mesh };
+    // Chalk smudge on top of hold
+    const chalk = new THREE.Mesh(
+      new THREE.SphereGeometry(0.06, 6, 6),
+      new THREE.MeshBasicMaterial({ color: 0xFAF0E1, transparent: true, opacity: 0.65 })
+    );
+    chalk.scale.set(1.4, 0.4, 0.8);
+    chalk.position.set(0, 0.08, 0.05);
+    mesh.add(chalk);
+
+    // Dyno highlight ring (visible when hold is in Dyno range)
+    const dynoRing = new THREE.Mesh(
+      new THREE.RingGeometry(0.22, 0.27, 16),
+      new THREE.MeshBasicMaterial({ color: 0xEAB308, side: THREE.DoubleSide, visible: false })
+    );
+    dynoRing.position.set(0, 0, 0.12);
+    mesh.add(dynoRing);
+
+    const holdData = { id, x, y, type, mesh, dynoRing };
     mesh.userData.hold = holdData;
     world3D.worldGroup.add(mesh);
     game.holds.push(holdData);
@@ -828,7 +1090,6 @@
     let y = game.maxGenY;
 
     while (y < targetY) {
-      // Displaced 3D sandstone cliff chunk (height 8m)
       const geo = new THREE.PlaneGeometry(7.2, 8.2, 10, 10);
       const pos = geo.attributes.position;
       for (let i = 0; i < pos.count; i++) {
@@ -843,21 +1104,20 @@
       cliff.receiveShadow = true;
       world3D.worldGroup.add(cliff);
 
-      // Holds & Cracks in this 8m chunk
       for (let hy = Math.max(2.9, y + 0.8); hy < y + 8; hy += 0.95) {
         const count = 2 + Math.floor(Math.random() * 2);
         for (let i = 0; i < count; i++) {
           const hx = (Math.random() * 4.4) - 2.2;
           const jy = hy + (Math.random() * 0.36 - 0.18);
           const type = holdKeys[Math.floor(Math.random() * holdKeys.length)];
-          addHold3D(`h-${game.holds.length}`, hx, jy, type);
+          addOrganicHold3D(`h-${game.holds.length}`, hx, jy, type);
         }
 
         if (Math.random() < 0.55) {
           const crackType = Math.random() < 0.5 ? 'Nut Crack' : 'Cam Crack';
           const cx = (Math.random() * 3.8) - 1.9;
           const crackMesh = new THREE.Mesh(
-            new THREE.BoxGeometry(crackType === 'Cam Crack' ? 0.14 : 0.08, 0.85, 0.12),
+            new THREE.CylinderGeometry(crackType === 'Cam Crack' ? 0.07 : 0.04, 0.03, 0.85, 6),
             new THREE.MeshStandardMaterial({ color: 0x26140D, roughness: 0.95 })
           );
           crackMesh.position.set(cx, hy + 0.25, 0.04);
@@ -897,17 +1157,29 @@
     const activeY = game.whipper ? game.whipper.currentY : waist.y;
     const dy = activeY - waist.y;
 
-    rig.group.position.set(waist.x, activeY, waist.z);
+    // 3-Points-of-Contact & Barn-Door Balance
+    const handCenterX = (game.limbs.lh.x + game.limbs.rh.x) / 2;
+    const footCenterX = (game.limbs.lf.x + game.limbs.rf.x) / 2;
+    const targetRoll = Math.max(-0.26, Math.min(0.26, (handCenterX - footCenterX) * 0.28));
+    game.barnDoorRoll += (targetRoll - game.barnDoorRoll) * 0.15;
 
-    const lhT = game.limbs.lh.clone().add(new THREE.Vector3(0, dy, 0));
-    const rhT = game.limbs.rh.clone().add(new THREE.Vector3(0, dy, 0));
-    const lfT = game.limbs.lf.clone().add(new THREE.Vector3(0, dy, 0));
-    const rfT = game.limbs.rf.clone().add(new THREE.Vector3(0, dy, 0));
+    const crouchZ = game.dynoAnim ? Math.sin(game.dynoAnim.t * Math.PI) * 0.25 : 0;
+    rig.group.position.set(waist.x + game.weightShiftX * 0.12, activeY, waist.z + crouchZ);
+    rig.group.rotation.z = -game.barnDoorRoll;
 
-    const lSh = new THREE.Vector3(waist.x - 0.28, activeY + 0.25, waist.z);
-    const rSh = new THREE.Vector3(waist.x + 0.28, activeY + 0.25, waist.z);
-    const lHip = new THREE.Vector3(waist.x - 0.16, activeY - 0.36, waist.z);
-    const rHip = new THREE.Vector3(waist.x + 0.16, activeY - 0.36, waist.z);
+    // Head looks up toward target hold
+    const lookDy = Math.max(-0.3, Math.min(0.55, game.lookTarget.y - (activeY + 0.5)));
+    rig.headGroup.rotation.x = lookDy * 0.55;
+
+    const lhT = game.limbRender.lh.clone().add(new THREE.Vector3(0, dy, 0));
+    const rhT = game.limbRender.rh.clone().add(new THREE.Vector3(0, dy, 0));
+    const lfT = game.limbRender.lf.clone().add(new THREE.Vector3(0, dy, 0));
+    const rfT = game.limbRender.rf.clone().add(new THREE.Vector3(0, dy, 0));
+
+    const lSh = new THREE.Vector3(waist.x - 0.28, activeY + 0.25, waist.z + crouchZ);
+    const rSh = new THREE.Vector3(waist.x + 0.28, activeY + 0.25, waist.z + crouchZ);
+    const lHip = new THREE.Vector3(waist.x - 0.16, activeY - 0.36, waist.z + crouchZ);
+    const rHip = new THREE.Vector3(waist.x + 0.16, activeY - 0.36, waist.z + crouchZ);
 
     const lArm = solve3DIK(lSh, lhT, 0.52, 0.52, 1, -1);
     const rArm = solve3DIK(rSh, rhT, 0.52, 0.52, 1, 1);
@@ -922,9 +1194,11 @@
     const rLeg = solve3DIK(rHip, rfT, 0.55, 0.55, 1, 1);
     alignCylinder(rig.legs.lf.thigh, lHip, lLeg.joint);
     alignCylinder(rig.legs.lf.calf, lLeg.joint, lLeg.end);
+    rig.legs.lf.knee.position.copy(lLeg.joint);
     rig.legs.lf.foot.position.copy(lLeg.end);
     alignCylinder(rig.legs.rf.thigh, rHip, rLeg.joint);
     alignCylinder(rig.legs.rf.calf, rLeg.joint, rLeg.end);
+    rig.legs.rf.knee.position.copy(rLeg.joint);
     rig.legs.rf.foot.position.copy(rLeg.end);
   }
 
@@ -1021,12 +1295,17 @@
 
     els.clipDrawBtn.disabled = game.draws <= 0 || !nearUnclipped;
 
-    // Highlight reachable cracks in 3D
     const waist = getWaistPos3D();
     for (const c of game.cracks) {
       const inReach = Math.hypot(c.x - waist.x, c.y - (waist.y + 0.3)) <= CRACK_REACH_RADIUS;
       const alreadyPro = game.placedGear.some((g) => g.crackId === c.id);
       c.ringMesh.material.visible = inReach && !alreadyPro;
+    }
+
+    // Highlight reachable Dyno holds
+    for (const h of game.holds) {
+      const d = Math.hypot(h.x - waist.x, h.y - (waist.y + 0.25));
+      h.dynoRing.material.visible = h.y > waist.y + 0.5 && d > MAX_ARM_REACH && d <= MAX_DYNO_REACH;
     }
   }
 
@@ -1094,7 +1373,9 @@
     game.limbs.rf.set(0.4, Math.max(0.5, catchY - 0.8), 0.22);
     game.limbs.lh.set(-0.55, catchY + 0.7, 0.24);
     game.limbs.rh.set(0.55, catchY + 0.7, 0.24);
+    for (const k of ['lh', 'rh', 'lf', 'rf']) game.limbRender[k].copy(game.limbs[k]);
     game.stamina = 65;
+    playBinerClinkSfx();
     els.statusMsg.textContent = 'Gear held! Caught the whipper on your last clipped piece.';
     updateClimberPose3D();
     updateRope3D();
@@ -1115,6 +1396,7 @@
   }
 
   function handleCanvasTap(clientX, clientY) {
+    ensureAudio();
     if (!world3D || game.gameOver || game.whipper || game.paused || game.stage !== 'play') return;
 
     const rect = els.climbCanvas.getBoundingClientRect();
@@ -1136,34 +1418,60 @@
     const isFoot = limbKey === 'lf' || limbKey === 'rf';
     const rootX = waist.x + (limbKey === 'lf' || limbKey === 'lh' ? -0.25 : 0.25);
     const rootY = isFoot ? waist.y - 0.35 : waist.y + 0.25;
+    const dist = Math.hypot(bestHold.x - rootX, bestHold.y - rootY);
     const maxLimbReach = isFoot ? MAX_LEG_REACH : MAX_ARM_REACH;
 
-    if (Math.hypot(bestHold.x - rootX, bestHold.y - rootY) > maxLimbReach) {
-      els.statusMsg.textContent = 'Too far to reach! Move your feet or opposite hand closer first.';
+    const isDyno = !isFoot && dist > maxLimbReach && dist <= MAX_DYNO_REACH;
+    if (dist > maxLimbReach && !isDyno) {
+      els.statusMsg.textContent = 'Too far to reach! Move your feet up or target a yellow Dyno hold.';
       return;
     }
 
-    game.limbs[limbKey].set(bestHold.x, bestHold.y, 0.24);
-    spawnChalkBurst3D(bestHold.x, bestHold.y, 0.28);
+    const targetVec = new THREE.Vector3(bestHold.x, bestHold.y, 0.24);
+    game.limbAnims[limbKey] = {
+      start: game.limbRender[limbKey].clone(),
+      end: targetVec.clone(),
+      t: 0,
+      arcZ: isDyno ? 0.45 : 0.24
+    };
+    game.limbs[limbKey].copy(targetVec);
+    game.lookTarget.set(bestHold.x, bestHold.y, 0.2);
+    game.weightShiftX = bestHold.x < waist.x ? -1 : 1;
 
-    const info = HOLD_TYPES[bestHold.type] || HOLD_TYPES.Jug;
-    game.stamina = Math.max(0, Math.min(100, game.stamina - info.drain + info.recover));
+    if (isDyno) {
+      game.dynoAnim = { t: 0 };
+      playDynoSfx();
+      // Pull feet up slightly on Dyno catch
+      game.limbs.lf.y += 0.45;
+      game.limbs.rf.y += 0.45;
+      game.limbRender.lf.y += 0.45;
+      game.limbRender.rf.y += 0.45;
+      game.stamina = Math.max(0, game.stamina - 16);
+      els.statusMsg.textContent = `DYNO! Launched ${limbKey.toUpperCase()} to ${bestHold.type}!`;
+    } else {
+      playGrabSfx();
+      const info = HOLD_TYPES[bestHold.type] || HOLD_TYPES.Jug;
+      const footLowPenalty = !isFoot && (waist.y - Math.max(game.limbs.lf.y, game.limbs.rf.y) > 1.2) ? 4 : 0;
+      game.stamina = Math.max(0, Math.min(100, game.stamina - info.drain - footLowPenalty + info.recover));
+      els.statusMsg.textContent = `Moved ${limbKey.toUpperCase()} to ${info.label}${footLowPenalty ? ' (step feet up!)' : ''}.`;
+    }
+
+    spawnChalkBurst3D(bestHold.x, bestHold.y, 0.28);
 
     if (bestHold.y + 14 > game.maxGenY) {
       generateCliff3DUpTo(bestHold.y + 18);
     }
 
-    els.statusMsg.textContent = `Moved ${limbKey.toUpperCase()} to ${info.label}.`;
-    updateClimberPose3D();
     updateRope3D();
     updateHud();
 
     if (game.stamina <= 0) {
-      triggerWhipper('Pumped out on the wall!');
+      triggerWhipper(isDyno ? 'Missed the Dyno catch!' : 'Pumped out on the wall!');
     }
   }
 
   function placeProtection(gearKind) {
+    ensureAudio();
     if (!world3D || game.gameOver || game.whipper || game.paused) return;
     if (gearKind === 'Nut' && game.nuts <= 0) return;
     if (gearKind === 'Cam' && game.cams <= 0) return;
@@ -1210,11 +1518,13 @@
       group: gearGroup
     });
 
+    playGearSfx();
     els.statusMsg.textContent = `Placed ${gearKind} in ${nearby.type}! Tap Clip Quickdraw.`;
     updateHud();
   }
 
   function clipQuickdraw() {
+    ensureAudio();
     if (!world3D || game.gameOver || game.whipper || game.paused || game.draws <= 0) return;
     const unclipped = findNearbyUnclippedGear();
     if (!unclipped) {
@@ -1231,7 +1541,7 @@
 
     const drawStyle = getEquippedItem('quickdraws');
     const dogbone = new THREE.Mesh(
-      new THREE.BoxGeometry(0.05, 0.22, 0.05),
+      new THREE.CylinderGeometry(0.025, 0.025, 0.22, 8),
       new THREE.MeshStandardMaterial({ color: drawStyle.dogbone, roughness: 0.7 })
     );
     dogbone.position.set(0, -0.14, 0.06);
@@ -1242,15 +1552,18 @@
     biner.position.set(0, -0.25, 0.08);
     unclipped.group.add(dogbone, biner);
 
+    playBinerClinkSfx();
     updateRope3D();
     els.statusMsg.textContent = `Clipped Quickdraw to ${unclipped.type}! Rope threaded.`;
     updateHud();
   }
 
   function shakeOutRest() {
+    ensureAudio();
     if (game.gameOver || game.whipper || game.paused) return;
     const waist = getWaistPos3D();
     spawnChalkBurst3D(waist.x, waist.y + 0.2, waist.z + 0.1);
+    playChalkSfx();
     game.stamina = Math.min(100, game.stamina + 28);
     els.statusMsg.textContent = 'Shook out & chalked up! (+28 stamina)';
     updateHud();
@@ -1267,6 +1580,22 @@
     const dt = game.lastFrameMs ? Math.min(0.1, (nowMs - game.lastFrameMs) / 1000) : 0.016;
     game.lastFrameMs = nowMs;
 
+    // Smooth 3D reach arcs
+    for (const k of ['lh', 'rh', 'lf', 'rf']) {
+      const anim = game.limbAnims[k];
+      if (anim) {
+        anim.t = Math.min(1, anim.t + dt * 5.2);
+        game.limbRender[k].lerpVectors(anim.start, anim.end, anim.t);
+        game.limbRender[k].z += Math.sin(anim.t * Math.PI) * anim.arcZ;
+        if (anim.t >= 1) delete game.limbAnims[k];
+      }
+    }
+
+    if (game.dynoAnim) {
+      game.dynoAnim.t = Math.min(1, game.dynoAnim.t + dt * 3.8);
+      if (game.dynoAnim.t >= 1) game.dynoAnim = null;
+    }
+
     if (!game.gameOver && !game.whipper) {
       game.stamina = Math.max(0, game.stamina - dt * 1.4);
       const pct = Math.max(0, Math.min(100, Math.round(game.stamina)));
@@ -1280,7 +1609,6 @@
     if (game.whipper) {
       game.whipper.velocity += 0.025;
       game.whipper.currentY -= game.whipper.velocity;
-      updateClimberPose3D();
       updateRope3D();
       if (game.whipper.currentY <= game.whipper.targetY) {
         game.whipper.currentY = game.whipper.targetY;
@@ -1288,7 +1616,8 @@
       }
     }
 
-    // Update chalk particles
+    updateClimberPose3D();
+
     const pos = world3D.chalkPoints.geometry.attributes.position;
     for (let i = 0; i < world3D.chalkData.length; i++) {
       const p = world3D.chalkData[i];
@@ -1300,7 +1629,6 @@
     }
     pos.needsUpdate = true;
 
-    // Resize WebGLRenderer & smooth 3D camera tracking
     const rect = els.climbCanvas.getBoundingClientRect();
     const w = Math.max(240, Math.round(rect.width || 360));
     const h = Math.max(220, Math.round(rect.height || 420));
@@ -1327,6 +1655,7 @@
 
   /* ---------------- Modal & Pause-Only Exit Wiring ---------------- */
   function startNewClimb() {
+    ensureAudio();
     if (typeof THREE === 'undefined') {
       els.statusMsg.textContent = '3D engine loading... please retry.';
       return;
@@ -1350,6 +1679,9 @@
     if (game.rafId) {
       cancelAnimationFrame(game.rafId);
       game.rafId = null;
+    }
+    if (sfx.windGain && sfx.ctx) {
+      sfx.windGain.gain.setValueAtTime(0, sfx.ctx.currentTime);
     }
     els.pauseOverlay.hidden = true;
     els.modal.hidden = true;
@@ -1381,6 +1713,17 @@
   els.pauseResumeBtn.addEventListener('click', () => {
     game.paused = false;
     els.pauseOverlay.hidden = true;
+    if (sfx.windGain && sfx.ctx) {
+      sfx.windGain.gain.setValueAtTime(sfx.enabled ? 0.025 : 0, sfx.ctx.currentTime);
+    }
+  });
+
+  els.pauseSoundBtn.addEventListener('click', () => {
+    sfx.enabled = !sfx.enabled;
+    els.pauseSoundBtn.textContent = sfx.enabled ? 'Sound: On' : 'Sound: Off';
+    if (sfx.windGain && sfx.ctx) {
+      sfx.windGain.gain.setValueAtTime(sfx.enabled ? 0.025 : 0, sfx.ctx.currentTime);
+    }
   });
 
   els.pauseLockerBtn.addEventListener('click', () => {
