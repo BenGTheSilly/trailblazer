@@ -589,21 +589,15 @@
     const group = new THREE.Group();
     const clothBump = createClothBumpMap();
 
-    const skinMat = new THREE.MeshPhysicalMaterial({
-      color: 0xD99B72,
-      roughness: 0.56,
-      clearcoat: 0.12,
-      sheen: 0.28,
-      sheenColor: new THREE.Color(0xFFB899)
-    });
+    const skinMat = new THREE.MeshStandardMaterial({ color: 0xD99B72, roughness: 0.62 });
     const hairMat = new THREE.MeshStandardMaterial({ color: 0x26140D, roughness: 0.85 });
-    const helmetMat = new THREE.MeshPhysicalMaterial({ color: 0xFAF0E1, roughness: 0.32, clearcoat: 0.25 });
+    const helmetMat = new THREE.MeshStandardMaterial({ color: 0xFAF0E1, roughness: 0.35 });
     const stripeMat = new THREE.MeshStandardMaterial({ color: 0xD96B27, roughness: 0.4 });
     const chalkMat = new THREE.MeshStandardMaterial({ color: 0xFAF0E1, roughness: 0.9 });
 
-    const shirtMat = new THREE.MeshPhysicalMaterial({ map: createShirtTexture(), bumpMap: clothBump, bumpScale: 0.015, roughness: 0.8 });
-    const sleeveMat = new THREE.MeshPhysicalMaterial({ color: new THREE.Color(getEquippedItem('shirts').primary), bumpMap: clothBump, bumpScale: 0.012, roughness: 0.8 });
-    const pantsMat = new THREE.MeshPhysicalMaterial({ color: getEquippedItem('pants').color, bumpMap: clothBump, bumpScale: 0.016, roughness: 0.84 });
+    const shirtMat = new THREE.MeshStandardMaterial({ map: createShirtTexture(), bumpMap: clothBump, bumpScale: 0.015, roughness: 0.8 });
+    const sleeveMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(getEquippedItem('shirts').primary), bumpMap: clothBump, bumpScale: 0.012, roughness: 0.8 });
+    const pantsMat = new THREE.MeshStandardMaterial({ color: getEquippedItem('pants').color, bumpMap: clothBump, bumpScale: 0.016, roughness: 0.84 });
     const harnessMat = new THREE.MeshStandardMaterial({ color: getEquippedItem('harnesses').primary, roughness: 0.58 });
     const shoeMat = new THREE.MeshStandardMaterial({ color: getEquippedItem('shoes').body, roughness: 0.7 });
     const shoeHeelMat = new THREE.MeshStandardMaterial({ color: getEquippedItem('shoes').heel, roughness: 0.48 });
@@ -872,8 +866,58 @@
     mesh.quaternion.setFromUnitVectors(UP_VEC, diff.normalize());
   }
 
-  /* ---------------- Cinematic 3D Orbiting Title Screen ---------------- */
+  /* ---------------- Single Active WebGL Context Management ---------------- */
   let title3D = null;
+  let locker3D = null;
+  let world3D = null;
+
+  function disposeRendererState(stateObj) {
+    if (!stateObj) return;
+    if (stateObj.rafId) {
+      cancelAnimationFrame(stateObj.rafId);
+      stateObj.rafId = null;
+    }
+    if (stateObj.renderer) {
+      try {
+        stateObj.renderer.dispose();
+        if (typeof stateObj.renderer.forceContextLoss === 'function') {
+          stateObj.renderer.forceContextLoss();
+        }
+      } catch {
+        // ignore disposal errors
+      }
+    }
+  }
+
+  function disposeTitle3D() {
+    disposeRendererState(title3D);
+    title3D = null;
+  }
+
+  function disposeLocker3D() {
+    disposeRendererState(locker3D);
+    locker3D = null;
+  }
+
+  function disposeWorld3D() {
+    if (world3D && world3D.ropeMesh) {
+      world3D.ropeMesh.geometry.dispose();
+      world3D.ropeMesh = null;
+    }
+    disposeRendererState(world3D);
+    world3D = null;
+  }
+
+  function attachContextLostGuard(canvas, onLost) {
+    if (!canvas || canvas.dataset.ctxGuardAttached) return;
+    canvas.dataset.ctxGuardAttached = '1';
+    canvas.addEventListener('webglcontextlost', (event) => {
+      event.preventDefault();
+      onLost();
+    });
+  }
+
+  /* ---------------- Cinematic 3D Orbiting Title Screen ---------------- */
   function renderTitleBgLoop() {
     if (!title3D || game.stage !== 'title' || els.modal.hidden) {
       if (title3D && title3D.rafId) {
@@ -882,109 +926,126 @@
       }
       return;
     }
-    const rect = els.titleBgCanvas.getBoundingClientRect();
-    const w = Math.max(200, Math.round(rect.width || 360));
-    const h = Math.max(200, Math.round(rect.height || 480));
-    title3D.renderer.setSize(w, h, false);
-    title3D.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    title3D.camera.aspect = w / h;
-    title3D.camera.updateProjectionMatrix();
+    try {
+      const rect = els.titleBgCanvas.getBoundingClientRect();
+      const w = Math.max(200, Math.round(rect.width || 360));
+      const h = Math.max(200, Math.round(rect.height || 480));
+      if (w !== title3D.lastW || h !== title3D.lastH) {
+        title3D.lastW = w;
+        title3D.lastH = h;
+        title3D.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        title3D.renderer.setSize(w, h, false);
+        title3D.camera.aspect = w / h;
+        title3D.camera.updateProjectionMatrix();
+      }
 
-    title3D.angle += 0.006;
-    title3D.camera.position.set(Math.sin(title3D.angle) * 4.5, 2.2, Math.cos(title3D.angle) * 4.5);
-    title3D.camera.lookAt(0, 1.5, 0);
-    title3D.renderer.render(title3D.scene, title3D.camera);
-    title3D.rafId = requestAnimationFrame(renderTitleBgLoop);
+      title3D.angle += 0.006;
+      title3D.camera.position.set(Math.sin(title3D.angle) * 4.5, 2.2, Math.cos(title3D.angle) * 4.5);
+      title3D.camera.lookAt(0, 1.5, 0);
+      title3D.renderer.render(title3D.scene, title3D.camera);
+      title3D.rafId = requestAnimationFrame(renderTitleBgLoop);
+    } catch {
+      disposeTitle3D();
+    }
   }
 
   function startTitleBg3D() {
     if (typeof THREE === 'undefined' || !els.titleBgCanvas) return;
-    if (!title3D) {
-      const renderer = new THREE.WebGLRenderer({ canvas: els.titleBgCanvas, antialias: true });
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.outputEncoding = THREE.sRGBEncoding;
+    try {
+      if (!title3D) {
+        attachContextLostGuard(els.titleBgCanvas, disposeTitle3D);
+        const renderer = new THREE.WebGLRenderer({ canvas: els.titleBgCanvas, antialias: true });
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.outputEncoding = THREE.sRGBEncoding;
 
-      const scene = new THREE.Scene();
-      scene.background = new THREE.Color(0xE8D2B5);
-      scene.fog = new THREE.FogExp2(0xE8D2B5, 0.04);
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0xE8D2B5);
+        scene.fog = new THREE.FogExp2(0xE8D2B5, 0.04);
 
-      const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 60);
-      scene.add(new THREE.HemisphereLight(0xFAF0E1, 0x8F2817, 0.9));
-      const sun = new THREE.DirectionalLight(0xFFF3E0, 1.2);
-      sun.position.set(4, 7, 5);
-      scene.add(sun);
+        const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 60);
+        scene.add(new THREE.HemisphereLight(0xFAF0E1, 0x8F2817, 0.9));
+        const sun = new THREE.DirectionalLight(0xFFF3E0, 1.2);
+        sun.position.set(4, 7, 5);
+        scene.add(sun);
 
-      const cliff = new THREE.Mesh(
-        new THREE.ConeGeometry(2.4, 7.5, 7),
-        new THREE.MeshStandardMaterial({ color: 0xD6BA94, roughness: 0.9 })
-      );
-      cliff.position.set(0, 3.0, 0);
-      scene.add(cliff);
+        const cliff = new THREE.Mesh(
+          new THREE.ConeGeometry(2.4, 7.5, 7),
+          new THREE.MeshStandardMaterial({ color: 0xD6BA94, roughness: 0.9 })
+        );
+        cliff.position.set(0, 3.0, 0);
+        scene.add(cliff);
 
-      const pineMat = new THREE.MeshStandardMaterial({ color: 0x3A2218, roughness: 0.9 });
-      for (const [px, pz] of [[-4, -3], [4.5, -2], [-3.2, 3.5], [3.8, 3.2]]) {
-        const tree = new THREE.Mesh(new THREE.ConeGeometry(0.7, 2.4, 6), pineMat);
-        tree.position.set(px, 1.2, pz);
-        scene.add(tree);
+        const pineMat = new THREE.MeshStandardMaterial({ color: 0x3A2218, roughness: 0.9 });
+        for (const [px, pz] of [[-4, -3], [4.5, -2], [-3.2, 3.5], [3.8, 3.2]]) {
+          const tree = new THREE.Mesh(new THREE.ConeGeometry(0.7, 2.4, 6), pineMat);
+          tree.position.set(px, 1.2, pz);
+          scene.add(tree);
+        }
+
+        title3D = { renderer, scene, camera, angle: 0, lastW: 0, lastH: 0, rafId: null };
       }
-
-      title3D = { renderer, scene, camera, angle: 0, rafId: null };
-    }
-    if (!title3D.rafId) {
-      title3D.rafId = requestAnimationFrame(renderTitleBgLoop);
+      if (!title3D.rafId) {
+        title3D.rafId = requestAnimationFrame(renderTitleBgLoop);
+      }
+    } catch {
+      disposeTitle3D();
     }
   }
 
   /* ---------------- 3D Orbiting Gear Locker ---------------- */
-  let locker3D = null;
   function initLockerPreview3D() {
     if (locker3D || typeof THREE === 'undefined') return;
-    const canvas = els.lockerPreviewCanvas;
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.outputEncoding = THREE.sRGBEncoding;
-    renderer.shadowMap.enabled = true;
+    try {
+      const canvas = els.lockerPreviewCanvas;
+      attachContextLostGuard(canvas, disposeLocker3D);
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      renderer.shadowMap.enabled = true;
 
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xF3E5D0);
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0xF3E5D0);
 
-    const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 30);
-    camera.position.set(0, 0.12, 3.5);
+      const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 30);
+      camera.position.set(0, 0.12, 3.5);
 
-    scene.add(new THREE.HemisphereLight(0xFAF0E1, 0x8F2817, 0.85));
-    const dir = new THREE.DirectionalLight(0xFFF3E0, 1.25);
-    dir.position.set(2, 3, 4);
-    scene.add(dir);
+      scene.add(new THREE.HemisphereLight(0xFAF0E1, 0x8F2817, 0.85));
+      const dir = new THREE.DirectionalLight(0xFFF3E0, 1.25);
+      dir.position.set(2, 3, 4);
+      scene.add(dir);
 
-    const rig = buildClimberRig();
-    const container = new THREE.Group();
-    container.add(rig.group);
-    container.add(rig.limbMeshes);
-    scene.add(container);
+      const rig = buildClimberRig();
+      const container = new THREE.Group();
+      container.add(rig.group);
+      container.add(rig.limbMeshes);
+      scene.add(container);
 
-    const lArm = solve3DIK(new THREE.Vector3(-0.28, 0.25, 0), new THREE.Vector3(-0.62, 0.65, 0.15), 0.52, 0.52, 0.9, -1);
-    const rArm = solve3DIK(new THREE.Vector3(0.28, 0.25, 0), new THREE.Vector3(0.62, 0.55, 0.15), 0.52, 0.52, 0.9, 1);
-    alignCylinder(rig.arms.lh.upper, new THREE.Vector3(-0.28, 0.25, 0), lArm.joint);
-    alignCylinder(rig.arms.lh.fore, lArm.joint, lArm.end);
-    rig.arms.lh.elbow.position.copy(lArm.joint);
-    rig.arms.lh.hand.position.copy(lArm.end);
-    alignCylinder(rig.arms.rh.upper, new THREE.Vector3(0.28, 0.25, 0), rArm.joint);
-    alignCylinder(rig.arms.rh.fore, rArm.joint, rArm.end);
-    rig.arms.rh.elbow.position.copy(rArm.joint);
-    rig.arms.rh.hand.position.copy(rArm.end);
+      const lArm = solve3DIK(new THREE.Vector3(-0.28, 0.25, 0), new THREE.Vector3(-0.62, 0.65, 0.15), 0.52, 0.52, 0.9, -1);
+      const rArm = solve3DIK(new THREE.Vector3(0.28, 0.25, 0), new THREE.Vector3(0.62, 0.55, 0.15), 0.52, 0.52, 0.9, 1);
+      alignCylinder(rig.arms.lh.upper, new THREE.Vector3(-0.28, 0.25, 0), lArm.joint);
+      alignCylinder(rig.arms.lh.fore, lArm.joint, lArm.end);
+      rig.arms.lh.elbow.position.copy(lArm.joint);
+      rig.arms.lh.hand.position.copy(lArm.end);
+      alignCylinder(rig.arms.rh.upper, new THREE.Vector3(0.28, 0.25, 0), rArm.joint);
+      alignCylinder(rig.arms.rh.fore, rArm.joint, rArm.end);
+      rig.arms.rh.elbow.position.copy(rArm.joint);
+      rig.arms.rh.hand.position.copy(rArm.end);
 
-    const lLeg = solve3DIK(new THREE.Vector3(-0.16, -0.36, 0), new THREE.Vector3(-0.28, -1.15, 0.05), 0.52, 0.52, 0.9, -1);
-    const rLeg = solve3DIK(new THREE.Vector3(0.16, -0.36, 0), new THREE.Vector3(0.28, -1.15, 0.05), 0.52, 0.52, 0.9, 1);
-    alignCylinder(rig.legs.lf.thigh, new THREE.Vector3(-0.16, -0.36, 0), lLeg.joint);
-    alignCylinder(rig.legs.lf.calf, lLeg.joint, lLeg.end);
-    rig.legs.lf.knee.position.copy(lLeg.joint);
-    rig.legs.lf.foot.position.copy(lLeg.end);
-    alignCylinder(rig.legs.rf.thigh, new THREE.Vector3(0.16, -0.36, 0), rLeg.joint);
-    alignCylinder(rig.legs.rf.calf, rLeg.joint, rLeg.end);
-    rig.legs.rf.knee.position.copy(rLeg.joint);
-    rig.legs.rf.foot.position.copy(rLeg.end);
+      const lLeg = solve3DIK(new THREE.Vector3(-0.16, -0.36, 0), new THREE.Vector3(-0.28, -1.15, 0.05), 0.52, 0.52, 0.9, -1);
+      const rLeg = solve3DIK(new THREE.Vector3(0.16, -0.36, 0), new THREE.Vector3(0.28, -1.15, 0.05), 0.52, 0.52, 0.9, 1);
+      alignCylinder(rig.legs.lf.thigh, new THREE.Vector3(-0.16, -0.36, 0), lLeg.joint);
+      alignCylinder(rig.legs.lf.calf, lLeg.joint, lLeg.end);
+      rig.legs.lf.knee.position.copy(lLeg.joint);
+      rig.legs.lf.foot.position.copy(lLeg.end);
+      alignCylinder(rig.legs.rf.thigh, new THREE.Vector3(0.16, -0.36, 0), rLeg.joint);
+      alignCylinder(rig.legs.rf.calf, rLeg.joint, rLeg.end);
+      rig.legs.rf.knee.position.copy(rLeg.joint);
+      rig.legs.rf.foot.position.copy(rLeg.end);
 
-    locker3D = { renderer, scene, camera, rig, container, rafId: null };
+      locker3D = { renderer, scene, camera, rig, container, lastW: 0, lastH: 0, rafId: null };
+    } catch {
+      disposeLocker3D();
+    }
   }
 
   function renderLockerLoop() {
@@ -995,17 +1056,25 @@
       }
       return;
     }
-    const rect = els.lockerPreviewCanvas.getBoundingClientRect();
-    const w = Math.max(160, Math.round(rect.width || 220));
-    const h = Math.max(140, Math.round(rect.height || 195));
-    locker3D.renderer.setSize(w, h, false);
-    locker3D.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    locker3D.camera.aspect = w / h;
-    locker3D.camera.updateProjectionMatrix();
+    try {
+      const rect = els.lockerPreviewCanvas.getBoundingClientRect();
+      const w = Math.max(160, Math.round(rect.width || 220));
+      const h = Math.max(140, Math.round(rect.height || 195));
+      if (w !== locker3D.lastW || h !== locker3D.lastH) {
+        locker3D.lastW = w;
+        locker3D.lastH = h;
+        locker3D.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        locker3D.renderer.setSize(w, h, false);
+        locker3D.camera.aspect = w / h;
+        locker3D.camera.updateProjectionMatrix();
+      }
 
-    locker3D.container.rotation.y += 0.015;
-    locker3D.renderer.render(locker3D.scene, locker3D.camera);
-    locker3D.rafId = requestAnimationFrame(renderLockerLoop);
+      locker3D.container.rotation.y += 0.015;
+      locker3D.renderer.render(locker3D.scene, locker3D.camera);
+      locker3D.rafId = requestAnimationFrame(renderLockerLoop);
+    } catch {
+      disposeLocker3D();
+    }
   }
 
   function renderLockerPreview() {
@@ -1073,16 +1142,6 @@
     limbAnims: {}
   };
 
-  let world3D = null;
-
-  function updateHeaderStats() {
-    els.heightFt.textContent = `${game.heightFt} ft`;
-    els.bestFt.textContent = `${profile.bestFt} ft`;
-    els.pointsPill.textContent = `${profile.points} Pts`;
-    els.titleBestFt.textContent = `${profile.bestFt} ft`;
-    els.titlePoints.textContent = `${profile.points} Pts`;
-  }
-
   function showStage(stageName) {
     game.stage = stageName;
     els.titleStage.hidden = stageName !== 'title';
@@ -1091,20 +1150,29 @@
     els.pauseBtn.hidden = stageName !== 'play';
 
     if (stageName === 'title') {
-      startTitleBg3D();
-    } else if (stageName !== 'play') {
       game.running = false;
-      if (game.rafId) {
-        cancelAnimationFrame(game.rafId);
-        game.rafId = null;
-      }
-    }
-
-    if (stageName === 'locker') {
+      disposeLocker3D();
+      disposeWorld3D();
+      startTitleBg3D();
+    } else if (stageName === 'locker') {
+      game.running = false;
+      disposeTitle3D();
+      disposeWorld3D();
       renderLockerItems();
       renderLockerPreview();
+    } else if (stageName === 'play') {
+      disposeTitle3D();
+      disposeLocker3D();
     }
     updateHeaderStats();
+  }
+
+  function updateHeaderStats() {
+    els.heightFt.textContent = `${game.heightFt} ft`;
+    els.bestFt.textContent = `${profile.bestFt} ft`;
+    els.pointsPill.textContent = `${profile.points} Pts`;
+    els.titleBestFt.textContent = `${profile.bestFt} ft`;
+    els.titlePoints.textContent = `${profile.points} Pts`;
   }
 
   function refreshActiveClimberTextures() {
@@ -1181,122 +1249,133 @@
 
   /* ---------------- 3D Play World Initialization (Normal/Bump Rock + Living Canyon) ---------------- */
   function initWorld3D() {
-    if (!world3D) {
-      const renderer = new THREE.WebGLRenderer({ canvas: els.climbCanvas, antialias: true });
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.06;
-      renderer.shadowMap.enabled = true;
-      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-      renderer.outputEncoding = THREE.sRGBEncoding;
+    try {
+      if (!world3D) {
+        attachContextLostGuard(els.climbCanvas, () => {
+          game.running = false;
+          disposeWorld3D();
+          els.statusMsg.textContent = '3D WebGL context lost. Tap Pause -> Restart to reload.';
+        });
+        const renderer = new THREE.WebGLRenderer({ canvas: els.climbCanvas, antialias: true });
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.06;
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.outputEncoding = THREE.sRGBEncoding;
 
-      const scene = new THREE.Scene();
-      scene.background = new THREE.Color(0xE8D2B5);
-      scene.fog = new THREE.FogExp2(0xE8D2B5, 0.016);
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0xE8D2B5);
+        scene.fog = new THREE.FogExp2(0xE8D2B5, 0.016);
 
-      const camera = new THREE.PerspectiveCamera(52, 1, 0.1, 160);
+        const camera = new THREE.PerspectiveCamera(52, 1, 0.1, 160);
 
-      scene.add(new THREE.HemisphereLight(0xFAF0E1, 0x8F2817, 0.78));
-      const sun = new THREE.DirectionalLight(0xFFF3E0, 1.32);
-      sun.position.set(5, 10, 8);
-      sun.castShadow = true;
-      sun.shadow.mapSize.set(1024, 1024);
-      scene.add(sun);
-      scene.add(sun.target);
+        scene.add(new THREE.HemisphereLight(0xFAF0E1, 0x8F2817, 0.78));
+        const sun = new THREE.DirectionalLight(0xFFF3E0, 1.32);
+        sun.position.set(5, 10, 8);
+        sun.castShadow = true;
+        sun.shadow.mapSize.set(1024, 1024);
+        scene.add(sun);
+        scene.add(sun.target);
 
-      const rim = new THREE.DirectionalLight(0xD96B27, 0.55);
-      rim.position.set(-6, 4, 5);
-      scene.add(rim);
+        const rim = new THREE.DirectionalLight(0xD96B27, 0.55);
+        rim.position.set(-6, 4, 5);
+        scene.add(rim);
 
-      // Valley floor, 3D pine trees & boulders at cliff base
-      const valley = new THREE.Mesh(
-        new THREE.PlaneGeometry(140, 140),
-        new THREE.MeshStandardMaterial({ color: 0xD6BA94, roughness: 0.95 })
-      );
-      valley.rotation.x = -Math.PI / 2;
-      valley.receiveShadow = true;
-      scene.add(valley);
+        const valley = new THREE.Mesh(
+          new THREE.PlaneGeometry(140, 140),
+          new THREE.MeshStandardMaterial({ color: 0xD6BA94, roughness: 0.95 })
+        );
+        valley.rotation.x = -Math.PI / 2;
+        valley.receiveShadow = true;
+        scene.add(valley);
 
-      const pineMat = new THREE.MeshStandardMaterial({ color: 0x3A2218, roughness: 0.9 });
-      for (const [tx, tz, s] of [[-5.5, 2.5, 1.1], [-7.2, -3.0, 1.4], [5.8, 2.0, 1.2], [7.5, -2.5, 1.5], [-9, 5, 1.0], [9, 4.5, 1.2]]) {
-        const tree = new THREE.Mesh(new THREE.ConeGeometry(0.65 * s, 2.4 * s, 7), pineMat);
-        tree.position.set(tx, 1.2 * s, tz);
-        tree.castShadow = true;
-        scene.add(tree);
+        const pineMat = new THREE.MeshStandardMaterial({ color: 0x3A2218, roughness: 0.9 });
+        for (const [tx, tz, s] of [[-5.5, 2.5, 1.1], [-7.2, -3.0, 1.4], [5.8, 2.0, 1.2], [7.5, -2.5, 1.5], [-9, 5, 1.0], [9, 4.5, 1.2]]) {
+          const tree = new THREE.Mesh(new THREE.ConeGeometry(0.65 * s, 2.4 * s, 7), pineMat);
+          tree.position.set(tx, 1.2 * s, tz);
+          tree.castShadow = true;
+          scene.add(tree);
+        }
+
+        const ridgeMat = new THREE.MeshStandardMaterial({ color: 0xB88B64, roughness: 0.92 });
+        for (const [rx, rz, rw, rh] of [[-14, -18, 10, 16], [15, -20, 11, 18], [-22, -8, 9, 14], [22, -10, 9, 15]]) {
+          const ridge = new THREE.Mesh(new THREE.ConeGeometry(rw, rh, 6), ridgeMat);
+          ridge.position.set(rx, rh * 0.45, rz);
+          scene.add(ridge);
+        }
+
+        const cloudMat = new THREE.MeshStandardMaterial({ color: 0xFAF0E1, roughness: 1, transparent: true, opacity: 0.72 });
+        for (let i = 0; i < 6; i++) {
+          const cloud = new THREE.Mesh(new THREE.SphereGeometry(1.4 + Math.random(), 8, 6), cloudMat);
+          cloud.scale.set(2.2, 0.45, 1.1);
+          cloud.position.set((Math.random() - 0.5) * 24, 12 + i * 11, -10 - Math.random() * 10);
+          scene.add(cloud);
+          game.clouds.push(cloud);
+        }
+
+        const hawkMat = new THREE.MeshStandardMaterial({ color: 0x3A2218, roughness: 0.8 });
+        for (let i = 0; i < 3; i++) {
+          const hawk = new THREE.Mesh(new THREE.ConeGeometry(0.25, 0.7, 3), hawkMat);
+          hawk.rotation.z = Math.PI / 2;
+          hawk.position.set(-8 + i * 7, 14 + i * 12, 4 + i * 2);
+          scene.add(hawk);
+          game.hawks.push({ mesh: hawk, phase: i * 2.1, baseY: 14 + i * 12 });
+        }
+
+        const starGeo = new THREE.BufferGeometry();
+        const starPts = [];
+        for (let i = 0; i < 120; i++) {
+          starPts.push((Math.random() - 0.5) * 80, 30 + Math.random() * 80, -30 - Math.random() * 20);
+        }
+        starGeo.setAttribute('position', new THREE.Float32BufferAttribute(starPts, 3));
+        const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xFAF0E1, size: 0.35, transparent: true, opacity: 0 }));
+        scene.add(stars);
+
+        const rockMaps = createRockMaps();
+        const rockMat = new THREE.MeshStandardMaterial({
+          map: rockMaps.map,
+          bumpMap: rockMaps.bumpMap,
+          bumpScale: 0.08,
+          roughness: 0.88
+        });
+
+        const worldGroup = new THREE.Group();
+        scene.add(worldGroup);
+
+        const rig = buildClimberRig();
+        scene.add(rig.group);
+        scene.add(rig.limbMeshes);
+
+        const pCount = 52;
+        const pPos = new Float32Array(pCount * 3);
+        const pGeo = new THREE.BufferGeometry();
+        pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+        const pMat = new THREE.PointsMaterial({ color: 0xFAF0E1, size: 0.14, transparent: true, opacity: 0.88 });
+        const chalkPoints = new THREE.Points(pGeo, pMat);
+        scene.add(chalkPoints);
+
+        world3D = {
+          renderer,
+          scene,
+          camera,
+          sun,
+          stars,
+          rockMat,
+          worldGroup,
+          rig,
+          ropeMesh: null,
+          chalkPoints,
+          chalkData: Array.from({ length: pCount }, () => ({ life: 0, vx: 0, vy: 0, vz: 0 })),
+          raycaster: new THREE.Raycaster(),
+          lastW: 0,
+          lastH: 0,
+          lastFov: 52
+        };
       }
-
-      const ridgeMat = new THREE.MeshStandardMaterial({ color: 0xB88B64, roughness: 0.92 });
-      for (const [rx, rz, rw, rh] of [[-14, -18, 10, 16], [15, -20, 11, 18], [-22, -8, 9, 14], [22, -10, 9, 15]]) {
-        const ridge = new THREE.Mesh(new THREE.ConeGeometry(rw, rh, 6), ridgeMat);
-        ridge.position.set(rx, rh * 0.45, rz);
-        scene.add(ridge);
-      }
-
-      // Drifting valley clouds & soaring canyon hawks
-      const cloudMat = new THREE.MeshStandardMaterial({ color: 0xFAF0E1, roughness: 1, transparent: true, opacity: 0.72 });
-      for (let i = 0; i < 6; i++) {
-        const cloud = new THREE.Mesh(new THREE.SphereGeometry(1.4 + Math.random(), 8, 6), cloudMat);
-        cloud.scale.set(2.2, 0.45, 1.1);
-        cloud.position.set((Math.random() - 0.5) * 24, 12 + i * 11, -10 - Math.random() * 10);
-        scene.add(cloud);
-        game.clouds.push(cloud);
-      }
-
-      const hawkMat = new THREE.MeshStandardMaterial({ color: 0x3A2218, roughness: 0.8 });
-      for (let i = 0; i < 3; i++) {
-        const hawk = new THREE.Mesh(new THREE.ConeGeometry(0.25, 0.7, 3), hawkMat);
-        hawk.rotation.z = Math.PI / 2;
-        hawk.position.set(-8 + i * 7, 14 + i * 12, 4 + i * 2);
-        scene.add(hawk);
-        game.hawks.push({ mesh: hawk, phase: i * 2.1, baseY: 14 + i * 12 });
-      }
-
-      // Stars for Alpine Granite twilight biome
-      const starGeo = new THREE.BufferGeometry();
-      const starPts = [];
-      for (let i = 0; i < 120; i++) {
-        starPts.push((Math.random() - 0.5) * 80, 30 + Math.random() * 80, -30 - Math.random() * 20);
-      }
-      starGeo.setAttribute('position', new THREE.Float32BufferAttribute(starPts, 3));
-      const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xFAF0E1, size: 0.35, transparent: true, opacity: 0 }));
-      scene.add(stars);
-
-      const rockMaps = createRockMaps();
-      const rockMat = new THREE.MeshStandardMaterial({
-        map: rockMaps.map,
-        bumpMap: rockMaps.bumpMap,
-        bumpScale: 0.08,
-        roughness: 0.88
-      });
-
-      const worldGroup = new THREE.Group();
-      scene.add(worldGroup);
-
-      const rig = buildClimberRig();
-      scene.add(rig.group);
-      scene.add(rig.limbMeshes);
-
-      const pCount = 52;
-      const pPos = new Float32Array(pCount * 3);
-      const pGeo = new THREE.BufferGeometry();
-      pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-      const pMat = new THREE.PointsMaterial({ color: 0xFAF0E1, size: 0.14, transparent: true, opacity: 0.88 });
-      const chalkPoints = new THREE.Points(pGeo, pMat);
-      scene.add(chalkPoints);
-
-      world3D = {
-        renderer,
-        scene,
-        camera,
-        sun,
-        stars,
-        rockMat,
-        worldGroup,
-        rig,
-        ropeMesh: null,
-        chalkPoints,
-        chalkData: Array.from({ length: pCount }, () => ({ life: 0, vx: 0, vy: 0, vz: 0 })),
-        raycaster: new THREE.Raycaster()
-      };
+    } catch {
+      disposeWorld3D();
+      els.statusMsg.textContent = 'WebGL 3D failed to initialize on this device.';
+      return;
     }
 
     while (world3D.worldGroup.children.length > 0) {
@@ -2249,29 +2328,45 @@
     }
     pos.needsUpdate = true;
 
-    const rect = els.climbCanvas.getBoundingClientRect();
-    const w = Math.max(240, Math.round(rect.width || 360));
-    const h = Math.max(220, Math.round(rect.height || 420));
-    world3D.renderer.setSize(w, h, false);
-    world3D.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    world3D.camera.aspect = w / h;
-    world3D.camera.fov = 52 + game.fovPunch + (game.dynoHoldCharging ? 4 : 0);
-    world3D.camera.updateProjectionMatrix();
+    try {
+      const rect = els.climbCanvas.getBoundingClientRect();
+      const w = Math.max(240, Math.round(rect.width || 360));
+      const h = Math.max(220, Math.round(rect.height || 420));
+      const desiredFov = 52 + game.fovPunch + (game.dynoHoldCharging ? 4 : 0);
 
-    const waist = getWaistPos3D();
-    const activeY = game.whipper ? game.whipper.currentY : waist.y;
-    const targetCamX = waist.x * 0.4;
-    const targetCamY = Math.max(1.8, activeY - 0.85);
-    world3D.camera.position.x += (targetCamX - world3D.camera.position.x) * 0.1;
-    world3D.camera.position.y += (targetCamY - world3D.camera.position.y) * 0.1;
-    world3D.camera.position.z = game.whipper ? 6.4 : 5.4;
-    world3D.camera.lookAt(targetCamX, activeY + 0.9, 0);
+      if (w !== world3D.lastW || h !== world3D.lastH) {
+        world3D.lastW = w;
+        world3D.lastH = h;
+        world3D.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        world3D.renderer.setSize(w, h, false);
+        world3D.camera.aspect = w / h;
+        world3D.camera.fov = desiredFov;
+        world3D.lastFov = desiredFov;
+        world3D.camera.updateProjectionMatrix();
+      } else if (Math.abs(desiredFov - world3D.lastFov) > 0.05) {
+        world3D.camera.fov = desiredFov;
+        world3D.lastFov = desiredFov;
+        world3D.camera.updateProjectionMatrix();
+      }
 
-    world3D.sun.position.set(5, activeY + 8, 8);
-    world3D.sun.target.position.set(0, activeY, 0);
+      const waist = getWaistPos3D();
+      const activeY = game.whipper ? game.whipper.currentY : waist.y;
+      const targetCamX = waist.x * 0.4;
+      const targetCamY = Math.max(1.8, activeY - 0.85);
+      world3D.camera.position.x += (targetCamX - world3D.camera.position.x) * 0.1;
+      world3D.camera.position.y += (targetCamY - world3D.camera.position.y) * 0.1;
+      world3D.camera.position.z = game.whipper ? 6.4 : 5.4;
+      world3D.camera.lookAt(targetCamX, activeY + 0.9, 0);
 
-    world3D.renderer.render(world3D.scene, world3D.camera);
-    game.rafId = requestAnimationFrame(stepLoop);
+      world3D.sun.position.set(5, activeY + 8, 8);
+      world3D.sun.target.position.set(0, activeY, 0);
+
+      world3D.renderer.render(world3D.scene, world3D.camera);
+      game.rafId = requestAnimationFrame(stepLoop);
+    } catch {
+      game.running = false;
+      els.statusMsg.textContent = '3D render error. Tap Pause -> Restart.';
+    }
   }
 
   /* ---------------- Modal & Pause-Only Exit Wiring ---------------- */
@@ -2301,6 +2396,9 @@
       cancelAnimationFrame(game.rafId);
       game.rafId = null;
     }
+    disposeTitle3D();
+    disposeLocker3D();
+    disposeWorld3D();
     if (sfx.windGain && sfx.ctx) sfx.windGain.gain.setValueAtTime(0, sfx.ctx.currentTime);
     els.pauseOverlay.hidden = true;
     els.modal.hidden = true;
