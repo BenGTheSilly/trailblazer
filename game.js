@@ -1460,7 +1460,7 @@
     els.pauseOverlay.hidden = true;
     els.statusMsg.textContent = 'Tap holds or glowing 3D cracks directly! Hold Dyno rings to charge.';
     updateHud();
-    updateClimberPose3D(nowMs / 1000);
+    updateClimberPose3D(performance.now() / 1000);
     updateRope3D();
   }
 
@@ -1905,7 +1905,7 @@
     game.flowCombo = 1;
     playBinerClinkSfx();
     els.statusMsg.textContent = 'Gear held! Caught the whipper on your last clipped piece.';
-    updateClimberPose3D(nowMs / 1000);
+    updateClimberPose3D(performance.now() / 1000);
     updateRope3D();
     updateHud();
   }
