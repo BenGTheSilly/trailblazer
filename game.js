@@ -817,8 +817,111 @@
       shoeMat,
       shoeHeelMat,
       arms,
-      legs
+      legs,
+      glbReady: false,
+      glbScene: null,
+      glbBones: {},
+      proceduralParts: []
     };
+  }
+
+  function findBoneBySuffix(root, suffixes) {
+    let found = null;
+    root.traverse((obj) => {
+      if (found || !obj.isBone) return;
+      const n = obj.name || '';
+      for (const s of suffixes) {
+        if (n === s || n.endsWith(s) || n.includes(s)) {
+          found = obj;
+          return;
+        }
+      }
+    });
+    return found;
+  }
+
+  function attachGlbClimberToRig(rig) {
+    if (!rig || typeof THREE === 'undefined' || typeof THREE.GLTFLoader !== 'function') return;
+    try {
+      const loader = new THREE.GLTFLoader();
+      loader.load(
+        './assets/models/climber.glb?v=22',
+        (gltf) => {
+          if (!gltf || !gltf.scene) return;
+          const model = gltf.scene;
+
+          // Normalize height to ~1.72 world units
+          const box = new THREE.Box3().setFromObject(model);
+          const size = new THREE.Vector3();
+          box.getSize(size);
+          const scale = size.y > 0.01 ? (1.72 / size.y) : 1;
+          model.scale.setScalar(scale);
+
+          const box2 = new THREE.Box3().setFromObject(model);
+          const center = new THREE.Vector3();
+          box2.getCenter(center);
+          model.position.set(-center.x, -center.y + 0.05, -center.z);
+          model.rotation.y = Math.PI; // Back faces +Z camera
+
+          model.traverse((child) => {
+            if (child.isMesh) {
+              child.castShadow = true;
+              child.receiveShadow = true;
+              if (child.material) {
+                child.material = child.material.clone();
+                if (child.material.map) {
+                  // Tint/blend subtly toward Tie-Dye / Shirt primary
+                  child.material.color.set(getEquippedItem('shirts').primary);
+                }
+              }
+            }
+          });
+
+          const bones = {
+            hips: findBoneBySuffix(model, ['Hips']),
+            spine: findBoneBySuffix(model, ['Spine2', 'Spine1', 'Spine']),
+            head: findBoneBySuffix(model, ['Head']),
+            leftArm: findBoneBySuffix(model, ['LeftArm']),
+            leftForeArm: findBoneBySuffix(model, ['LeftForeArm']),
+            rightArm: findBoneBySuffix(model, ['RightArm']),
+            rightForeArm: findBoneBySuffix(model, ['RightForeArm']),
+            leftUpLeg: findBoneBySuffix(model, ['LeftUpLeg']),
+            leftLeg: findBoneBySuffix(model, ['LeftLeg']),
+            rightUpLeg: findBoneBySuffix(model, ['RightUpLeg']),
+            rightLeg: findBoneBySuffix(model, ['RightLeg'])
+          };
+
+          // Attach back-print badge onto Spine bone so Tie-Dye + Shark Face rock is visible on the back
+          if (bones.spine) {
+            const backBadge = new THREE.Mesh(
+              new THREE.PlaneGeometry(0.28 / scale, 0.28 / scale),
+              new THREE.MeshStandardMaterial({ map: rig.shirtMat.map, roughness: 0.75, transparent: true })
+            );
+            backBadge.position.set(0, 0.05 / scale, -0.14 / scale);
+            backBadge.rotation.y = Math.PI;
+            bones.spine.add(backBadge);
+            rig.glbBackBadge = backBadge;
+          }
+
+          // Hide procedural fallback meshes
+          for (const child of rig.group.children) {
+            child.visible = false;
+          }
+          rig.limbMeshes.visible = false;
+
+          rig.group.add(model);
+          rig.glbScene = model;
+          rig.glbBones = bones;
+          rig.glbReady = true;
+        },
+        undefined,
+        () => {
+          // Keep procedural rig fallback on load failure
+        }
+      );
+    } catch {
+      // Keep procedural rig fallback
+    }
   }
 
   function applyEquippedToRig(rig) {
@@ -831,6 +934,10 @@
     rig.harnessMat.color.setHex(getEquippedItem('harnesses').primary);
     rig.shoeMat.color.setHex(getEquippedItem('shoes').body);
     rig.shoeHeelMat.color.setHex(getEquippedItem('shoes').heel);
+    if (rig.glbBackBadge && rig.glbBackBadge.material) {
+      rig.glbBackBadge.material.map = rig.shirtMat.map;
+      rig.glbBackBadge.material.needsUpdate = true;
+    }
   }
 
   /* ---------------- 3D 2-Bone IK & Limb Alignment ---------------- */
@@ -1035,6 +1142,7 @@
       scene.add(dir);
 
       const rig = buildClimberRig();
+      attachGlbClimberToRig(rig);
       const container = new THREE.Group();
       container.add(rig.group);
       container.add(rig.limbMeshes);
@@ -1287,6 +1395,18 @@
         scene.background = new THREE.Color(0xE8D2B5);
         scene.fog = new THREE.FogExp2(0xE8D2B5, 0.016);
 
+        // Canyon-sky PMREMGenerator environment map for PBR reflections
+        try {
+          const pmrem = new THREE.PMREMGenerator(renderer);
+          const envScene = new THREE.Scene();
+          envScene.background = new THREE.Color(0xF3E5D0);
+          envScene.add(new THREE.HemisphereLight(0xFAF0E1, 0xB83A24, 1.2));
+          scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+          pmrem.dispose();
+        } catch {
+          // ignore if PMREM unsupported
+        }
+
         const camera = new THREE.PerspectiveCamera(52, 1, 0.1, 160);
 
         scene.add(new THREE.HemisphereLight(0xFAF0E1, 0x8F2817, 0.78));
@@ -1363,6 +1483,7 @@
         scene.add(worldGroup);
 
         const rig = buildClimberRig();
+        attachGlbClimberToRig(rig);
         scene.add(rig.group);
         scene.add(rig.limbMeshes);
 
@@ -1634,6 +1755,29 @@
 
     const lookDy = Math.max(-0.3, Math.min(0.55, game.lookTarget.y - (activeY + 0.5)));
     rig.headGroup.rotation.x = lookDy * 0.55;
+
+    if (rig.glbReady && rig.glbBones) {
+      const b = rig.glbBones;
+      if (b.head) b.head.rotation.x = -lookDy * 0.45;
+      if (b.leftArm) {
+        const lDy = game.limbRender.lh.y - activeY;
+        b.leftArm.rotation.z = Math.max(-1.4, Math.min(1.2, 0.9 - lDy * 0.7));
+        b.leftArm.rotation.x = -0.35;
+      }
+      if (b.rightArm) {
+        const rDy = game.limbRender.rh.y - activeY;
+        b.rightArm.rotation.z = Math.max(-1.2, Math.min(1.4, -0.9 + rDy * 0.7));
+        b.rightArm.rotation.x = -0.35;
+      }
+      if (b.leftUpLeg) {
+        const lfDy = activeY - game.limbRender.lf.y;
+        b.leftUpLeg.rotation.x = Math.max(-0.9, Math.min(0.6, 0.45 - lfDy * 0.4));
+      }
+      if (b.rightUpLeg) {
+        const rfDy = activeY - game.limbRender.rf.y;
+        b.rightUpLeg.rotation.x = Math.max(-0.9, Math.min(0.6, 0.45 - rfDy * 0.4));
+      }
+    }
 
     // Drag-to-Reach preview OR animated limb position
     const getLimbTarget = (k) => {
@@ -1986,6 +2130,31 @@
     spawnChalkBurst3D(bestHold.x, bestHold.y, 0.28);
     if (bestHold.y + 14 > game.maxGenY) generateCliff3DUpTo(bestHold.y + 18);
 
+    // Smart auto-step: step trailing foot up when hands climb high above feet
+    if (game.selectedLimb === 'auto' && !isFoot) {
+      const updatedWaist = getWaistPos3D();
+      if (updatedWaist.y - Math.max(game.limbs.lf.y, game.limbs.rf.y) > 1.0) {
+        const trailingFoot = game.limbs.lf.y <= game.limbs.rf.y ? 'lf' : 'rf';
+        const stepFootHold = game.holds.find(
+          (h) =>
+            h.y < updatedWaist.y - 0.15 &&
+            h.y > game.limbs[trailingFoot].y + 0.2 &&
+            Math.hypot(h.x - updatedWaist.x, h.y - (updatedWaist.y - 0.35)) <= MAX_LEG_REACH
+        );
+        if (stepFootHold) {
+          const fTarget = new THREE.Vector3(stepFootHold.x, stepFootHold.y, 0.22);
+          game.limbAnims[trailingFoot] = {
+            start: game.limbRender[trailingFoot].clone(),
+            end: fTarget.clone(),
+            t: 0,
+            arcZ: 0.2
+          };
+          game.limbs[trailingFoot].copy(fTarget);
+          game.footSmear[trailingFoot] = false;
+        }
+      }
+    }
+
     updateRope3D();
     updateHud();
 
@@ -2053,6 +2222,23 @@
     );
   }
 
+  function findNearestReachableHold(point, maxRadius) {
+    let best = null;
+    let bestD = maxRadius;
+    const waist = getWaistPos3D();
+    for (const h of game.holds) {
+      const d = Math.hypot(h.x - point.x, h.y - point.y);
+      if (d <= bestD) {
+        const reachD = Math.hypot(h.x - waist.x, h.y - waist.y);
+        if (reachD <= MAX_DYNO_REACH) {
+          bestD = d;
+          best = h;
+        }
+      }
+    }
+    return best;
+  }
+
   function handleCanvasPointerDown(clientX, clientY) {
     ensureAudio();
     if (!world3D || game.gameOver || game.whipper || game.paused || game.stage !== 'play') return;
@@ -2089,10 +2275,16 @@
       }
     }
 
-    // Prepare Drag-to-Reach or Raw Rock Smear
+    // Magnetic touch snap (0.55 world units) or prepare Drag-to-Reach / Raw Rock Smear
     const rockHits = world3D.raycaster.intersectObjects(game.cliffMeshes, false);
     if (rockHits.length > 0) {
       const pt = rockHits[0].point;
+      const snappedHold = findNearestReachableHold(pt, 0.55);
+      if (snappedHold) {
+        game.dragReach.active = false;
+        executeHoldMove(snappedHold);
+        return;
+      }
       const waist = getWaistPos3D();
       game.dragReach.limbKey = pt.y < waist.y - 0.1
         ? (pt.x < waist.x ? 'lf' : 'rf')
@@ -2146,6 +2338,11 @@
       }
       const rockHits = world3D.raycaster.intersectObjects(game.cliffMeshes, false);
       if (rockHits.length > 0) {
+        const snappedHold = findNearestReachableHold(rockHits[0].point, 0.55);
+        if (snappedHold) {
+          executeHoldMove(snappedHold);
+          return;
+        }
         placeSmearOnRock(rockHits[0].point);
       }
     }
@@ -2372,11 +2569,11 @@
       const waist = getWaistPos3D();
       const activeY = game.whipper ? game.whipper.currentY : waist.y;
       const targetCamX = waist.x * 0.4;
-      const targetCamY = Math.max(1.8, activeY - 0.85);
+      const targetCamY = Math.max(0.7, activeY - 1.25);
       world3D.camera.position.x += (targetCamX - world3D.camera.position.x) * 0.1;
       world3D.camera.position.y += (targetCamY - world3D.camera.position.y) * 0.1;
       world3D.camera.position.z = game.whipper ? 6.4 : 5.4;
-      world3D.camera.lookAt(targetCamX, activeY + 0.9, 0);
+      world3D.camera.lookAt(targetCamX, activeY + 0.15, 0);
 
       world3D.sun.position.set(5, activeY + 8, 8);
       world3D.sun.target.position.set(0, activeY, 0);

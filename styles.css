@@ -1591,9 +1591,10 @@ a {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 8px 12px 10px;
+  gap: 0;
+  padding: 0;
   overflow: hidden;
+  position: relative;
 }
 
 /* Title Stage */
@@ -1787,8 +1788,9 @@ a {
   font-weight: 600;
 }
 
-/* Portrait-First Play Stage (Responsive Desktop) */
+/* Full-Bleed 3D Play Stage with Translucent Glass HUD */
 .climb-stage {
+  position: relative;
   flex: 1;
   min-height: 0;
   display: flex;
@@ -1796,20 +1798,18 @@ a {
 }
 
 .climb-play-layout {
+  position: relative;
   flex: 1;
   min-height: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  display: block;
 }
 
 .climb-canvas-wrap {
-  position: relative;
-  flex: 1;
-  min-height: 220px;
-  border-radius: var(--radius-md);
+  position: absolute;
+  inset: 0;
+  border: none;
+  border-radius: 0;
   overflow: hidden;
-  border: 2px solid var(--text-espresso);
   background-color: var(--bg-canvas);
 }
 
@@ -1822,10 +1822,97 @@ a {
 }
 
 .climb-side-panel {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: max(8px, env(safe-area-inset-bottom, 8px));
+  z-index: 6;
+  background: rgba(28, 16, 11, 0.74);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(250, 240, 225, 0.22);
+  border-radius: 12px;
+  padding: 6px 8px;
+  color: var(--bg-elevated);
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  flex-shrink: 0;
+  gap: 4px;
+}
+
+.climb-side-panel .climb-hud {
+  background-color: rgba(58, 34, 24, 0.55);
+  border-color: rgba(250, 240, 225, 0.18);
+  padding: 4px 6px;
+  gap: 3px;
+}
+
+.climb-side-panel .hud-pills {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 4px;
+}
+
+.climb-side-panel .hud-pills::-webkit-scrollbar {
+  display: none;
+}
+
+.climb-side-panel .hud-label,
+.climb-side-panel .controls-label {
+  color: var(--bg-canvas);
+  font-size: 0.7rem;
+}
+
+.climb-side-panel .hud-pill {
+  background-color: rgba(58, 34, 24, 0.78);
+  color: var(--bg-elevated);
+  border-color: rgba(250, 240, 225, 0.22);
+  font-size: 0.68rem;
+  padding: 1px 6px;
+  white-space: nowrap;
+}
+
+.climb-side-panel .game-status-msg {
+  background-color: rgba(58, 34, 24, 0.65);
+  color: var(--accent-yellow);
+  border-color: rgba(250, 240, 225, 0.18);
+  padding: 2px 6px;
+  font-size: 0.72rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.climb-side-panel .limb-selector {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 4px;
+}
+
+.climb-side-panel .limb-selector::-webkit-scrollbar {
+  display: none;
+}
+
+.climb-side-panel .mini-tab-btn {
+  min-height: 26px;
+  padding: 2px 8px;
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.climb-side-panel .gear-actions {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+
+.climb-side-panel .gear-actions .btn-sm {
+  min-height: 28px;
+  padding: 3px 4px;
+  font-size: 0.68rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .climb-hud {
@@ -1921,6 +2008,7 @@ a {
     display: grid;
     grid-template-columns: 260px 1fr;
     gap: 12px;
+    padding: 10px 12px;
   }
 
   .locker-preview-canvas {
@@ -1929,18 +2017,15 @@ a {
     min-height: 220px;
   }
 
-  .climb-play-layout {
-    display: grid;
-    grid-template-columns: 1fr 260px;
-    gap: 10px;
-  }
-
   .climb-side-panel {
-    overflow-y: auto;
+    left: auto;
+    right: 14px;
+    bottom: 14px;
+    width: 340px;
   }
 
-  .gear-actions {
-    grid-template-columns: 1fr;
+  .climb-side-panel .gear-actions {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
