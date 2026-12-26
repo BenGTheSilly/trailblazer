@@ -110,6 +110,7 @@
     playStage: document.getElementById('climb-play-stage'),
     staminaFill: document.getElementById('game-stamina-fill'),
     biomePill: document.getElementById('game-biome-pill'),
+    balancePill: document.getElementById('game-balance-pill'),
     comboPill: document.getElementById('game-combo-pill'),
     runoutPill: document.getElementById('game-runout-pill'),
     gearPill: document.getElementById('game-gear-pill'),
@@ -123,6 +124,8 @@
     gameOverLockerBtn: document.getElementById('game-over-locker-btn'),
 
     limbBtns: Array.from(document.querySelectorAll('[data-limb]')),
+    twistLeftBtn: document.getElementById('twist-left-btn'),
+    twistRightBtn: document.getElementById('twist-right-btn'),
     placeNutBtn: document.getElementById('place-nut-btn'),
     placeCamBtn: document.getElementById('place-cam-btn'),
     clipDrawBtn: document.getElementById('clip-draw-btn'),
@@ -219,6 +222,30 @@
     playTone(523, 0.12, 'triangle', 0.1);
     setTimeout(() => playTone(659, 0.14, 'triangle', 0.1), 100);
     setTimeout(() => playTone(784, 0.2, 'triangle', 0.12), 210);
+  }
+  function playHeartbeatSfx() {
+    playTone(58, 0.11, 'sine', 0.11, 42);
+    setTimeout(() => playTone(52, 0.14, 'sine', 0.08, 38), 140);
+  }
+  function playSmearSkitterSfx() {
+    const ctx = ensureAudio();
+    if (!ctx || !sfx.enabled) return;
+    const bufSize = Math.floor(ctx.sampleRate * 0.16);
+    const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < bufSize; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / bufSize);
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    const bp = ctx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.setValueAtTime(950, ctx.currentTime);
+    bp.frequency.exponentialRampToValueAtTime(2200, ctx.currentTime + 0.15);
+    const g = ctx.createGain();
+    g.gain.value = 0.11;
+    src.connect(bp);
+    bp.connect(g);
+    g.connect(ctx.destination);
+    src.start();
   }
   function playChalkSfx() {
     const ctx = ensureAudio();
@@ -321,9 +348,45 @@
     return list.find((item) => item.id === id) || list[0];
   }
 
-  /* ---------------- Multi-Ring Anatomical Lofted BufferGeometry ---------------- */
-  function createLoftedMesh(rings, radialSegs, material) {
-    const segs = radialSegs || 16;
+  /* ---------------- Catmull-Rom 32-Segment Anatomical Lofting ---------------- */
+  function catmullRomValue(p0, p1, p2, p3, t) {
+    const t2 = t * t;
+    const t3 = t2 * t;
+    return 0.5 * (
+      (2 * p1) +
+      (-p0 + p2) * t +
+      (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 +
+      (-p0 + 3 * p1 - 3 * p2 + p3) * t3
+    );
+  }
+
+  function interpolateRingsCatmullRom(rings, subSteps) {
+    if (rings.length < 3) return rings;
+    const out = [];
+    for (let i = 0; i < rings.length - 1; i++) {
+      const r0 = rings[Math.max(0, i - 1)];
+      const r1 = rings[i];
+      const r2 = rings[i + 1];
+      const r3 = rings[Math.min(rings.length - 1, i + 2)];
+      for (let s = 0; s < subSteps; s++) {
+        const t = s / subSteps;
+        out.push({
+          y: catmullRomValue(r0.y, r1.y, r2.y, r3.y, t),
+          rx: Math.max(0.01, catmullRomValue(r0.rx, r1.rx, r2.rx, r3.rx, t)),
+          rz: Math.max(0.01, catmullRomValue(r0.rz, r1.rz, r2.rz, r3.rz, t)),
+          ox: catmullRomValue(r0.ox || 0, r1.ox || 0, r2.ox || 0, r3.ox || 0, t),
+          oz: catmullRomValue(r0.oz || 0, r1.oz || 0, r2.oz || 0, r3.oz || 0, t),
+          pinchBack: Math.max(0, catmullRomValue(r0.pinchBack || 0, r1.pinchBack || 0, r2.pinchBack || 0, r3.pinchBack || 0, t))
+        });
+      }
+    }
+    out.push(rings[rings.length - 1]);
+    return out;
+  }
+
+  function createLoftedMesh(rawRings, radialSegs, material) {
+    const segs = radialSegs || 32;
+    const rings = interpolateRingsCatmullRom(rawRings, 3);
     const positions = [];
     const uvs = [];
     const indices = [];
@@ -526,7 +589,13 @@
     const group = new THREE.Group();
     const clothBump = createClothBumpMap();
 
-    const skinMat = new THREE.MeshPhysicalMaterial({ color: 0xD99B72, roughness: 0.58, clearcoat: 0.12 });
+    const skinMat = new THREE.MeshPhysicalMaterial({
+      color: 0xD99B72,
+      roughness: 0.56,
+      clearcoat: 0.12,
+      sheen: 0.28,
+      sheenColor: new THREE.Color(0xFFB899)
+    });
     const hairMat = new THREE.MeshStandardMaterial({ color: 0x26140D, roughness: 0.85 });
     const helmetMat = new THREE.MeshPhysicalMaterial({ color: 0xFAF0E1, roughness: 0.32, clearcoat: 0.25 });
     const stripeMat = new THREE.MeshStandardMaterial({ color: 0xD96B27, roughness: 0.4 });
@@ -547,7 +616,7 @@
       { y: 0.18, rx: 0.28, rz: 0.16, pinchBack: 0.028 },
       { y: 0.32, rx: 0.26, rz: 0.145, pinchBack: 0.02 },
       { y: 0.37, rx: 0.11, rz: 0.095, pinchBack: 0.0 }
-    ], 22, shirtMat);
+    ], 32, shirtMat);
     group.add(torso);
 
     const collar = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.022, 8, 16), sleeveMat);
@@ -971,6 +1040,7 @@
     maxGenY: 0,
     holds: [],
     cracks: [],
+    cliffMeshes: [],
     placedGear: [],
     clouds: [],
     hawks: [],
@@ -978,10 +1048,15 @@
     whipper: null,
     dynoAnim: null,
     dynoHoldCharging: null,
+    dragReach: { active: false, startX: 0, startY: 0, limbKey: null, previewTarget: null, moved: false },
+    hipTwist: 0,
+    footSmear: { lf: false, rf: false },
+    heartbeatTimer: 0,
     fovPunch: 0,
     gameOver: false,
     weightShiftX: 0,
     barnDoorRoll: 0,
+    balanceState: 'Solid',
     lookTarget: new THREE.Vector3(0, 2.5, 0),
     limbs: {
       lh: new THREE.Vector3(-0.65, 2.2, 0.25),
@@ -1248,17 +1323,24 @@
     game.maxGenY = 0;
     game.holds = [];
     game.cracks = [];
+    game.cliffMeshes = [];
     game.placedGear = [];
     game.lastClippedY = 0;
     game.whipper = null;
     game.dynoAnim = null;
     game.dynoHoldCharging = null;
+    game.dragReach = { active: false, startX: 0, startY: 0, limbKey: null, previewTarget: null, moved: false };
+    game.hipTwist = 0;
+    game.footSmear = { lf: false, rf: false };
+    game.heartbeatTimer = 0;
     game.fovPunch = 0;
     game.gameOver = false;
     game.paused = false;
     game.weightShiftX = 0;
     game.barnDoorRoll = 0;
+    game.balanceState = 'Solid';
     game.limbAnims = {};
+    syncTwistButtons();
 
     const startHolds = [
       { id: 'h-lf', x: -0.45, y: 0.7, type: 'Foothold' },
@@ -1279,7 +1361,7 @@
     els.pauseOverlay.hidden = true;
     els.statusMsg.textContent = 'Tap holds or glowing 3D cracks directly! Hold Dyno rings to charge.';
     updateHud();
-    updateClimberPose3D();
+    updateClimberPose3D(nowMs / 1000);
     updateRope3D();
   }
 
@@ -1347,6 +1429,7 @@
       cliff.position.set(0, y + 4, -0.12);
       cliff.receiveShadow = true;
       world3D.worldGroup.add(cliff);
+      game.cliffMeshes.push(cliff);
 
       for (let hy = Math.max(2.9, y + 0.8); hy < y + 8; hy += 0.95) {
         const count = 2 + Math.floor(Math.random() * 2);
@@ -1392,7 +1475,34 @@
     return new THREE.Vector3(x, y, 0.56);
   }
 
-  function updateClimberPose3D() {
+  function syncTwistButtons() {
+    if (els.twistLeftBtn) {
+      els.twistLeftBtn.classList.toggle('is-active', game.hipTwist === -1);
+      els.twistLeftBtn.setAttribute('aria-pressed', String(game.hipTwist === -1));
+    }
+    if (els.twistRightBtn) {
+      els.twistRightBtn.classList.toggle('is-active', game.hipTwist === 1);
+      els.twistRightBtn.setAttribute('aria-pressed', String(game.hipTwist === 1));
+    }
+  }
+
+  function setHipTwist(dir) {
+    game.hipTwist = game.hipTwist === dir ? 0 : dir;
+    syncTwistButtons();
+    if (game.hipTwist !== 0) {
+      showCallout(game.hipTwist === -1 ? 'HIP TWIST L (+30% REACH)' : 'HIP TWIST R (+30% REACH)');
+      vibrate(14);
+    }
+  }
+
+  function getMaxArmReachForSide(limbKey) {
+    if ((limbKey === 'lh' && game.hipTwist === -1) || (limbKey === 'rh' && game.hipTwist === 1)) {
+      return MAX_ARM_REACH * 1.3;
+    }
+    return MAX_ARM_REACH;
+  }
+
+  function updateClimberPose3D(timeSec) {
     if (!world3D) return;
     const rig = world3D.rig;
     const waist = getWaistPos3D();
@@ -1401,23 +1511,65 @@
 
     const handCenterX = (game.limbs.lh.x + game.limbs.rh.x) / 2;
     const footCenterX = (game.limbs.lf.x + game.limbs.rf.x) / 2;
-    const targetRoll = Math.max(-0.26, Math.min(0.26, (handCenterX - footCenterX) * 0.28));
+    const comOffset = handCenterX - footCenterX;
+    const targetRoll = Math.max(-0.30, Math.min(0.30, comOffset * 0.30));
     game.barnDoorRoll += (targetRoll - game.barnDoorRoll) * 0.15;
 
+    if (Math.abs(comOffset) > 0.72) game.balanceState = 'Barn-Door!';
+    else if (Math.abs(comOffset) > 0.38) game.balanceState = 'Shifting';
+    else game.balanceState = 'Solid';
+    if (els.balancePill) els.balancePill.textContent = `Balance: ${game.balanceState}`;
+
     const crouchZ = game.dynoAnim ? Math.sin(game.dynoAnim.t * Math.PI) * 0.26 : 0;
-    rig.group.position.set(waist.x + game.weightShiftX * 0.12, activeY, waist.z + crouchZ);
+    const twistZOffset = game.hipTwist !== 0 ? -0.06 : 0;
+    rig.group.position.set(waist.x + game.weightShiftX * 0.12, activeY, waist.z + crouchZ + twistZOffset);
     rig.group.rotation.z = -game.barnDoorRoll;
+    rig.group.rotation.y += ((game.hipTwist * 0.46) - rig.group.rotation.y) * 0.16;
+
+    // Visual Fatigue Cue 1: Breathing chest expansion (faster when pumped)
+    const tNow = timeSec || 0;
+    const breathFreq = game.stamina < 45 ? 5.8 : 2.6;
+    const breathAmp = game.stamina < 45 ? 0.045 : 0.018;
+    const breathScale = 1 + Math.sin(tNow * breathFreq) * breathAmp;
+    rig.torso.scale.set(breathScale, 1, breathScale);
 
     const lookDy = Math.max(-0.3, Math.min(0.55, game.lookTarget.y - (activeY + 0.5)));
     rig.headGroup.rotation.x = lookDy * 0.55;
 
-    const lhT = game.limbRender.lh.clone().add(new THREE.Vector3(0, dy, 0));
-    const rhT = game.limbRender.rh.clone().add(new THREE.Vector3(0, dy, 0));
-    const lfT = game.limbRender.lf.clone().add(new THREE.Vector3(0, dy, 0));
-    const rfT = game.limbRender.rf.clone().add(new THREE.Vector3(0, dy, 0));
+    // Drag-to-Reach preview OR animated limb position
+    const getLimbTarget = (k) => {
+      if (game.dragReach.active && game.dragReach.limbKey === k && game.dragReach.previewTarget) {
+        return game.dragReach.previewTarget.clone().add(new THREE.Vector3(0, dy, 0));
+      }
+      return game.limbRender[k].clone().add(new THREE.Vector3(0, dy, 0));
+    };
 
-    const lSh = new THREE.Vector3(waist.x - 0.28, activeY + 0.25, waist.z + crouchZ);
-    const rSh = new THREE.Vector3(waist.x + 0.28, activeY + 0.25, waist.z + crouchZ);
+    const lhT = getLimbTarget('lh');
+    const rhT = getLimbTarget('rh');
+    const lfT = getLimbTarget('lf');
+    const rfT = getLimbTarget('rf');
+
+    // Active Flagging: counterweight free leg during lateral reach
+    if (Math.abs(comOffset) > 0.45 && !game.whipper) {
+      if (comOffset > 0.45) {
+        lfT.x -= 0.28;
+        lfT.z += 0.16;
+      } else {
+        rfT.x += 0.28;
+        rfT.z += 0.16;
+      }
+    }
+
+    // Visual Fatigue Cue 2: Subtle "Elvis leg" tremble on loaded calves when stamina < 45
+    if (game.stamina < 45 && !game.whipper && !game.gameOver) {
+      const tremble = Math.sin(tNow * 34) * 0.022 * (1 - game.stamina / 45);
+      lfT.x += tremble;
+      rfT.x -= tremble * 0.8;
+    }
+
+    const twistShX = game.hipTwist * 0.08;
+    const lSh = new THREE.Vector3(waist.x - 0.28 + twistShX, activeY + 0.25, waist.z + crouchZ - (game.hipTwist === -1 ? 0.08 : 0));
+    const rSh = new THREE.Vector3(waist.x + 0.28 + twistShX, activeY + 0.25, waist.z + crouchZ - (game.hipTwist === 1 ? 0.08 : 0));
     const lHip = new THREE.Vector3(waist.x - 0.16, activeY - 0.36, waist.z + crouchZ);
     const rHip = new THREE.Vector3(waist.x + 0.16, activeY - 0.36, waist.z + crouchZ);
 
@@ -1654,7 +1806,7 @@
     game.flowCombo = 1;
     playBinerClinkSfx();
     els.statusMsg.textContent = 'Gear held! Caught the whipper on your last clipped piece.';
-    updateClimberPose3D();
+    updateClimberPose3D(nowMs / 1000);
     updateRope3D();
     updateHud();
   }
@@ -1679,13 +1831,15 @@
     const rootX = waist.x + (limbKey === 'lf' || limbKey === 'lh' ? -0.25 : 0.25);
     const rootY = isFoot ? waist.y - 0.35 : waist.y + 0.25;
     const dist = Math.hypot(bestHold.x - rootX, bestHold.y - rootY);
-    const maxLimbReach = isFoot ? MAX_LEG_REACH : MAX_ARM_REACH;
+    const maxLimbReach = isFoot ? MAX_LEG_REACH : getMaxArmReachForSide(limbKey);
 
     const isDyno = !isFoot && dist > maxLimbReach && dist <= MAX_DYNO_REACH;
     if (dist > maxLimbReach && !isDyno) {
-      els.statusMsg.textContent = 'Too far to reach! Move feet up or target a yellow Dyno hold.';
+      els.statusMsg.textContent = 'Too far! Try Hip Twist (+30% reach), move feet up, or target a Dyno hold.';
       return;
     }
+
+    if (isFoot) game.footSmear[limbKey] = false;
 
     const now = performance.now();
     if (game.lastMoveMs && now - game.lastMoveMs < 2400) {
@@ -1724,7 +1878,9 @@
       vibrate(12);
       const info = HOLD_TYPES[bestHold.type] || HOLD_TYPES.Jug;
       const footLowPenalty = !isFoot && (waist.y - Math.max(game.limbs.lf.y, game.limbs.rf.y) > 1.2) ? 4 : 0;
-      game.stamina = Math.max(0, Math.min(100, game.stamina - info.drain - footLowPenalty + info.recover));
+      const barnDoorPenalty = game.balanceState === 'Barn-Door!' ? 3.5 : 0;
+      const twistRelief = (!isFoot && game.hipTwist !== 0) ? 0.8 : 1.0;
+      game.stamina = Math.max(0, Math.min(100, game.stamina - (info.drain + footLowPenalty + barnDoorPenalty) * twistRelief + info.recover));
       els.statusMsg.textContent = `Moved ${limbKey.toUpperCase()} to ${info.label}${footLowPenalty ? ' (step feet up!)' : ''}.`;
     }
 
@@ -1756,16 +1912,55 @@
     vibrate([15, 25]);
   }
 
+  function placeSmearOnRock(point) {
+    const waist = getWaistPos3D();
+    if (point.y > waist.y - 0.1) {
+      els.statusMsg.textContent = 'Tap bare rock near or below your waist to place a Smear!';
+      return;
+    }
+    const limbKey = (game.selectedLimb === 'lf' || game.selectedLimb === 'rf')
+      ? game.selectedLimb
+      : (point.x < waist.x ? 'lf' : 'rf');
+
+    const rootX = waist.x + (limbKey === 'lf' ? -0.25 : 0.25);
+    const rootY = waist.y - 0.35;
+    if (Math.hypot(point.x - rootX, point.y - rootY) > MAX_LEG_REACH) {
+      els.statusMsg.textContent = 'Too far to smear there!';
+      return;
+    }
+
+    const targetVec = new THREE.Vector3(point.x, point.y, 0.22);
+    game.limbAnims[limbKey] = {
+      start: game.limbRender[limbKey].clone(),
+      end: targetVec.clone(),
+      t: 0,
+      arcZ: 0.18
+    };
+    game.limbs[limbKey].copy(targetVec);
+    game.footSmear[limbKey] = true;
+    playGrabSfx();
+    vibrate(10);
+    showCallout('SMEAR!');
+    els.statusMsg.textContent = `Smeared ${limbKey.toUpperCase()} on raw rock! Keep hips stacked.`;
+    updateRope3D();
+    updateHud();
+  }
+
+  function getNdcFromClient(clientX, clientY) {
+    const rect = els.climbCanvas.getBoundingClientRect();
+    return new THREE.Vector2(
+      ((clientX - rect.left) / rect.width) * 2 - 1,
+      -((clientY - rect.top) / rect.height) * 2 + 1
+    );
+  }
+
   function handleCanvasPointerDown(clientX, clientY) {
     ensureAudio();
     if (!world3D || game.gameOver || game.whipper || game.paused || game.stage !== 'play') return;
 
-    const rect = els.climbCanvas.getBoundingClientRect();
-    const ndc = new THREE.Vector2(
-      ((clientX - rect.left) / rect.width) * 2 - 1,
-      -((clientY - rect.top) / rect.height) * 2 + 1
-    );
+    game.dragReach = { active: true, startX: clientX, startY: clientY, limbKey: null, previewTarget: null, moved: false };
 
+    const ndc = getNdcFromClient(clientX, clientY);
     world3D.raycaster.setFromCamera(ndc, world3D.camera);
     const targets = [
       ...game.holds.map((h) => h.mesh),
@@ -1773,32 +1968,88 @@
       ...game.cracks.map((c) => c.ringMesh)
     ];
     const hits = world3D.raycaster.intersectObjects(targets, false);
-    if (hits.length === 0) return;
-
-    const obj = hits[0].object;
-    if (obj.userData.crack) {
-      placeAndClipDirectCrack(obj.userData.crack);
-      return;
+    if (hits.length > 0) {
+      const obj = hits[0].object;
+      if (obj.userData.crack) {
+        game.dragReach.active = false;
+        placeAndClipDirectCrack(obj.userData.crack);
+        return;
+      }
+      const bestHold = obj.userData.hold;
+      if (bestHold) {
+        game.dragReach.active = false;
+        const waist = getWaistPos3D();
+        const dist = Math.hypot(bestHold.x - waist.x, bestHold.y - (waist.y + 0.25));
+        if (bestHold.y > waist.y + 0.5 && dist > MAX_ARM_REACH && dist <= MAX_DYNO_REACH) {
+          game.dynoHoldCharging = { hold: bestHold, startMs: performance.now() };
+          els.statusMsg.textContent = 'Charging Dyno... release to launch!';
+        } else {
+          executeHoldMove(bestHold);
+        }
+        return;
+      }
     }
 
-    const bestHold = obj.userData.hold;
-    if (!bestHold) return;
-
-    const waist = getWaistPos3D();
-    const dist = Math.hypot(bestHold.x - waist.x, bestHold.y - (waist.y + 0.25));
-    if (bestHold.y > waist.y + 0.5 && dist > MAX_ARM_REACH && dist <= MAX_DYNO_REACH) {
-      game.dynoHoldCharging = { hold: bestHold, startMs: performance.now() };
-      els.statusMsg.textContent = 'Charging Dyno... release to launch!';
-    } else {
-      executeHoldMove(bestHold);
+    // Prepare Drag-to-Reach or Raw Rock Smear
+    const rockHits = world3D.raycaster.intersectObjects(game.cliffMeshes, false);
+    if (rockHits.length > 0) {
+      const pt = rockHits[0].point;
+      const waist = getWaistPos3D();
+      game.dragReach.limbKey = pt.y < waist.y - 0.1
+        ? (pt.x < waist.x ? 'lf' : 'rf')
+        : (pt.x < waist.x ? 'lh' : 'rh');
+      game.dragReach.previewTarget = new THREE.Vector3(pt.x, pt.y, 0.26);
     }
   }
 
-  function handleCanvasPointerUp() {
-    if (!game.dynoHoldCharging) return;
-    const hold = game.dynoHoldCharging.hold;
-    game.dynoHoldCharging = null;
-    executeHoldMove(hold);
+  function handleCanvasPointerMove(clientX, clientY) {
+    if (!game.dragReach.active || !world3D || game.paused || game.gameOver) return;
+    if (Math.hypot(clientX - game.dragReach.startX, clientY - game.dragReach.startY) > 10) {
+      game.dragReach.moved = true;
+    }
+    const ndc = getNdcFromClient(clientX, clientY);
+    world3D.raycaster.setFromCamera(ndc, world3D.camera);
+    const rockHits = world3D.raycaster.intersectObjects(game.cliffMeshes, false);
+    if (rockHits.length > 0) {
+      const pt = rockHits[0].point;
+      game.dragReach.previewTarget = new THREE.Vector3(pt.x, pt.y, 0.26);
+    }
+  }
+
+  function handleCanvasPointerUp(clientX, clientY) {
+    if (game.dynoHoldCharging) {
+      const hold = game.dynoHoldCharging.hold;
+      game.dynoHoldCharging = null;
+      executeHoldMove(hold);
+      return;
+    }
+
+    if (!game.dragReach.active) return;
+    const dx = (clientX || game.dragReach.startX) - game.dragReach.startX;
+    const wasMoved = game.dragReach.moved;
+    game.dragReach.active = false;
+    game.dragReach.previewTarget = null;
+
+    // Horizontal swipe triggers Hip Twist
+    if (wasMoved && Math.abs(dx) > 54) {
+      setHipTwist(dx < 0 ? -1 : 1);
+      return;
+    }
+
+    // Release on/near hold or bare rock for Smear
+    if (world3D && clientX != null && clientY != null) {
+      const ndc = getNdcFromClient(clientX, clientY);
+      world3D.raycaster.setFromCamera(ndc, world3D.camera);
+      const holdHits = world3D.raycaster.intersectObjects(game.holds.map((h) => h.mesh), false);
+      if (holdHits.length > 0 && holdHits[0].object.userData.hold) {
+        executeHoldMove(holdHits[0].object.userData.hold);
+        return;
+      }
+      const rockHits = world3D.raycaster.intersectObjects(game.cliffMeshes, false);
+      if (rockHits.length > 0) {
+        placeSmearOnRock(rockHits[0].point);
+      }
+    }
   }
 
   function placeProtection(gearKind, explicitCrack) {
@@ -1938,10 +2189,34 @@
     if (game.fovPunch > 0) game.fovPunch = Math.max(0, game.fovPunch - dt * 24);
 
     if (!game.gameOver && !game.whipper) {
-      game.stamina = Math.max(0, game.stamina - dt * 1.35);
+      const drainMult = game.balanceState === 'Barn-Door!' ? 1.55 : 1.0;
+      game.stamina = Math.max(0, game.stamina - dt * 1.3 * drainMult);
       const pct = Math.max(0, Math.min(100, Math.round(game.stamina)));
       els.staminaFill.style.width = `${pct}%`;
       els.staminaFill.classList.toggle('is-low', pct <= 30);
+
+      // Subtle heartbeat SFX when pumped (< 35%)
+      if (game.stamina < 35) {
+        game.heartbeatTimer += dt;
+        if (game.heartbeatTimer >= 0.85) {
+          game.heartbeatTimer = 0;
+          playHeartbeatSfx();
+        }
+      }
+
+      // Smear slip check if leaning too far laterally off a smeared foot
+      const waist = getWaistPos3D();
+      for (const fk of ['lf', 'rf']) {
+        if (game.footSmear[fk] && Math.abs(waist.x - game.limbs[fk].x) > 0.92) {
+          game.footSmear[fk] = false;
+          game.limbs[fk].y -= 0.35;
+          game.limbRender[fk].y -= 0.35;
+          game.stamina = Math.max(0, game.stamina - 8);
+          playSmearSkitterSfx();
+          els.statusMsg.textContent = `${fk.toUpperCase()} smear slipped! Keep hips over feet.`;
+        }
+      }
+
       if (game.stamina <= 0) triggerWhipper('Pumped out on the wall!');
     }
 
@@ -1961,7 +2236,7 @@
       }
     }
 
-    updateClimberPose3D();
+    updateClimberPose3D(nowMs / 1000);
 
     const pos = world3D.chalkPoints.geometry.attributes.position;
     for (let i = 0; i < world3D.chalkData.length; i++) {
@@ -2085,12 +2360,16 @@
     });
   }
 
+  els.twistLeftBtn.addEventListener('click', () => setHipTwist(-1));
+  els.twistRightBtn.addEventListener('click', () => setHipTwist(1));
+
   els.placeNutBtn.addEventListener('click', () => placeProtection('Nut'));
   els.placeCamBtn.addEventListener('click', () => placeProtection('Cam'));
   els.clipDrawBtn.addEventListener('click', clipQuickdraw);
   els.shakeOutBtn.addEventListener('click', shakeOutRest);
 
   els.climbCanvas.addEventListener('pointerdown', (event) => handleCanvasPointerDown(event.clientX, event.clientY));
-  els.climbCanvas.addEventListener('pointerup', handleCanvasPointerUp);
-  els.climbCanvas.addEventListener('pointercancel', handleCanvasPointerUp);
+  els.climbCanvas.addEventListener('pointermove', (event) => handleCanvasPointerMove(event.clientX, event.clientY));
+  els.climbCanvas.addEventListener('pointerup', (event) => handleCanvasPointerUp(event.clientX, event.clientY));
+  els.climbCanvas.addEventListener('pointercancel', () => handleCanvasPointerUp(null, null));
 })();

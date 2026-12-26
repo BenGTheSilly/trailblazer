@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=5">
   <link rel="icon" type="image/png" href="./assets/shark-face-boulder.png?v=5">
   <link rel="stylesheet" href="./assets/leaflet/leaflet.css?v=6">
-  <link rel="stylesheet" href="./styles.css?v=17">
+  <link rel="stylesheet" href="./styles.css?v=18">
 </head>
 <body>
   <header class="app-header">
@@ -468,21 +468,24 @@
                 </div>
                 <div class="hud-pills">
                   <span class="hud-pill" id="game-biome-pill">Appalachian Sandstone</span>
+                  <span class="hud-pill" id="game-balance-pill">Balance: Solid</span>
                   <span class="hud-pill" id="game-combo-pill">Flow x1</span>
                   <span class="hud-pill" id="game-runout-pill">Runout: 0 ft</span>
                   <span class="hud-pill" id="game-gear-pill">Nuts: 5 | Cams: 5 | Draws: 8</span>
                 </div>
               </div>
 
-              <p id="game-status-msg" class="game-status-msg">Tap any reachable hold to climb!</p>
+              <p id="game-status-msg" class="game-status-msg">Tap holds, bare rock to Smear, or swipe for Hip Twist!</p>
 
-              <div class="limb-selector" role="group" aria-label="Select climbing limb">
+              <div class="limb-selector" role="group" aria-label="Select climbing limb and hip twist">
                 <span class="controls-label">Limb:</span>
                 <button type="button" class="mini-tab-btn is-active" data-limb="auto">Auto</button>
                 <button type="button" class="mini-tab-btn" data-limb="lh">LH</button>
                 <button type="button" class="mini-tab-btn" data-limb="rh">RH</button>
                 <button type="button" class="mini-tab-btn" data-limb="lf">LF</button>
                 <button type="button" class="mini-tab-btn" data-limb="rf">RF</button>
+                <button type="button" id="twist-left-btn" class="mini-tab-btn" aria-pressed="false">Twist L</button>
+                <button type="button" id="twist-right-btn" class="mini-tab-btn" aria-pressed="false">Twist R</button>
               </div>
 
               <div class="gear-actions">
@@ -845,8 +848,8 @@
   </div>
 
   <script src="./assets/leaflet/leaflet.js?v=6" defer></script>
-  <script src="./app.js?v=17" defer></script>
-  <script src="./assets/three/three.min.js?v=17" defer></script>
-  <script src="./game.js?v=17" defer></script>
+  <script src="./app.js?v=18" defer></script>
+  <script src="./assets/three/three.min.js?v=18" defer></script>
+  <script src="./game.js?v=18" defer></script>
 </body>
 </html>
