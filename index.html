@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=5">
   <link rel="icon" type="image/png" href="./assets/shark-face-boulder.png?v=5">
   <link rel="stylesheet" href="./assets/leaflet/leaflet.css?v=6">
-  <link rel="stylesheet" href="./styles.css?v=13">
+  <link rel="stylesheet" href="./styles.css?v=14">
 </head>
 <body>
   <header class="app-header">
@@ -491,21 +491,6 @@
         </section>
       </div>
 
-      <!-- Rotate-Phone-to-Play Overlay (Mobile Portrait) -->
-      <div id="climb-rotate-overlay" class="climb-rotate-overlay" hidden>
-        <div class="rotate-card">
-          <div class="rotate-phone-icon" aria-hidden="true">
-            <svg viewBox="0 0 48 48" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="14" y="6" width="20" height="36" rx="4"/>
-              <line x1="22" y1="37" x2="26" y2="37"/>
-            </svg>
-          </div>
-          <h3>Rotate Your Phone to Landscape to Climb</h3>
-          <p>Turn your phone sideways for the full-screen 3rd-person cliff view and gear controls.</p>
-          <button type="button" id="rotate-exit-btn" class="btn btn-secondary btn-sm">Exit Game</button>
-        </div>
-      </div>
-
       <!-- Pause Overlay (ONLY way to exit during climb) -->
       <div id="climb-pause-overlay" class="climb-pause-overlay" hidden>
         <div class="pause-card">
@@ -854,7 +839,8 @@
   </div>
 
   <script src="./assets/leaflet/leaflet.js?v=6" defer></script>
-  <script src="./app.js?v=13" defer></script>
-  <script src="./game.js?v=13" defer></script>
+  <script src="./app.js?v=14" defer></script>
+  <script src="./assets/three/three.min.js?v=14" defer></script>
+  <script src="./game.js?v=14" defer></script>
 </body>
 </html>
