@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=5">
   <link rel="icon" type="image/png" href="./assets/shark-face-boulder.png?v=5">
   <link rel="stylesheet" href="./assets/leaflet/leaflet.css?v=6">
-  <link rel="stylesheet" href="./styles.css?v=16">
+  <link rel="stylesheet" href="./styles.css?v=17">
 </head>
 <body>
   <header class="app-header">
@@ -398,8 +398,9 @@
       </div>
 
       <div class="modal-body game-modal-body">
-        <!-- Title Stage -->
+        <!-- Title Stage with Cinematic 3D Orbiting Background -->
         <section id="climb-title-stage" class="title-stage" aria-label="Climbing Game Title">
+          <canvas id="title-bg-canvas" class="title-bg-canvas"></canvas>
           <div class="title-card">
             <img src="./assets/shark-face-boulder.png?v=5" alt="Shark Face Boulder" class="title-logo" width="76" height="76">
             <h3 class="title-heading">Appalachian Big Wall Trad</h3>
@@ -447,8 +448,10 @@
           <div class="climb-play-layout">
             <div class="climb-canvas-wrap">
               <canvas id="climb-canvas" class="climb-canvas"></canvas>
-              <div id="game-over-overlay" class="game-over-overlay" hidden>
+              <div id="game-callout" class="game-callout" hidden></div>
+              <div id="climb-gameover-overlay" class="game-over-overlay" hidden>
                 <h3>Whipper to the Deck!</h3>
+                <div id="game-over-breakdown" class="gameover-breakdown"></div>
                 <p id="game-over-summary"></p>
                 <div class="game-over-actions">
                   <button type="button" id="game-retry-btn" class="btn btn-primary">Climb Again</button>
@@ -464,6 +467,8 @@
                   <div class="stamina-bar"><div id="game-stamina-fill" class="stamina-fill"></div></div>
                 </div>
                 <div class="hud-pills">
+                  <span class="hud-pill" id="game-biome-pill">Appalachian Sandstone</span>
+                  <span class="hud-pill" id="game-combo-pill">Flow x1</span>
                   <span class="hud-pill" id="game-runout-pill">Runout: 0 ft</span>
                   <span class="hud-pill" id="game-gear-pill">Nuts: 5 | Cams: 5 | Draws: 8</span>
                 </div>
@@ -840,8 +845,8 @@
   </div>
 
   <script src="./assets/leaflet/leaflet.js?v=6" defer></script>
-  <script src="./app.js?v=16" defer></script>
-  <script src="./assets/three/three.min.js?v=16" defer></script>
-  <script src="./game.js?v=16" defer></script>
+  <script src="./app.js?v=17" defer></script>
+  <script src="./assets/three/three.min.js?v=17" defer></script>
+  <script src="./game.js?v=17" defer></script>
 </body>
 </html>
