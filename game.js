@@ -880,32 +880,52 @@
     if (stateObj.renderer) {
       try {
         stateObj.renderer.dispose();
-        if (typeof stateObj.renderer.forceContextLoss === 'function') {
-          stateObj.renderer.forceContextLoss();
-        }
       } catch {
         // ignore disposal errors
       }
     }
   }
 
+  function replaceCanvasElement(canvas) {
+    if (!canvas || !canvas.parentNode) return canvas;
+    const fresh = canvas.cloneNode(false);
+    canvas.parentNode.replaceChild(fresh, canvas);
+    return fresh;
+  }
+
+  function bindClimbCanvasEvents(canvas) {
+    if (!canvas || canvas.dataset.eventsBound) return;
+    canvas.dataset.eventsBound = '1';
+    canvas.addEventListener('pointerdown', (event) => handleCanvasPointerDown(event.clientX, event.clientY));
+    canvas.addEventListener('pointermove', (event) => handleCanvasPointerMove(event.clientX, event.clientY));
+    canvas.addEventListener('pointerup', (event) => handleCanvasPointerUp(event.clientX, event.clientY));
+    canvas.addEventListener('pointercancel', () => handleCanvasPointerUp(null, null));
+  }
+
   function disposeTitle3D() {
+    if (!title3D) return;
     disposeRendererState(title3D);
     title3D = null;
+    els.titleBgCanvas = replaceCanvasElement(els.titleBgCanvas);
   }
 
   function disposeLocker3D() {
+    if (!locker3D) return;
     disposeRendererState(locker3D);
     locker3D = null;
+    els.lockerPreviewCanvas = replaceCanvasElement(els.lockerPreviewCanvas);
   }
 
   function disposeWorld3D() {
-    if (world3D && world3D.ropeMesh) {
+    if (!world3D) return;
+    if (world3D.ropeMesh) {
       world3D.ropeMesh.geometry.dispose();
       world3D.ropeMesh = null;
     }
     disposeRendererState(world3D);
     world3D = null;
+    els.climbCanvas = replaceCanvasElement(els.climbCanvas);
+    bindClimbCanvasEvents(els.climbCanvas);
   }
 
   function attachContextLostGuard(canvas, onLost) {
@@ -2466,8 +2486,5 @@
   els.clipDrawBtn.addEventListener('click', clipQuickdraw);
   els.shakeOutBtn.addEventListener('click', shakeOutRest);
 
-  els.climbCanvas.addEventListener('pointerdown', (event) => handleCanvasPointerDown(event.clientX, event.clientY));
-  els.climbCanvas.addEventListener('pointermove', (event) => handleCanvasPointerMove(event.clientX, event.clientY));
-  els.climbCanvas.addEventListener('pointerup', (event) => handleCanvasPointerUp(event.clientX, event.clientY));
-  els.climbCanvas.addEventListener('pointercancel', () => handleCanvasPointerUp(null, null));
+  bindClimbCanvasEvents(els.climbCanvas);
 })();

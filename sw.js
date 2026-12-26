@@ -1,12 +1,12 @@
-const CACHE_NAME = 'order-of-trailblazers-v19';
+const CACHE_NAME = 'order-of-trailblazers-v20';
 
 const APP_SHELL_URLS = [
   './',
   './index.html',
-  './styles.css?v=19',
-  './app.js?v=19',
-  './assets/three/three.min.js?v=19',
-  './game.js?v=19',
+  './styles.css?v=20',
+  './app.js?v=20',
+  './assets/three/three.min.js?v=20',
+  './game.js?v=20',
   './manifest.json?v=8',
   './assets/leaflet/leaflet.css?v=6',
   './assets/leaflet/leaflet.js?v=6',
