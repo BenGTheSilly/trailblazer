@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=5">
   <link rel="icon" type="image/png" href="./assets/shark-face-boulder.png?v=5">
   <link rel="stylesheet" href="./assets/leaflet/leaflet.css?v=6">
-  <link rel="stylesheet" href="./styles.css?v=12">
+  <link rel="stylesheet" href="./styles.css?v=13">
 </head>
 <body>
   <header class="app-header">
@@ -384,88 +384,136 @@
     </div>
   </div>
 
-  <!-- Infinite 3rd-Person Trad Climbing Game Modal (100% Full-Screen, Pause-Only Exit) -->
+  <!-- Pro Landscape 3rd-Person Trad Climbing Game Modal (100% Full-Screen, Pause-Only Exit) -->
   <div id="climb-game-modal" class="modal-backdrop modal-backdrop--game" role="dialog" aria-modal="true" aria-labelledby="climb-game-title" hidden>
     <div class="modal-sheet modal-sheet--game">
       <div class="modal-header game-modal-header">
         <div class="modal-title-wrap">
-          <h2 id="climb-game-title" class="modal-title">Infinite Trad Climb</h2>
+          <h2 id="climb-game-title" class="modal-title">Order Of Trailblazers &bull; Trad Climb</h2>
           <p class="game-header-stats">
-            Height: <strong id="game-height-ft">0 ft</strong> &bull; Best: <strong id="game-best-ft">0 ft</strong>
+            Height: <strong id="game-height-ft">0 ft</strong> &bull; Best: <strong id="game-best-ft">0 ft</strong> &bull; <strong id="game-points-pill">0 Pts</strong>
           </p>
         </div>
         <button type="button" id="climb-pause-btn" class="btn btn-secondary btn-sm">Pause</button>
       </div>
 
       <div class="modal-body game-modal-body">
-        <!-- Stage 1: Two-Thumb Multi-Touch Figure-8 Follow-Through Knot Tie-In -->
-        <section id="game-knot-stage" class="knot-stage" aria-label="Two-Thumb Figure-8 Knot Tie-In">
-          <p id="knot-stage-prompt" class="knot-intro">
-            <strong>Step 1/4 — Form Figure-8 Twist:</strong> Hold &amp; drag the <strong>Right Grip</strong> around the <strong>Left Grip</strong> through the yellow gate.
-          </p>
-          <div id="knot-progress-pills" class="knot-progress-pills">
-            <span class="knot-pill is-active" data-step-pill="1">1. Twist</span>
-            <span class="knot-pill" data-step-pill="2">2. Harness</span>
-            <span class="knot-pill" data-step-pill="3">3. Retrace</span>
-            <span class="knot-pill" data-step-pill="4">4. Pull Tight</span>
-          </div>
-          <canvas id="knot-canvas" class="knot-canvas"></canvas>
-          <div class="knot-actions">
-            <button type="button" id="knot-reset-btn" class="btn btn-secondary btn-sm">Reset Rope</button>
-            <button type="button" id="start-climb-btn" class="btn btn-primary" disabled>Start Climbing!</button>
+        <!-- Title Stage -->
+        <section id="climb-title-stage" class="title-stage" aria-label="Climbing Game Title">
+          <div class="title-card">
+            <img src="./assets/shark-face-boulder.png?v=5" alt="Shark Face Boulder" class="title-logo" width="76" height="76">
+            <h3 class="title-heading">Appalachian Big Wall Trad</h3>
+            <p class="title-desc">
+              Climb an infinite PA sandstone &amp; diabase cliff in 3rd-person. Place spring-loaded Cams and wired Nuts in cracks, clip Quickdraws, and unlock pro gear with your Points.
+            </p>
+            <div class="title-stats-row">
+              <span class="hud-pill">Best Height: <strong id="title-best-ft">0 ft</strong></span>
+              <span class="hud-pill">Balance: <strong id="title-points">0 Pts</strong></span>
+            </div>
+            <div class="title-actions">
+              <button type="button" id="title-start-btn" class="btn btn-primary">Start Climb</button>
+              <button type="button" id="title-locker-btn" class="btn btn-secondary">Gear Locker</button>
+            </div>
           </div>
         </section>
 
-        <!-- Stage 2: 3rd-Person Infinite Climb -->
-        <section id="game-climb-stage" class="climb-stage" hidden aria-label="3rd-Person Trad Climb">
-          <div class="climb-hud">
-            <div class="stamina-wrap">
-              <span class="hud-label">Stamina</span>
-              <div class="stamina-bar"><div id="game-stamina-fill" class="stamina-fill"></div></div>
+        <!-- 7-Category Pro Gear Locker Stage -->
+        <section id="climb-locker-stage" class="locker-stage" hidden aria-label="Pro Gear Locker">
+          <div class="locker-layout">
+            <div class="locker-preview-col">
+              <canvas id="locker-preview-canvas" class="locker-preview-canvas" width="220" height="240"></canvas>
+              <div class="locker-preview-actions">
+                <button type="button" id="locker-back-btn" class="btn btn-secondary btn-sm">Back</button>
+                <button type="button" id="locker-start-btn" class="btn btn-primary btn-sm">Start Climb</button>
+              </div>
             </div>
-            <div class="hud-pills">
-              <span class="hud-pill" id="game-runout-pill">Runout: 0 ft</span>
-              <span class="hud-pill" id="game-gear-pill">Nuts: 5 | Cams: 5 | Draws: 8</span>
+            <div class="locker-items-col">
+              <div id="locker-category-tabs" class="locker-category-tabs" role="tablist" aria-label="Gear categories">
+                <button type="button" class="mini-tab-btn is-active" role="tab" data-gear-cat="shirts">Shirts</button>
+                <button type="button" class="mini-tab-btn" role="tab" data-gear-cat="logos">Back Logos</button>
+                <button type="button" class="mini-tab-btn" role="tab" data-gear-cat="harnesses">Harnesses</button>
+                <button type="button" class="mini-tab-btn" role="tab" data-gear-cat="quickdraws">Quickdraws</button>
+                <button type="button" class="mini-tab-btn" role="tab" data-gear-cat="shoes">Climbing Shoes</button>
+                <button type="button" class="mini-tab-btn" role="tab" data-gear-cat="pants">Pants</button>
+                <button type="button" class="mini-tab-btn" role="tab" data-gear-cat="ropes">Ropes</button>
+              </div>
+              <div id="locker-items-grid" class="locker-items-grid"></div>
             </div>
           </div>
+        </section>
 
-          <p id="game-status-msg" class="game-status-msg">Tap any reachable hold to move. Move next to a crack to place Nuts/Cams!</p>
+        <!-- Play Stage (Landscape 3rd-Person Climb) -->
+        <section id="climb-play-stage" class="climb-stage" hidden aria-label="3rd-Person Trad Climb">
+          <div class="climb-play-layout">
+            <div class="climb-canvas-wrap">
+              <canvas id="climb-canvas" class="climb-canvas"></canvas>
+              <div id="game-over-overlay" class="game-over-overlay" hidden>
+                <h3>Whipper to the Deck!</h3>
+                <p id="game-over-summary"></p>
+                <div class="game-over-actions">
+                  <button type="button" id="game-retry-btn" class="btn btn-primary">Climb Again</button>
+                  <button type="button" id="game-over-locker-btn" class="btn btn-secondary">Gear Locker</button>
+                </div>
+              </div>
+            </div>
 
-          <div class="climb-canvas-wrap">
-            <canvas id="climb-canvas" class="climb-canvas"></canvas>
-            <div id="game-over-overlay" class="game-over-overlay" hidden>
-              <h3>Whipper to the Deck!</h3>
-              <p id="game-over-summary"></p>
-              <button type="button" id="game-retry-btn" class="btn btn-primary">Re-Tie Figure-8 &amp; Retry</button>
-            </div>
-          </div>
+            <aside class="climb-side-panel">
+              <div class="climb-hud">
+                <div class="stamina-wrap">
+                  <span class="hud-label">Stamina</span>
+                  <div class="stamina-bar"><div id="game-stamina-fill" class="stamina-fill"></div></div>
+                </div>
+                <div class="hud-pills">
+                  <span class="hud-pill" id="game-runout-pill">Runout: 0 ft</span>
+                  <span class="hud-pill" id="game-gear-pill">Nuts: 5 | Cams: 5 | Draws: 8</span>
+                </div>
+              </div>
 
-          <div class="game-controls">
-            <div class="limb-selector" role="group" aria-label="Select climbing limb">
-              <span class="controls-label">Limb:</span>
-              <button type="button" class="mini-tab-btn is-active" data-limb="auto">Auto</button>
-              <button type="button" class="mini-tab-btn" data-limb="lh">LH</button>
-              <button type="button" class="mini-tab-btn" data-limb="rh">RH</button>
-              <button type="button" class="mini-tab-btn" data-limb="lf">LF</button>
-              <button type="button" class="mini-tab-btn" data-limb="rf">RF</button>
-            </div>
-            <div class="gear-actions">
-              <button type="button" id="place-nut-btn" class="btn btn-secondary btn-sm" disabled>Move next to crack</button>
-              <button type="button" id="place-cam-btn" class="btn btn-secondary btn-sm" disabled>Move next to crack</button>
-              <button type="button" id="clip-draw-btn" class="btn btn-primary btn-sm" disabled>Clip Quickdraw</button>
-              <button type="button" id="shake-out-btn" class="btn btn-secondary btn-sm">Shake Out / Rest</button>
-            </div>
+              <p id="game-status-msg" class="game-status-msg">Tap any reachable hold to climb!</p>
+
+              <div class="limb-selector" role="group" aria-label="Select climbing limb">
+                <span class="controls-label">Limb:</span>
+                <button type="button" class="mini-tab-btn is-active" data-limb="auto">Auto</button>
+                <button type="button" class="mini-tab-btn" data-limb="lh">LH</button>
+                <button type="button" class="mini-tab-btn" data-limb="rh">RH</button>
+                <button type="button" class="mini-tab-btn" data-limb="lf">LF</button>
+                <button type="button" class="mini-tab-btn" data-limb="rf">RF</button>
+              </div>
+
+              <div class="gear-actions">
+                <button type="button" id="place-nut-btn" class="btn btn-secondary btn-sm" disabled>Move next to crack</button>
+                <button type="button" id="place-cam-btn" class="btn btn-secondary btn-sm" disabled>Move next to crack</button>
+                <button type="button" id="clip-draw-btn" class="btn btn-primary btn-sm" disabled>Clip Quickdraw</button>
+                <button type="button" id="shake-out-btn" class="btn btn-secondary btn-sm">Shake Out / Rest</button>
+              </div>
+            </aside>
           </div>
         </section>
       </div>
 
-      <!-- Pause Overlay (ONLY way to exit) -->
+      <!-- Rotate-Phone-to-Play Overlay (Mobile Portrait) -->
+      <div id="climb-rotate-overlay" class="climb-rotate-overlay" hidden>
+        <div class="rotate-card">
+          <div class="rotate-phone-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="14" y="6" width="20" height="36" rx="4"/>
+              <line x1="22" y1="37" x2="26" y2="37"/>
+            </svg>
+          </div>
+          <h3>Rotate Your Phone to Landscape to Climb</h3>
+          <p>Turn your phone sideways for the full-screen 3rd-person cliff view and gear controls.</p>
+          <button type="button" id="rotate-exit-btn" class="btn btn-secondary btn-sm">Exit Game</button>
+        </div>
+      </div>
+
+      <!-- Pause Overlay (ONLY way to exit during climb) -->
       <div id="climb-pause-overlay" class="climb-pause-overlay" hidden>
         <div class="pause-card">
           <h3>Game Paused</h3>
           <p class="pause-subtitle">Order Of Trailblazers &bull; Trad Climb</p>
           <div class="pause-actions">
             <button type="button" id="pause-resume-btn" class="btn btn-primary btn-full">Resume</button>
+            <button type="button" id="pause-locker-btn" class="btn btn-secondary btn-full">Gear Locker</button>
             <button type="button" id="pause-restart-btn" class="btn btn-secondary btn-full">Restart</button>
             <button type="button" id="pause-exit-btn" class="btn btn-danger btn-full">Exit</button>
           </div>
@@ -806,7 +854,7 @@
   </div>
 
   <script src="./assets/leaflet/leaflet.js?v=6" defer></script>
-  <script src="./app.js?v=12" defer></script>
-  <script src="./game.js?v=12" defer></script>
+  <script src="./app.js?v=13" defer></script>
+  <script src="./game.js?v=13" defer></script>
 </body>
 </html>

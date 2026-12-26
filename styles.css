@@ -1592,91 +1592,228 @@ a {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 10px 12px 12px;
+  padding: 8px 12px 10px;
   overflow: hidden;
 }
 
-.knot-stage {
+/* Title Stage */
+.title-stage {
   flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+
+.title-card {
+  width: 100%;
+  max-width: 500px;
+  background-color: var(--bg-surface);
+  border: 2px solid var(--accent-terracotta);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  box-shadow: var(--shadow-card);
+}
+
+.title-logo {
+  border-radius: 14px;
+  border: 2px solid var(--text-espresso);
+  background-color: var(--bg-canvas);
+}
+
+.title-heading {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--accent-terracotta-dark);
+}
+
+.title-desc {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-espresso);
+  line-height: 1.45;
+}
+
+.title-stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.title-actions {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.title-actions .btn {
+  min-width: 140px;
+}
+
+/* 7-Category Pro Gear Locker */
+.locker-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.locker-layout {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 12px;
+}
+
+.locker-preview-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-md);
+  padding: 10px;
+}
+
+.locker-preview-canvas {
+  width: 100%;
+  flex: 1;
+  min-height: 160px;
+  background-color: var(--bg-canvas);
+  border: 2px solid var(--text-espresso);
+  border-radius: var(--radius-sm);
+  display: block;
+}
+
+.locker-preview-actions {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+}
+
+.locker-preview-actions .btn {
+  flex: 1;
+}
+
+.locker-items-col {
+  min-width: 0;
   min-height: 0;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.knot-intro {
-  margin: 0;
-  font-size: 0.86rem;
-  background-color: var(--bg-canvas);
-  border: 1px solid var(--border-warm);
-  border-left: 4px solid var(--accent-orange);
-  border-radius: var(--radius-sm);
-  padding: 8px 10px;
-}
-
-.knot-progress-pills {
+.locker-category-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-}
-
-.knot-pill {
-  font-size: 0.74rem;
-  font-weight: 700;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background-color: var(--bg-surface);
-  color: var(--text-muted);
-  border: 1px solid var(--border-warm);
-}
-
-.knot-pill.is-active {
-  background-color: var(--accent-orange);
-  border-color: var(--accent-orange-hover);
-  color: var(--bg-elevated);
-}
-
-.knot-pill.is-done {
-  background-color: var(--accent-terracotta);
-  border-color: var(--accent-terracotta-dark);
-  color: var(--bg-elevated);
-}
-
-.knot-canvas {
-  flex: 1;
-  min-height: 180px;
-  width: 100%;
-  background-color: var(--bg-canvas);
-  border: 2px solid var(--text-espresso);
-  border-radius: var(--radius-md);
-  display: block;
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-.knot-actions {
-  display: flex;
-  gap: 8px;
+  gap: 5px;
   flex-shrink: 0;
 }
 
-.knot-actions .btn-primary {
+.locker-items-grid {
   flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+  align-content: start;
+  padding-right: 4px;
 }
 
-#start-climb-btn:disabled,
-.gear-actions button:disabled {
-  opacity: 0.52;
-  cursor: not-allowed;
+.gear-item-card {
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-sm);
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
 }
 
+.gear-item-card.is-equipped {
+  border: 2px solid var(--accent-terracotta);
+  background-color: var(--bg-elevated);
+}
+
+.gear-swatch-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gear-swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid var(--text-espresso);
+  flex-shrink: 0;
+}
+
+.gear-item-name {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--text-espresso);
+}
+
+.gear-item-brand {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* Landscape Play Stage */
 .climb-stage {
   flex: 1;
   min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+}
+
+.climb-play-layout {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 250px;
+  gap: 10px;
+}
+
+.climb-canvas-wrap {
+  position: relative;
+  min-height: 0;
+  height: 100%;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 2px solid var(--text-espresso);
+  background-color: var(--bg-canvas);
+}
+
+.climb-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.climb-side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  overflow-y: auto;
 }
 
 .climb-hud {
@@ -1686,8 +1823,7 @@ a {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-warm);
   border-radius: var(--radius-sm);
-  padding: 6px 10px;
-  flex-shrink: 0;
+  padding: 7px 9px;
 }
 
 .stamina-wrap {
@@ -1726,7 +1862,7 @@ a {
 .hud-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 5px;
 }
 
 .hud-pill {
@@ -1743,32 +1879,40 @@ a {
   font-size: 0.78rem;
   font-weight: 700;
   color: var(--accent-terracotta-dark);
-  min-height: 1.2em;
-  flex-shrink: 0;
-}
-
-.climb-canvas-wrap {
-  position: relative;
-  flex: 1;
-  min-height: 200px;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  border: 2px solid var(--text-espresso);
   background-color: var(--bg-canvas);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-sm);
+  padding: 6px 8px;
 }
 
-.climb-canvas {
-  width: 100%;
-  height: 100%;
-  display: block;
-  touch-action: none;
-  cursor: pointer;
+.limb-selector {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.controls-label {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.gear-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+.gear-actions button:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
 }
 
 .game-over-overlay {
   position: absolute;
   inset: 0;
-  background-color: rgba(58, 34, 24, 0.86);
+  background-color: rgba(58, 34, 24, 0.88);
   color: var(--bg-elevated);
   display: flex;
   flex-direction: column;
@@ -1790,36 +1934,61 @@ a {
   font-size: 0.92rem;
 }
 
-.game-controls {
+.game-over-actions {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
-  flex-shrink: 0;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
-.limb-selector {
+/* Rotate-Phone-to-Play Overlay */
+.climb-rotate-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  background-color: rgba(58, 34, 24, 0.94);
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
+  justify-content: center;
+  padding: 24px;
 }
 
-.controls-label {
-  font-size: 0.76rem;
-  font-weight: 800;
+.rotate-card {
+  width: 100%;
+  max-width: 320px;
+  background-color: var(--bg-elevated);
+  border: 2px solid var(--accent-orange);
+  border-radius: var(--radius-lg);
+  padding: 22px 18px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  box-shadow: var(--shadow-modal);
+}
+
+.rotate-phone-icon {
+  color: var(--accent-terracotta);
+  animation: rotatePhone 1.8s ease-in-out infinite;
+}
+
+@keyframes rotatePhone {
+  0%, 20% { transform: rotate(0deg); }
+  55%, 80% { transform: rotate(-90deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.rotate-card h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  color: var(--accent-terracotta-dark);
+}
+
+.rotate-card p {
+  margin: 0;
+  font-size: 0.85rem;
   color: var(--text-muted);
-}
-
-.gear-actions {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 6px;
-}
-
-@media (min-width: 560px) {
-  .gear-actions {
-    grid-template-columns: repeat(4, 1fr);
-  }
 }
 
 .climb-pause-overlay {
